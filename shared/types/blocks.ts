@@ -13,17 +13,24 @@ export type RawBlocks = string | unknown[]
 /** Kirby toggle value. */
 export type RawToggle = 'true' | 'false' | boolean | ''
 
+/** Value of a jat.cms fields/fill select ("" = default of the component). */
+export type RawFill = string
+
+/** Bar: colored title bar. Banner: full-screen chapter break. None: no title. */
+export type SectionTitleDisplay = 'bar' | 'banner' | 'none'
+
 export interface SectionContent {
   /** Section name, shown in the anchors bar ("" → not listed). */
   heading: string
-  /** « Afficher le nom en bandeau »: the name also opens the section as a hero. */
-  show_hero: RawToggle
-  /** Named fill of the hero (app/utils/fills.ts), "" → the page theme's. */
-  fill: string
-  /** « Inverser le dégradé » of the hero. */
+  /** How its name opens the section ("" on sections saved before the field). */
+  title_display?: SectionTitleDisplay | ''
+  /** Before title_display: opens the section with a large banner holding its name. */
+  show_hero?: RawToggle
+  /** Banner fill (empty = page theme). */
+  fill?: RawFill
   fill_reverse?: RawToggle
-  /** « Fond des barres »: title bars and accordion bars of the section. */
-  bar_fill?: string
+  /** Fill of the title / accordion bars inside the section (empty = page theme). */
+  bar_fill?: RawFill
   bar_fill_reverse?: RawToggle
   body: RawBlocks
 }
@@ -31,21 +38,26 @@ export interface SectionContent {
 /** Titre block: the level is chosen by the front, editors only type the text. */
 export interface HeadingContent {
   text: string
+  /** « Affichage »: bar = « Bandeau », banner = « Pleine page » (empty = bar). */
+  display?: 'bar' | 'banner' | ''
+  fill?: string | null
+  fill_reverse?: RawToggle
 }
 
 /** "Simple": blocks only · "3 colonnes": Sommaire · blocks · Contenus liés. */
 export type AccordionItemLayout = 'single' | 'three_columns'
 
-/** One "Sous-section" of an Accordion block, each with its own optional fill. */
+/** One "Sous-section" of an Accordion block, each with its own optional theme. */
 export interface AccordionItemContent {
   heading: string
   layout: AccordionItemLayout
   body: RawBlocks
   /** "Contenus liés", only used by the "three_columns" layout. */
   aside: RawBlocks
-  /** Named fill of its bar (app/utils/fills.ts), "" → the section's / page theme's. */
-  fill: string
-  /** « Inverser le dégradé » of its bar. */
+  /** "Haut de la fiche": full width above the three columns (banner, accroche). */
+  top?: RawBlocks
+  /** Bar fill of this sub-section (empty = the section's bars, else page theme). */
+  fill?: RawFill
   fill_reverse?: RawToggle
 }
 
@@ -53,31 +65,62 @@ export interface AccordionContent {
   items: AccordionItemContent[]
 }
 
-export interface ParagraphColumn {
-  column_title: string
-  /** Writer HTML. */
-  column_text: string
-}
+/** normal = running text, lead = chapô, highlight = exergue. */
+export type ParagraphTextStyle = 'normal' | 'lead' | 'highlight'
 
 export interface ParagraphContent {
   heading: string
-  /** « 3 colonnes »: the text, then titled columns on the ¾. */
-  layout?: 'text' | 'columns'
-  is_highlighted: RawToggle
+  /** Absent on blocks saved before the field existed. */
+  text_style?: ParagraphTextStyle
+  /** Legacy "Mise en avant" toggle, replaced by text_style: 'highlight'. */
+  is_highlighted?: RawToggle
   /** Writer HTML. */
   text: string
-  columns?: ParagraphColumn[]
   image: KirbyFileRef[]
 }
 
-
 export interface ButtonContent {
   button_label: string
-  /** Kirby link field: page://…, file://…, https://…, mailto:… or tel:… */
+  /** Kirby link field: "page://…", "file://…", URL, "mailto:…" or "tel:…". */
   link: string
 }
 
+export interface TitleBannerContent {
+  /** Plain text, one line per line break (Gaya). */
+  title: string
+  /** Animo capitals line under the title. */
+  caps?: string
+  /** Animo tag, top right ("[AMP]"). */
+  tag?: string
+  fill?: RawFill
+  fill_reverse?: RawToggle
+  text_color?: string
+}
+
+export interface NewsContent {
+  /** "Afficher les événements passés" (absent on blocks saved before it existed). */
+  show_past?: RawToggle
+}
+
+export interface TabsContent {
+  heading: string
+  /** text: writer HTML · programs: "Formations concernées". */
+  tabs: Array<{ label: string, text: string, programs: KirbyPageRef[] }>
+  programs_heading: string
+}
+
+export interface ListColumnsContent {
+  /** text: writer HTML, one paragraph per entry. */
+  groups: Array<{ heading: string, text: string }>
+}
+
+export interface KeyInfoContent {
+  /** label + writer HTML, one arrowed line per paragraph. */
+  items: Array<{ label: string, text: string }>
+}
+
 export interface BenefitsContent {
+  heading?: string
   items: Array<{ pictogram: KirbyFileRef[], heading: string }>
 }
 
@@ -101,11 +144,11 @@ export interface QuoteContent {
   /** Inline writer HTML (italic only). */
   text: string
   author: string
-  alignment: 'center' | 'right'
-  /** Named fill (utils/fills.ts), empty → no background. */
-  fill?: string
-  fill_reverse?: string
-  /** Base color name (utils/colors.ts), empty → the fill's text color or the theme's. */
+  alignment: 'center' | 'right' | 'column'
+  /** Turns the quote into a colored band (empty = page background). */
+  fill?: RawFill
+  fill_reverse?: RawToggle
+  /** jat.cms fields/text_color value (empty = automatic for the fill). */
   text_color?: string
 }
 
@@ -137,9 +180,4 @@ export interface TestimonialContent {
   /** Writer HTML. */
   text: string
   author: string
-}
-
-export interface NewsContent {
-  /** Kirby toggle: « Afficher les événements passés » (on when never set). */
-  show_past?: RawToggle
 }

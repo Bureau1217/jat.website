@@ -9,8 +9,7 @@ function field(value: unknown, max = 100): string | undefined {
 
 /**
  * Newsletter sign-up of the footer form: e-mail (required), first and last
- * name (optional) → the Mailchimp audience. Answers with a status and a
- * message the form shows as is.
+ * name (optional) → the Mailchimp audience (same as jav.website).
  */
 export default defineEventHandler(async (event): Promise<NewsletterResponse> => {
   const body = await readBody<Record<string, unknown>>(event)
@@ -18,12 +17,12 @@ export default defineEventHandler(async (event): Promise<NewsletterResponse> => 
 
   if (!email || !EMAIL_PATTERN.test(email)) {
     setResponseStatus(event, 422)
-    return { status: 'invalid', message: 'L’adresse e-mail n’est pas valide.' }
+    return { status: 'invalid' }
   }
 
   if (!isMailchimpConfigured()) {
     setResponseStatus(event, 503)
-    return { status: 'unavailable', message: 'L’inscription à la newsletter ouvre bientôt.' }
+    return { status: 'unavailable' }
   }
 
   try {
@@ -31,8 +30,8 @@ export default defineEventHandler(async (event): Promise<NewsletterResponse> => 
   } catch (error) {
     console.error('Newsletter sign-up failed:', error)
     setResponseStatus(event, 502)
-    return { status: 'error', message: 'Une erreur est survenue, réessayez ou écrivez-nous.' }
+    return { status: 'error' }
   }
 
-  return { status: 'success', message: 'Merci, vous êtes inscrit·e à la newsletter.' }
+  return { status: 'success' }
 })

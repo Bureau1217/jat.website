@@ -1,9 +1,9 @@
 <template>
-  <UiAsideBox v-if="laureates.length" title="Lauréats">
+  <UiAsideBox v-if="laureates.length" :title="t('Lauréats')">
     <ul class="u-flex u-flex--column u-gap-m">
       <li v-for="(laureate, index) in laureates" :key="index" class="v-block-laureates__item u-flex u-flex--align-center u-gap-m">
         <div class="v-block-laureates__photo">
-          <UiImage v-if="laureate.photo" :file="laureate.photo" cover sizes="4rem" />
+          <UiImage v-if="laureate.photo" :file="laureate.photo" cover sizes="(max-width: 900px) 50vw, 25vw" />
         </div>
         <span class="v-block-laureates__name">{{ laureate.heading }}</span>
       </li>
@@ -34,14 +34,15 @@ const ctaHref = computed(() => resolveKirbyLink(props.block.content.cta?.cta_lin
 <style lang="scss" scoped>
 .v-block-laureates__photo {
   flex-shrink: 0;
-  width: rem(56px);
-  height: rem(56px);
+  width: 56px;
+  height: 56px;
   background: var(--color-surface);
   border-radius: 50%;
   overflow: hidden;
 }
 
 .v-block-laureates__name {
-  @include t-small-bold;
+  font-size: 18px;
+  font-weight: 600;
 }
 </style>

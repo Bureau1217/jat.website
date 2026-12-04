@@ -1,5 +1,5 @@
 <template>
-  <UiAsideBox title="Témoignage">
+  <UiAsideBox :title="t('Témoignage')">
     <figure class="v-block-testimonial u-flex u-flex--column u-gap-s">
       <blockquote class="v-block-testimonial__text">
         <UiRichText :html="block.content.text" />
@@ -24,15 +24,13 @@ defineProps<{
   margin: 0;
 }
 
-// Mockup: testimonials in Gaya italic.
 .v-block-testimonial__text {
-  @include t-link;
   margin: 0;
   font-style: italic;
-  font-weight: 400;
 }
 
 .v-block-testimonial__author {
-  @include t-small-bold;
+  font-size: 16px;
+  font-weight: 700;
 }
 </style>

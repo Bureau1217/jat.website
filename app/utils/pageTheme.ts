@@ -1,21 +1,18 @@
-/** Sections of the site (first URL segment) — default fills (main.scss $section-fills). */
-export const PAGE_SECTIONS = ['home', 'news', 'training', 'school', 'concerts', 'spaces'] as const
-export type PageSection = typeof PAGE_SECTIONS[number]
+import { stripLocale } from '~~/shared/utils/locales'
 
-/** Page themes (main.scss $page-themes): text color and page background. */
-export const PAGE_THEMES = ['base', 'school', 'news'] as const
-export type PageTheme = typeof PAGE_THEMES[number]
+export type PageTheme = 'home' | 'news' | 'training' | 'school' | 'concerts' | 'spaces'
 
 /**
- * Top-level slugs → section: a page and all its children share their
- * section's default fills and theme (set in code, not in the Panel).
- * Several slugs per section absorb the usual Kirby slug variants
- * (with/without article). Pages outside the sections (legal pages,
- * tests…) fall back to home.
+ * Top-level slugs → theme. Jat.cms has no theme field on pages, so the
+ * theme follows the first URL segment: a page and all its children share
+ * their section's colors. Several slugs per theme absorb the usual Kirby
+ * slug variants (with/without article). Unknown sections fall back to home.
  */
-const SECTION_BY_SLUG: Record<string, PageSection> = {
+const THEME_BY_SLUG: Record<string, PageTheme> = {
   'actualites': 'news',
   'agenda': 'news',
+  // Blog data page (articles template)
+  'actualites-blog': 'news',
   'articles': 'news',
   'se-former': 'training',
   'formations': 'training',
@@ -26,13 +23,8 @@ const SECTION_BY_SLUG: Record<string, PageSection> = {
   'espaces': 'spaces'
 }
 
-export function pageSection(path: string): PageSection {
-  const slug = path.split('/').find(Boolean) ?? ''
-  return SECTION_BY_SLUG[slug] ?? 'home'
-}
-
-/** Only L'École (red text) and Actualités / Agenda (gradient background) differ from the base theme. */
 export function pageTheme(path: string): PageTheme {
-  const section = pageSection(path)
-  return section === 'school' || section === 'news' ? section : 'base'
+  // "/en/ecole" belongs to the same section as "/ecole".
+  const slug = stripLocale(path).split('/').find(Boolean) ?? ''
+  return THEME_BY_SLUG[slug] ?? 'home'
 }

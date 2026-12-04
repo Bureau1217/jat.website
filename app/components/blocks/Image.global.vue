@@ -1,20 +1,14 @@
 <template>
-  <figure v-if="images.length" class="v-block-image u-flex u-flex--column u-gap-s" :class="`v-block-image--${mode}`">
-    <!-- Couverture, 1 photo: full-bleed image. -->
-    <UiImage v-if="mode === 'cover'" :file="images[0]!" sizes="100vw" class="v-block-image__cover" />
-    <!-- Couverture, several: full-bleed carousel with dots. -->
-    <UiCarousel v-else-if="mode === 'carousel'" :images="images" variant="full" />
-    <!-- No couverture: photos on the grid (3 per view), or a single one. -->
-    <UiTwoColumns v-else>
-      <UiCarousel v-if="images.length > 1" :images="images" variant="inline" />
-      <div v-else class="v-block-image__single-wrap">
-        <div class="v-block-image__single u-flex u-flex--column u-gap-xs">
-          <UiImage :file="images[0]!" cover sizes="(max-width: 900px) 100vw, 25vw" class="v-block-image__single-media" />
-          <span v-if="images[0]!.caption" class="v-block-image__caption">{{ images[0]!.caption }}</span>
-        </div>
-      </div>
-    </UiTwoColumns>
-    <figcaption v-if="block.content.caption" class="v-block-image__caption" :class="{ 'u-gutter-x': mode !== 'grid' }">
+  <figure
+    v-if="images.length"
+    class="v-block-image u-flex u-flex--column u-gap-s"
+    :class="isCover ? 'v-block-image--cover' : 'u-block'"
+  >
+    <div class="v-block-image__media">
+      <UiCarousel v-if="images.length > 1" :images="images" :variant="isCover ? 'cover' : 'row'" :label="block.content.caption || t('Photos')" />
+      <UiImage v-else :file="images[0]!" :cover="isCover" class="v-block-image__single" />
+    </div>
+    <figcaption v-if="block.content.caption" class="v-block-image__caption" :class="{ 'u-gutter-x': isCover }">
       {{ block.content.caption }}
     </figcaption>
   </figure>
@@ -25,10 +19,8 @@ import type { ImageContent } from '~~/shared/types/blocks'
 import type { KqlBlock, KqlFile } from '~~/shared/types/kql'
 
 /**
- * « Couverture » on: full width — one photo, or a carousel with dots.
- * Off: on the grid — several photos side by side (arrows past 3), or a
- * single photo the width of one column. Photo captions come from each
- * file, the block caption sits under the whole block.
+ * "Couverture" on: full width — one photo, or a carousel with dots.
+ * Off: in the ¾ column — one photo, or a row carousel with arrows (Locaux).
  */
 const props = defineProps<{
   block: KqlBlock<ImageContent>
@@ -37,43 +29,56 @@ const props = defineProps<{
 
 const images = computed(() => resolveKqlFiles(props.block.content.images, props.files))
 const isCover = computed(() => isKirbyTrue(props.block.content.is_cover))
-const mode = computed((): 'cover' | 'carousel' | 'grid' => {
-  if (!isCover.value) return 'grid'
-  return images.value.length > 1 ? 'carousel' : 'cover'
-})
 </script>
 
 <style lang="scss" scoped>
-.v-block-image--grid {
-  padding-block: var(--block-spacing);
-  padding-inline: var(--gutter);
-
-  :deep(.ui-two-columns__main) {
-    min-width: 0;
-  }
-}
-
-.v-block-image__cover {
-  width: 100%;
-}
-
-// One photo, one column wide (mockup: a locaux photo on its own) — from
-// the width of the column it sits in (container query).
-.v-block-image__single-wrap {
+.v-block-image {
+  margin: 0;
   container-type: inline-size;
 }
 
-.v-block-image__single {
-  @include container-wide {
-    width: calc((100% - 2 * var(--grid-gap)) / 3);
+.v-block-image--cover {
+  padding-block: var(--block-spacing);
+}
+
+// Right under a title (Titre block or a section's name, UiTitle.vue), the
+// visual sticks to it (home: « L’École », « Formations »…). Whole selector
+// in :global(): `:global(.a) .b` compiles to `.a`.
+:global(.ui-title + .v-block-image--cover),
+:global(.ui-title + .v-blocks > .v-block-image--cover:first-child),
+:global(.v-block-accordion__top > .v-blocks > .v-block-image--cover:first-child) {
+  padding-top: 0;
+}
+
+// Followed by a colored band (home accroche), the two touch.
+:global(.v-block-image--cover:has(+ .v-block-quote--filled)) {
+  padding-bottom: 0;
+}
+
+// Opening a page (home carousel, Actualités), it sits right under the
+// navigation, fills the rest of the first screen (its bottom edge falls on
+// the fold) and the next block starts right under it.
+:global(.v-page-default > .v-blocks > .v-block-image--cover:first-child) {
+  --opening-height: calc(100svh - var(--navigation-menu-height) - var(--opening-offset, 0px));
+
+  padding-block: 0;
+}
+
+:global(.v-page-default > .v-blocks > .v-block-image--cover:first-child .ui-carousel__slide),
+:global(.v-page-default > .v-blocks > .v-block-image--cover:first-child .v-block-image__single) {
+  aspect-ratio: auto;
+  height: var(--opening-height);
+}
+
+// Same ¼ / ¾ grid as the Paragraph block.
+.v-block-image:not(.v-block-image--cover) .v-block-image__media,
+.v-block-image:not(.v-block-image--cover) .v-block-image__caption {
+  @container (min-width: 900px) {
+    margin-left: calc(25% + var(--spacing-xl) * 0.75);
   }
 }
 
-.v-block-image__single-media {
-  aspect-ratio: 293 / 195;
-}
-
 .v-block-image__caption {
-  @include t-small;
+  font-size: 14px;
 }
 </style>

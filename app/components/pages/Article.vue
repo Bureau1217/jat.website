@@ -1,23 +1,15 @@
 <template>
   <article v-if="page.article" class="v-page-article">
-    <UiImage v-if="page.article.cover" :file="page.article.cover" sizes="100vw" eager class="v-page-article__cover" />
-    <UiBar level="h1" :title="page.title" />
+    <UiImage v-if="page.article.cover" :file="page.article.cover" cover eager class="v-page-article__cover" />
+
+    <h1 class="v-page-article__title u-gutter-x">{{ page.title }}</h1>
+    <p v-if="page.article.subtitle" class="v-page-article__subtitle u-gutter-x">{{ page.article.subtitle }}</p>
 
     <div class="v-page-article__body u-block">
-      <div class="v-page-article__grid">
-        <div class="v-page-article__main u-flex u-flex--column u-gap-2xl">
-          <p v-if="page.article.categories.length || page.article.publishedAt" class="v-page-article__meta u-flex u-flex--wrap">
-            <span v-for="category in page.article.categories" :key="category" class="v-page-article__category"># {{ category }}</span>
-            <time v-if="page.article.publishedAt" :datetime="page.article.publishedAt">{{ formatEventDate(page.article.publishedAt) }}</time>
-          </p>
-          <p v-if="page.article.subtitle" class="v-page-article__subtitle">{{ page.article.subtitle }}</p>
-          <UiRichText v-if="page.article.text" :html="page.article.text" class="v-page-article__text" />
-        </div>
-      </div>
-    </div>
-
-    <div v-if="page.article.gallery.length" class="v-page-article__gallery u-block">
-      <UiCarousel :images="page.article.gallery" variant="inline" />
+      <UiRichText v-if="page.article.text" :html="page.article.text" wide class="v-page-article__text" />
+      <aside v-if="page.article.gallery.length" class="v-page-article__aside u-nested" :aria-label="t('Galerie')">
+        <UiAsideGallery :images="page.article.gallery" />
+      </aside>
     </div>
   </article>
 </template>
@@ -26,10 +18,10 @@
 import type { KqlPage } from '~~/shared/types/kql'
 
 /**
- * « Actualités » blog article (jat.cms `article` template), as in the
- * mockup: photo across the page, title bar, then # categories and date,
- * subtitle and text on three of the four columns; the optional photo
- * gallery below as a carousel.
+ * Actualités article (jat.cms `article` template), mockup B18: the visual
+ * filling the first screen, a title bar, a subtitle bar, then the text on
+ * about 60 % of the width (gallery beside it). No category nor date: the
+ * mockup shows none.
  */
 defineProps<{
   page: KqlPage
@@ -38,49 +30,60 @@ defineProps<{
 
 <style lang="scss" scoped>
 .v-page-article__cover {
-  width: 100%;
-  max-height: 80vh;
-  object-fit: cover;
-}
+  height: calc(100svh - var(--navigation-menu-height));
 
-.v-page-article__body {
-  container-type: inline-size;
-  padding-top: calc(2 * var(--block-spacing));
-}
-
-.v-page-article__grid {
-  @include grid-columns;
-}
-
-.v-page-article__main {
-  min-width: 0;
-
-  @include container-wide {
-    grid-column: 1 / span 3;
+  @media (max-width: $breakpoint-mobile) {
+    height: auto;
+    aspect-ratio: 4 / 3;
   }
 }
 
-.v-page-article__meta {
-  @include t-p-medium;
-  gap: var(--spacing-xs) var(--spacing-xl);
-}
+// Title bar then subtitle bar, on the section's gradient and its reverse.
+.v-page-article__title {
+  padding-block: var(--spacing-4xl);
+  background: var(--theme-gradient);
+  font-size: 72px;
+  line-height: 1.07;
+  text-transform: uppercase;
 
-.v-page-article__category {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
+  @media (max-width: $breakpoint-mobile) {
+    font-size: 36px;
+  }
 }
 
 .v-page-article__subtitle {
-  @include t-h3;
+  padding-block: var(--spacing-3xl);
+  background: var(--theme-bar-gradient);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+
+  @media (max-width: $breakpoint-mobile) {
+    font-size: 26px;
+  }
 }
 
-.v-page-article__text {
-  @include t-p;
+.v-page-article__body {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: var(--spacing-5xl);
+  align-items: start;
+
+  @media (max-width: $breakpoint-mobile) {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-2xl);
+  }
 }
 
-// Space before the footer, after whichever comes last.
-.v-page-article > :last-child {
-  padding-bottom: var(--space-section);
+// Writer HTML: v-html content, hence :deep().
+.v-page-article__text :deep(p) {
+  margin-bottom: var(--spacing-xs);
+  font-size: 20px;
+  line-height: 1.24;
+}
+
+.v-page-article__aside {
+  min-width: 0;
 }
 </style>

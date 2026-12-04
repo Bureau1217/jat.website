@@ -1,9 +1,14 @@
 <template>
-  <Anchors :blocks="page.blocks" />
+  <!-- The Repères bar is mounted by app.vue (it slides between pages, over
+       the top of the opening banner: it takes no room). -->
   <article class="v-page-default">
-    <header v-if="!isHome" class="v-page-default__hero u-gutter-x u-flex u-flex--align-center u-flex--justify-center">
-      <h1 class="v-page-default__title">{{ page.title }}</h1>
-    </header>
+    <UiPageHero
+      v-if="page.hero.title"
+      :title="page.hero.title"
+      :signature="page.hero.signature"
+      :fill-value="page.hero.fill"
+    />
+    <h1 v-else class="u-visually-hidden">{{ page.title }}</h1>
     <Blocks :blocks="page.blocks" :files="page.files" :pages="page.pages" />
   </article>
 </template>
@@ -11,29 +16,12 @@
 <script setup lang="ts">
 import type { KqlPage } from '~~/shared/types/kql'
 
-/** Site page (jat.cms `default` template): hero with the title (except on the home page) + blocks of the `body` field. */
-const props = defineProps<{
+/**
+ * Site page (jat.cms `default` template): optional banner ("Titre du
+ * bandeau" filled — the home and Agenda pages open on their own blocks) +
+ * blocks of the `body` field.
+ */
+defineProps<{
   page: KqlPage
 }>()
-
-// The home page opens straight on its photo carousel (mockup: no title hero).
-const isHome = computed(() => props.page.id === 'home')
 </script>
-
-<style lang="scss" scoped>
-// Space before the footer after the last text block.
-.v-page-default > :deep(.v-blocks > .u-block:last-child) {
-  padding-bottom: var(--space-section);
-}
-
-// Mockup: 711px hero, page title in Animo display on the page hero fill.
-.v-page-default__hero {
-  min-height: fluid(280px, 711px);
-  @include fill-background(hero);
-  text-align: center;
-}
-
-.v-page-default__title {
-  @include t-display;
-}
-</style>

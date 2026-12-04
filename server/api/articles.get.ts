@@ -1,23 +1,31 @@
 import type { KqlArticle } from '~~/shared/types/kql'
 
-type RawArticle = Omit<KqlArticle, 'isFeatured'> & { isFeatured: boolean | null }
+interface RawArticle extends Omit<KqlArticle, 'isFeatured'> {
+  isFeatured: boolean | null
+}
 
 /**
- * Every published article of the « Actualités » blog, most recent first.
- * Fetched by template (like the events) so it doesn't depend on the slug
- * editors give the data page.
+ * Every published article of the Actualités blog, most recent first.
+ * Fetched by template rather than by the blog page's slug, like events.
  */
-export default defineEventHandler(async (): Promise<KqlArticle[]> => {
+export default defineEventHandler(async (event): Promise<KqlArticle[]> => {
   const articles = await kqlFetch<RawArticle[]>({
     query: 'site.index.filterBy("intendedTemplate", "article").sortBy("published_at", "desc")',
     select: {
       id: true,
       uri: 'page.uri',
       title: true,
-      isFeatured: 'page.is_featured.toBool',
-      ...ARTICLE_SELECT
+      subtitle: 'page.subtitle',
+      publishedAt: 'page.published_at.toDate("Y-m-d")',
+      categories: 'page.categories.split',
+      cover: {
+        query: 'page.cover.toFile',
+        select: FILE_SELECT
+      },
+      excerpt: 'page.text.excerpt(180)',
+      isFeatured: 'page.is_featured.toBool'
     }
-  })
+  }, requestLocale(event))
 
   return (articles ?? []).map(article => ({
     ...article,

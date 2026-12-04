@@ -1,5 +1,5 @@
 <template>
-  <UiAsideBox v-if="programs.length" title="Formations en lien">
+  <UiAsideBox v-if="programs.length" :title="t('Formations en lien')">
     <ul class="v-block-related-programs u-flex u-flex--column u-gap-s">
       <li v-for="program in programs" :key="program.id" class="u-flex u-flex--column u-gap-xxs">
         <span v-if="program.parentTitle" class="v-block-related-programs__group">{{ program.parentTitle }}</span>
@@ -24,10 +24,12 @@ const programs = computed(() => resolvePageRefs(props.block.content.programs, pr
 
 <style lang="scss" scoped>
 .v-block-related-programs__group {
-  @include t-small;
+  font-size: 13px;
+  text-transform: uppercase;
 }
 
 .v-block-related-programs__title {
-  @include t-small-bold;
+  font-size: 18px;
+  font-weight: 600;
 }
 </style>

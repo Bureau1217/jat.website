@@ -27,8 +27,6 @@ export interface KqlFile {
   uuid: string
   /** Panel focal point ("x% y%"), "" when unset — see app/utils/objectPosition.ts. */
   focus: string | null
-  /** Optional caption (jat.cms: files/image.yml). */
-  caption: string | null
 }
 
 /**
@@ -53,7 +51,7 @@ export interface KqlPageRef {
   location: string | null
   categories: string[]
   cover: KqlFile | null
-  /** `event` template: plain-text start of the description. */
+  /** `event` template: plain-text start of the text ("" when empty). */
   excerpt: string | null
 }
 
@@ -69,20 +67,17 @@ export interface KqlBlock<TContent = Record<string, unknown>> {
 
 export interface KqlPage {
   id: string
+  /** "page://<uuid>" — matches team / course refs. */
+  uuid: string
+  /** null for a top-level page. */
+  parentTitle: string | null
+  /** Published subpages, two levels deep (listing templates). */
+  children: KqlPageChild[]
+  /** `program` template fields (null on every other template). */
+  program: KqlProgramFields | null
   uri: string
   title: string
   template: string
-  /** « Fond de la navigation » picked in the Panel, null → the theme's. */
-  headerFill: string | null
-  /** « Inverser le dégradé » for the navigation fill. */
-  headerFillReverse: boolean
-  /** « Fond de la page » picked in the Panel, null → the theme's page background. */
-  pageFill: string | null
-  /** « Inverser le dégradé » for the page background. */
-  pageFillReverse: boolean
-  /** « SEO » tab — null when left empty (usePageSeo falls back). */
-  seoTitle: string | null
-  seoDescription: string | null
   /** Every file of the page — block file refs are resolved against it by uuid. */
   files: KqlFile[]
   /** Pages referenced anywhere in `blocks`. */
@@ -93,6 +88,54 @@ export interface KqlPage {
   event: KqlEventFields | null
   /** `article` template fields (null on every other template). */
   article: KqlArticleFields | null
+  /** "Fond de la navigation" (jat.cms fields/fill value); null = page theme. */
+  headerFill: KqlFillValue | null
+  /** « Fond de la page » (jat.cms fields/fill value); null = the theme's page background. */
+  pageFill: KqlFillValue | null
+  /** Page banner, shown when its title is filled: title, italic signature, fill (null = page theme). */
+  hero: {
+    title: string | null
+    signature: string | null
+    fill: KqlFillValue | null
+  }
+  /** « SEO » tab — null when left empty (usePageSeo falls back). */
+  seoTitle: string | null
+  seoDescription: string | null
+}
+
+/** A jat.cms fields/fill value with its "Inverser le dégradé" toggle. */
+export interface KqlFillValue {
+  fill: string
+  reverse: boolean
+}
+
+export interface KqlPageChild {
+  id: string
+  uuid: string
+  uri: string
+  title: string
+  template: string
+  /** `program` template: writer HTML. */
+  description: string | null
+  children: KqlPageChild[]
+}
+
+export interface KqlProgramFields {
+  /** Writer HTML ("Descriptif"). */
+  description: string | null
+  /** Writer HTML ("Déroulé"). */
+  outline: string | null
+}
+
+export interface KqlArticleFields {
+  subtitle: string | null
+  /** "Y-m-d". */
+  publishedAt: string | null
+  categories: string[]
+  cover: KqlFile | null
+  /** Writer HTML. */
+  text: string | null
+  gallery: KqlFile[]
 }
 
 export interface KqlEventFields {
@@ -108,33 +151,6 @@ export interface KqlEventFields {
   gallery: KqlFile[]
 }
 
-/** « Actualités » blog article (`article` template), as listed by the Articles block. */
-export interface KqlArticle {
-  id: string
-  uri: string
-  title: string
-  subtitle: string | null
-  /** Y-m-d. */
-  publishedAt: string | null
-  categories: string[]
-  cover: KqlFile | null
-  /** Plain-text start of the text. */
-  excerpt: string | null
-  /** « À la une » in the Panel — one article at most (jat.cms exclusive-toggle plugin). */
-  isFeatured: boolean
-}
-
-/** `article` page: the fields its template shows. */
-export interface KqlArticleFields {
-  subtitle: string | null
-  publishedAt: string | null
-  categories: string[]
-  cover: KqlFile | null
-  /** Writer HTML. */
-  text: string | null
-  gallery: KqlFile[]
-}
-
 /** One event of the Agenda, as listed by the News block. */
 export interface KqlEvent {
   id: string
@@ -146,9 +162,24 @@ export interface KqlEvent {
   location: string | null
   categories: string[]
   cover: KqlFile | null
-  /** Plain-text start of the description. */
+  /** Plain-text start of the event text (cards). */
   excerpt: string | null
-  /** « À la une » in the Panel — one event at most (jat.cms exclusive-toggle plugin). */
+  /** "À la une" in the Panel. */
+  isFeatured: boolean
+}
+
+/** Article of the Actualités blog (jat.cms `article` template). */
+export interface KqlArticle {
+  id: string
+  uri: string
+  title: string
+  subtitle: string | null
+  /** "Y-m-d". */
+  publishedAt: string | null
+  categories: string[]
+  cover: KqlFile | null
+  excerpt: string | null
+  /** "À la une" in the Panel. */
   isFeatured: boolean
 }
 
@@ -165,6 +196,22 @@ export interface KqlTeamMember {
   /** Teaching staff only: personal website. */
   websiteUrl: string | null
   photo: KqlFile | null
+  /** Teaching staff only: published courses they teach ("Ateliers" column). */
+  courses: Array<{ id: string, title: string, uri: string }>
+  /** Fiche dépliable (null = the row doesn't open). */
+  profile: KqlTeamMemberProfile | null
+}
+
+export interface KqlTeamMemberProfile {
+  /** Writer HTML ("Parcours"). */
+  bio: string | null
+  /** Writer HTML, one paragraph per line. */
+  cursus: string | null
+  bands: string | null
+  collaborations: string | null
+  links: Array<{ label: string, url: string }>
+  /** YouTube / Vimeo page URLs. */
+  videos: string[]
 }
 
 export interface KqlTeam {
@@ -179,6 +226,11 @@ export interface KqlNavItem {
   id: string
   title: string
   uri: string
+}
+
+/** Top-level page of the header nav, with its listed subpages. */
+export interface KqlNavSection extends KqlNavItem {
+  children: KqlNavItem[]
 }
 
 export interface KqlAddress {
@@ -225,9 +277,14 @@ export interface KqlSiteInfo {
   phone: string | null
   openingHours: KqlOpeningHours[]
   transports: KqlTransport[]
-  /** Violences et harcèlement sexistes et sexuels. */
-  vhssReferents: KqlReferent[]
   disabilityReferents: KqlReferent[]
+  vhssReferents: KqlReferent[]
+  /**
+   * action: form URL of the e-mailing tool. api: sign-ups go through
+   * /api/newsletter (Mailchimp configured), which wins over `action`.
+   * Neither: no form.
+   */
+  newsletter: { text: string | null, action: string | null, api: boolean }
   credits: KqlCredit[]
   footerPages: KqlNavItem[]
   /** Only the networks with a URL filled in. */
@@ -236,9 +293,7 @@ export interface KqlSiteInfo {
   legalLinks: KqlLink[]
   /** Writer HTML. */
   accessibilityText: string | null
-  /** « Newsletter » invitation, above the word Newsletter in the footer. */
-  newsletterText: string | null
-  /** « SEO » tab: default meta description and site-wide share image. */
+  /** « SEO » tab: default meta description and share image (absolute URL). */
   seoDescription: string | null
   seoImage: string | null
 }

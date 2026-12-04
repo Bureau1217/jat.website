@@ -1,14 +1,12 @@
 <template>
-  <div class="ui-map">
-    <iframe
-      class="ui-map__frame"
-      :src="embedUrl"
-      :title="`Carte : ${address}`"
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade"
-      allowfullscreen
-    />
-  </div>
+  <iframe
+    class="ui-map"
+    :src="embedUrl"
+    :title="`${t('Carte')} : ${address}`"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    allowfullscreen
+  />
 </template>
 
 <script setup lang="ts">
@@ -24,19 +22,14 @@ const embedUrl = computed(() =>
 </script>
 
 <style lang="scss" scoped>
-// Shape follows its own width (container query): square when narrow.
 .ui-map {
-  container-type: inline-size;
-}
-
-.ui-map__frame {
   display: block;
   width: 100%;
-  aspect-ratio: 1;
+  aspect-ratio: 16 / 9;
   border: 0;
 
-  @include container-wide {
-    aspect-ratio: 16 / 9;
+  @media (max-width: $breakpoint-mobile) {
+    aspect-ratio: 1;
   }
 }
 </style>

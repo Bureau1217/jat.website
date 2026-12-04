@@ -17,34 +17,22 @@ export const FILE_SELECT = {
   height: 'file.resize(2000).height',
   extension: true,
   uuid: 'file.uuid',
-  focus: 'file.focus',
-  caption: 'file.caption'
+  focus: 'file.focus'
 }
 
 /** Fields of the `event` template (jat.cms: site/blueprints/pages/event.yml). */
-/** Fields every card shows, events and articles alike. */
-export const CARD_SELECT = {
-  categories: 'page.categories.split',
-  // Plain-text start of the text, for the cards (no HTML).
-  excerpt: 'page.text.excerpt(180)',
-  cover: {
-    query: 'page.cover.toFile',
-    select: FILE_SELECT
-  }
-}
-
 export const EVENT_SELECT = {
   startDate: 'page.start_date.toDate("Y-m-d")',
   endDate: 'page.end_date.toDate("Y-m-d")',
   schedule: 'page.schedule',
   location: 'page.location',
-  ...CARD_SELECT
-}
-
-export const ARTICLE_SELECT = {
-  subtitle: 'page.subtitle',
-  publishedAt: 'page.published_at.toDate("Y-m-d")',
-  ...CARD_SELECT
+  categories: 'page.categories.split',
+  cover: {
+    query: 'page.cover.toFile',
+    select: FILE_SELECT
+  },
+  // Teaser text of the cards (Agenda, Actualités): plain text, cut by Kirby.
+  excerpt: 'page.text.excerpt(180)'
 }
 
 /**
@@ -59,7 +47,8 @@ export const PAGE_REF_SELECT = {
   title: true,
   template: 'page.intendedTemplate',
   status: 'page.status',
-  parentTitle: 'page.parent.title',
+  // Null-safe: a top-level page (Button to a section) has no parent.
+  parentTitle: 'page.parent?.title',
   description: 'page.description',
   ...EVENT_SELECT
 }

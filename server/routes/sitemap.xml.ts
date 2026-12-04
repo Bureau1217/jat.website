@@ -1,4 +1,5 @@
 import type { SitemapEntry } from '../utils/sitemap'
+import { LOCALES, withLocale } from '~~/shared/utils/locales'
 
 interface SitemapPage {
   id: string
@@ -6,12 +7,14 @@ interface SitemapPage {
   modified: string | null
 }
 
-// Templates the front renders (see app/pages/[...slug].vue). Data pages
-// (informations, teams, agenda, programs) have no page of their own.
-const PUBLIC_TEMPLATES = ['default', 'event', 'article']
+// Templates the front renders as a page (see app/pages/[...slug].vue).
+const PUBLIC_TEMPLATES = [
+  'default', 'event', 'article', 'agenda', 'articles', 'programs', 'program_group',
+  'program', 'teams', 'team', 'team_member', 'informations'
+]
 
 // Pages that exist but stay out of the sitemap, by Kirby page id.
-const EXCLUDED_IDS = ['page-dev', 'mentions-legales']
+const EXCLUDED_IDS = ['page-dev', 'test-blocks', 'mentions-legales']
 
 // Most important pages first for crawlers (keyed by Kirby page id). Any
 // other page falls back to a medium default, events to the lowest tier.
@@ -33,20 +36,23 @@ function siteOrigin(event: Parameters<typeof getRequestURL>[0]): string {
   return getRequestURL(event, { xForwardedHost: true, xForwardedProto: true }).origin
 }
 
-function entryFor(page: SitemapPage): SitemapEntry {
+/** One entry per language, each listing all of them as alternates. */
+function entriesFor(page: SitemapPage): SitemapEntry[] {
   const known = PAGE_PRIORITY[page.id]
-  return {
-    loc: page.id === 'home' ? '/' : `/${page.id}`,
+  const path = page.id === 'home' ? '/' : `/${page.id}`
+  const alternates = Object.fromEntries(LOCALES.map(locale => [locale, withLocale(path, locale)]))
+  return LOCALES.map(locale => ({
+    loc: withLocale(path, locale),
     lastmod: page.modified ?? undefined,
     changefreq: known?.changefreq ?? 'monthly',
-    priority: known?.priority ?? (page.template === 'event' ? 0.4 : 0.6)
-  }
+    priority: known?.priority ?? (page.template === 'event' ? 0.4 : 0.6),
+    alternates
+  }))
 }
 
-/** /sitemap.xml — every published page the front renders. */
+/** /sitemap.xml — every published page the front renders, in French and English. */
 export default defineCachedEventHandler(async (event) => {
-  // site.index never includes drafts; unlisted pages (e.g. page-dev) are
-  // excluded by id above.
+  // site.index never includes drafts; unlisted test pages are excluded by id.
   const pages = await kqlFetch<SitemapPage[] | null>({
     query: 'site.index',
     select: {
@@ -58,7 +64,7 @@ export default defineCachedEventHandler(async (event) => {
 
   const entries = (pages ?? [])
     .filter(page => PUBLIC_TEMPLATES.includes(page.template) && !EXCLUDED_IDS.includes(page.id))
-    .map(entryFor)
+    .flatMap(entriesFor)
     .sort((a, b) => (a.loc === '/' ? -1 : b.loc === '/' ? 1 : a.loc.localeCompare(b.loc)))
 
   setHeader(event, 'Content-Type', 'application/xml; charset=utf-8')

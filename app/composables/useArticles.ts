@@ -1,6 +1,10 @@
 import type { KqlArticle } from '~~/shared/types/kql'
 
-/** Every article of the « Actualités » blog, most recent first — shared by every Articles block of a page. */
+/** Every published article — shared by every Actualités block of a page. */
 export function useArticles() {
-  return useFetch<KqlArticle[]>('/api/articles', { key: 'articles' })
+  const locale = useLocale()
+  return useFetch<KqlArticle[]>('/api/articles', {
+    query: { lang: locale },
+    key: () => `articles:${locale.value}`
+  })
 }

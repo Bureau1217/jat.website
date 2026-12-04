@@ -9,11 +9,6 @@ export default defineNuxtConfig({
       // Each page builds its complete title itself (usePageSeo.ts): no
       // template on top.
       titleTemplate: '%s',
-      meta: [
-        { name: 'description', content: 'Jazz à Tours — école de jazz et de musiques actuelles à Tours.' },
-        { property: 'og:type', content: 'website' },
-        { property: 'og:site_name', content: 'Jazz à Tours' }
-      ],
       link: [
         { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
         { rel: 'icon', type: 'image/png', href: '/FaviconJAT.png', sizes: '512x512' },
@@ -45,7 +40,8 @@ export default defineNuxtConfig({
     apiAuthEmail: '',
     apiAuthPassword: '',
     // Newsletter (server/api/newsletter.post.ts): NUXT_MAILCHIMP_API_KEY /
-    // NUXT_MAILCHIMP_LIST_ID. Empty: the form answers that sign-up isn't open yet.
+    // NUXT_MAILCHIMP_LIST_ID. Empty: the footer falls back to the form
+    // address set in « Informations générales », if any.
     mailchimp: {
       apiKey: '',
       listId: ''

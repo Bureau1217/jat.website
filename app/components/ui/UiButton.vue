@@ -43,15 +43,18 @@ const tag = computed(() => {
 // Mockup « Bouton »: pill 50px high, 1px outline, Rebond Light 16. Colors
 // come from --button-* (main.scss), which follow the page theme.
 .ui-button {
-  @include t-small;
-  min-height: rem(50px);
+  min-height: 50px;
   width: fit-content;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.28;
   cursor: pointer;
   text-decoration: none;
 }
 
 .ui-button--primary {
-  padding: rem(15px) rem(19px);
+  padding: 15px 19px;
   background: var(--button-background);
   color: var(--button-text);
   border: 1px solid var(--button-border);

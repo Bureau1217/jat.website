@@ -1,13 +1,13 @@
 <template>
-  <UiAsideBox v-if="images.length" title="Photos">
-    <UiCarousel :images="images" variant="aside" />
+  <UiAsideBox v-if="images.length" :title="t('Galerie photos')">
+    <UiGallery :images="images" />
   </UiAsideBox>
 </template>
 
 <script setup lang="ts">
 import type { KqlFile } from '~~/shared/types/kql'
 
-/** "Photos" box — Gallery block (Accordion "3 colonnes") and event page. Several photos: mini carousel. */
+/** "Galerie photos" box — Gallery block (Accordion "3 colonnes") and event page. */
 defineProps<{
   images: KqlFile[]
 }>()

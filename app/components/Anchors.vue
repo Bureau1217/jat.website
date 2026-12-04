@@ -1,11 +1,16 @@
 <template>
-  <nav v-if="anchors.length" class="v-anchors u-gutter-x" aria-label="Sections de la page">
-    <ul class="v-anchors__list u-flex u-flex--align-center">
-      <li v-for="anchor in anchors" :key="anchor.id">
-        <!-- Mockup « Menu-Repères »: ○ + section name, ● on the current one. -->
-        <UiDotItem :href="`#${anchor.id}`" :active="anchor.id === activeId" class="v-anchors__link">
-          {{ anchor.label }}
-        </UiDotItem>
+  <nav v-if="items.length" class="v-anchors u-gutter-x" :class="`u-theme--${pageTheme(path)}`" :aria-label="t(anchors.length ? 'Sections de la page' : 'Pages de la rubrique')">
+    <ul ref="list" class="v-anchors__list u-flex u-flex--align-center">
+      <li v-for="item in items" :key="item.id">
+        <NuxtLink
+          :to="item.to"
+          class="v-anchors__link u-flex u-flex--align-center u-gap-xs"
+          :class="{ 'is-active': item.isActive }"
+          :aria-current="item.isActive ? (anchors.length ? 'location' : 'page') : undefined"
+        >
+          <span class="v-anchors__marker" aria-hidden="true" />
+          {{ item.label }}
+        </NuxtLink>
       </li>
     </ul>
   </nav>
@@ -13,13 +18,46 @@
 
 <script setup lang="ts">
 import type { KqlBlock } from '~~/shared/types/kql'
+import { stripLocale } from '~~/shared/utils/locales'
 
+/**
+ * "Repères" bar under the navigation (mockup G1): the sections of the page
+ * when it has named ones, else the listed subpages of its section of the
+ * site (e.g. the Espaces). Mounted once by app.vue, which passes the page
+ * it belongs to: the path is a prop, not the route, so a bar sliding away
+ * keeps the content and colors of the page it is leaving.
+ */
 const props = defineProps<{
+  /** Path of the page (current locale) the bar belongs to. */
+  path: string
   blocks?: KqlBlock[]
 }>()
 
+const { data: nav } = await useSiteNav()
+
 const anchors = computed(() => sectionAnchors(props.blocks))
 const activeId = ref<string | null>(null)
+
+// Subpages of the top-level page this route belongs to.
+const sectionPages = computed(() => {
+  const slug = stripLocale(props.path).split('/').find(Boolean)
+  const section = (nav.value ?? []).find(item => item.uri === slug)
+  return section?.children ?? []
+})
+
+const items = computed(() => anchors.value.length
+  ? anchors.value.map(anchor => ({
+      id: anchor.id,
+      label: anchor.label,
+      to: { hash: `#${anchor.id}` },
+      isActive: anchor.id === activeId.value
+    }))
+  : sectionPages.value.map(page => ({
+      id: page.id,
+      label: page.title,
+      to: pagePath(page),
+      isActive: stripLocale(props.path) === `/${page.uri}`
+    })))
 
 // The active anchor is the last section whose top has scrolled past the
 // sticky bars: a thin observation band right below them.
@@ -27,8 +65,8 @@ let observer: IntersectionObserver | null = null
 
 function observeSections(): void {
   observer?.disconnect()
-  // The heights are rem / clamp() values: resolve them to px for rootMargin.
-  const barsHeight = Math.round(cssLengthToPx('calc(var(--navigation-menu-height) + var(--anchors-height))'))
+  // The nav height is fluid (clamp/min/max): measured, not parsed.
+  const barsHeight = cssLengthToPx('calc(var(--navigation-menu-height) + var(--anchors-height))')
 
   observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -42,61 +80,86 @@ function observeSections(): void {
   }
 }
 
-onMounted(observeSections)
+// On a phone the bar scrolls sideways: keep the current item in view.
+const list = useTemplateRef<HTMLUListElement>('list')
+
+function revealActive(): void {
+  const active = list.value?.querySelector<HTMLElement>('.is-active')
+  if (!list.value || !active || list.value.scrollWidth <= list.value.clientWidth) return
+  const item = active.getBoundingClientRect()
+  const bar = list.value.getBoundingClientRect()
+  const offset = item.left + item.width / 2 - (bar.left + bar.width / 2)
+  list.value.scrollBy({ left: offset, behavior: reducedMotion() ? 'auto' : 'smooth' })
+}
+
+watch(activeId, () => nextTick(revealActive))
+onMounted(() => {
+  observeSections()
+  revealActive()
+})
 watch(anchors, () => nextTick(observeSections))
 onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <style lang="scss" scoped>
-// Sticks right under the navigation menu.
+// Sticks right under the navigation menu, laid over the top of the page:
+// it takes no room (negative margin), so the page doesn't move when it
+// slides in or out (app.vue). Pages with a bar open on a full-screen banner.
 .v-anchors {
   position: sticky;
   top: var(--navigation-menu-height);
+  margin-bottom: calc(-1 * var(--anchors-height));
   z-index: 999;
   background: var(--theme-anchors-background);
   color: var(--theme-anchors-text);
 }
 
-// Centered on the page, 40px apart. Too many sections for the width:
-// scroll sideways rather than wrap.
+// Centered on the page, 40px apart. Too many items for the width scroll
+// sideways rather than wrap (« safe »: when they overflow, start from the
+// left instead of cutting the first ones off).
 .v-anchors__list {
-  height: var(--anchors-height);
-  // « safe »: when the entries overflow, start from the left instead of
-  // cutting the first ones off.
   justify-content: safe center;
   gap: var(--spacing-3xl);
+  height: var(--anchors-height);
   overflow-x: auto;
   scrollbar-width: none;
   white-space: nowrap;
 
-  // Scrolling list: start from the left so the first entries stay reachable.
   @media (max-width: $breakpoint-mobile) {
     justify-content: flex-start;
+    gap: var(--spacing-xl);
   }
 }
 
-// Dot + name, no underline; the other entries are slightly dimmed.
+// One line each: the bar scrolls sideways (flex items wrap their text
+// otherwise, nowrap on the list doesn't reach them).
+.v-anchors__list > li {
+  flex-shrink: 0;
+}
+
 .v-anchors__link {
-  @include t-small-bold;
-  align-items: center;
-  gap: var(--spacing-xs);
-  opacity: 0.8;
-  transition: opacity 0.2s ease;
+  white-space: nowrap;
+  font-size: 16px;
 
-  // Mockup: 16px dot for 16px text.
-  :deep(.ui-dot-item__dot) {
-    width: 1em;
-    height: 1em;
-    margin-top: 0;
+  @media (max-width: $breakpoint-mobile) {
+    font-size: 14px;
   }
 
-  &:hover,
-  &.is-active {
-    opacity: 1;
-  }
+  font-weight: 700;
+  line-height: 1.28;
+  text-decoration: none;
+}
 
-  &:hover :deep(.ui-dot-item__label) {
-    text-decoration: none;
+// Radio-like dot, filled on the current section / page.
+.v-anchors__marker {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+
+  .is-active & {
+    background: currentColor;
   }
 }
 </style>

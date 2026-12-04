@@ -1,37 +1,56 @@
 <template>
-  <section :id="block.id" class="v-block-section" :style="barStyle">
-    <div
-      v-if="showHero"
-      class="v-block-section__hero u-gutter-x u-flex u-flex--align-center u-flex--justify-center"
-      :style="heroStyle"
-    >
-      <h2 class="v-block-section__hero-title">{{ block.content.heading }}</h2>
-    </div>
+  <section :id="block.id" class="v-block-section" :class="{ 'v-block-section--school': isSchool }" :style="barVariables">
+    <UiTitle
+      v-if="titleDisplay !== 'none'"
+      :text="heading"
+      :variant="titleDisplay"
+      :fill="titleDisplay === 'banner' ? block.content.fill : null"
+      :fill-reverse="block.content.fill_reverse"
+    />
     <Blocks :blocks="body" :files="files" :pages="pages" />
   </section>
 </template>
 
 <script setup lang="ts">
-import type { SectionContent } from '~~/shared/types/blocks'
+import type { SectionContent, SectionTitleDisplay } from '~~/shared/types/blocks'
 import type { KqlBlock, KqlFile, KqlPageRefs } from '~~/shared/types/kql'
 
-/**
- * Groups blocks; its name labels the anchors bar. « Afficher en bandeau »
- * also opens the section with its name on a hero fill (mockup: « Les
- * équipes », « Formations professionnalisantes »), the page theme's hero
- * fill unless the section picks a named one.
- */
 const props = defineProps<{
   block: KqlBlock<SectionContent>
   files?: KqlFile[]
   pages?: KqlPageRefs
 }>()
 
-const body = computed(() => parseKqlBlocks(props.block.content.body))
-const showHero = computed(() => isKirbyTrue(props.block.content.show_hero) && Boolean(props.block.content.heading?.trim()))
-const heroStyle = computed(() => fillStyle(props.block.content.fill, props.block.content.fill_reverse, 'hero'))
-// « Fond des barres »: every title bar and accordion bar of the section.
-const barStyle = computed(() => fillStyle(props.block.content.bar_fill, props.block.content.bar_fill_reverse, 'bar'))
+const heading = computed(() => props.block.content.heading?.trim() ?? '')
+
+const blocks = computed(() => parseKqlBlocks(props.block.content.body))
+
+// The old way of titling a section: a Titre block repeating its name.
+const leadsWithName = computed(() => {
+  const first = blocks.value[0]
+  return first?.type === 'heading' && String(first.content.text ?? '').trim() === heading.value
+})
+
+// « Affichage du nom ». Sections saved before the field keep their look:
+// the banner toggle, else a bar if a Titre block repeated the name.
+const titleDisplay = computed<SectionTitleDisplay>(() => {
+  if (heading.value === '') return 'none'
+  const chosen = props.block.content.title_display
+  if (chosen) return chosen
+  if (isKirbyTrue(props.block.content.show_hero)) return 'banner'
+  return leadsWithName.value ? 'bar' : 'none'
+})
+
+// A leftover Titre block repeating the name would show it twice.
+const body = computed(() => titleDisplay.value !== 'none' && leadsWithName.value ? blocks.value.slice(1) : blocks.value)
+
+// A section in L'École's colors on another page (home: « L'École »,
+// « Infos pratiques ») takes its red running text too, as on the École page.
+// Jat.cms sections have no theme field: the bar fill tells.
+const isSchool = computed(() => /^(degrade|aplat)-ecole/.test(props.block.content.bar_fill ?? ''))
+
+// Inherited by the Titre and Accordion bars of the section.
+const barVariables = computed(() => fillVariables('bar', resolveFill(props.block.content.bar_fill, props.block.content.bar_fill_reverse)))
 </script>
 
 <style lang="scss" scoped>
@@ -40,24 +59,14 @@ const barStyle = computed(() => fillStyle(props.block.content.bar_fill, props.bl
   scroll-margin-top: calc(var(--navigation-menu-height) + var(--anchors-height));
 }
 
-// Mockup: 500px hero of a rubrique.
-.v-block-section__hero {
-  min-height: fluid(240px, 500px);
-  @include fill-background(hero);
-  text-align: center;
-}
+// The school theme's ink only (main.scss, .u-theme--school): the bars and
+// banner keep their own fills.
+.v-block-section--school {
+  --color-text: var(--theme-school-ink);
+  --color-accent: var(--theme-school-ink);
+  --button-text: var(--theme-school-ink);
+  --button-border: var(--theme-school-ink);
 
-.v-block-section__hero-title {
-  @include t-h1;
-}
-
-// Mockup: 184px between the hero and the first text, and after the last
-// text of the section (before the next hero or title bar).
-.v-block-section__hero + :deep(.v-blocks > .u-block:first-child) {
-  padding-top: var(--space-section);
-}
-
-.v-block-section > :deep(.v-blocks > .u-block:last-child) {
-  padding-bottom: var(--space-section);
+  color: var(--color-text);
 }
 </style>

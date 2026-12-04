@@ -45,10 +45,11 @@ withDefaults(defineProps<{
 
 .ui-dot-item__dot {
   flex-shrink: 0;
-  width: 0.85em;
-  height: 0.85em;
-  margin-top: 0.15em;
-  border: 1.5px solid currentColor;
+  // Same marker as the anchors bar (Anchors.vue).
+  width: 16px;
+  height: 16px;
+  margin-top: 0.1em;
+  border: 1px solid currentColor;
   border-radius: 50%;
   transition: background-color 0.2s ease;
 

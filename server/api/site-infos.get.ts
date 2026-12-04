@@ -1,4 +1,4 @@
-import type { KqlAddress, KqlCredit, KqlLink, KqlNavItem, KqlOpeningHours, KqlReferent, KqlSiteInfo, KqlTransport } from '~~/shared/types/kql'
+import type { KqlAddress, KqlCredit, KqlLink, KqlNavItem, KqlOpeningHours, KqlSiteInfo, KqlTransport } from '~~/shared/types/kql'
 
 interface RawSiteInfos {
   /** Kirby object field — [] when never filled in. */
@@ -7,8 +7,10 @@ interface RawSiteInfos {
   phone: string | null
   openingHours: KqlOpeningHours[] | null
   transports: Array<{ travel_time: string, lines: string }> | null
-  vhssReferents: Array<{ referent_name: string, contact: string }> | null
   disabilityReferents: Array<{ referent_name: string, contact: string }> | null
+  vhssReferents: Array<{ referent_name: string, contact: string }> | null
+  newsletterText: string | null
+  newsletterAction: string | null
   credits: Array<{ role: string, credit_name: string, link: string }> | null
   footerPages: KqlNavItem[] | null
   socialInstagram: string | null
@@ -18,7 +20,6 @@ interface RawSiteInfos {
   legalNoticeLink: string | null
   privacyPolicyLink: string | null
   accessibilityText: string | null
-  newsletterText: string | null
   seoDescription: string | null
   seoImage: { url: string } | null
 }
@@ -42,14 +43,14 @@ const EMPTY: KqlSiteInfo = {
   phone: null,
   openingHours: [],
   transports: [],
-  vhssReferents: [],
   disabilityReferents: [],
+  vhssReferents: [],
+  newsletter: { text: null, action: null, api: false },
   credits: [],
   footerPages: [],
   socialLinks: [],
   legalLinks: [],
   accessibilityText: null,
-  newsletterText: null,
   seoDescription: null,
   seoImage: null
 }
@@ -57,10 +58,11 @@ const EMPTY: KqlSiteInfo = {
 /**
  * Everything editors manage from "Informations générales" (jat.cms
  * `informations` template): contact details, opening hours, transports,
- * VHSS and disability referents, footer pages,
- * social networks, legal links and the accessibility text.
+ * disability referents, website credits, footer pages,
+ * social networks, legal links, the accessibility text, the newsletter
+ * and the SEO defaults.
  */
-export default defineEventHandler(async (): Promise<KqlSiteInfo> => {
+export default defineEventHandler(async (event): Promise<KqlSiteInfo> => {
   const config = useRuntimeConfig()
   const page = await kqlFetch<RawSiteInfos | null>({
     query: 'site.index.filterBy("intendedTemplate", "informations").first',
@@ -76,14 +78,16 @@ export default defineEventHandler(async (): Promise<KqlSiteInfo> => {
         query: 'page.transports.toStructure',
         select: { travel_time: true, lines: true }
       },
-      vhssReferents: {
-        query: 'page.vhss_referents.toStructure',
-        select: { referent_name: true, contact: true }
-      },
       disabilityReferents: {
         query: 'page.disability_referents.toStructure',
         select: { referent_name: true, contact: true }
       },
+      vhssReferents: {
+        query: 'page.vhss_referents.toStructure',
+        select: { referent_name: true, contact: true }
+      },
+      newsletterText: 'page.newsletter_text',
+      newsletterAction: 'page.newsletter_action',
       credits: {
         query: 'page.credits.toStructure',
         select: { role: true, credit_name: true, link: true }
@@ -100,18 +104,16 @@ export default defineEventHandler(async (): Promise<KqlSiteInfo> => {
       legalNoticeLink: 'page.legal_notice_link.toUrl',
       privacyPolicyLink: 'page.privacy_policy_link.toUrl',
       accessibilityText: 'page.accessibility_text',
-      newsletterText: 'page.newsletter_text',
-      // « SEO » tab: fallback description and the one share image of the site.
       seoDescription: 'page.seo_default_description',
       seoImage: {
         query: 'page.seo_default_image.toFile',
-        select: { url: 'file.resize(1200).url' }
+        select: { url: true }
       }
     }
-  })
+  }, requestLocale(event))
 
   if (!page) {
-    return EMPTY
+    return { ...EMPTY, newsletter: { ...EMPTY.newsletter, api: isMailchimpConfigured() } }
   }
 
   const address: KqlAddress | null = page.address && !Array.isArray(page.address)
@@ -129,19 +131,21 @@ export default defineEventHandler(async (): Promise<KqlSiteInfo> => {
     .map(({ label, rawKey }) => ({ label, href: toRelativeLink(page[rawKey] as string | null, config.apiUrl) }))
     .filter((link): link is KqlLink => Boolean(link.href))
 
-  const toReferents = (rows: RawSiteInfos['disabilityReferents']): KqlReferent[] => (rows ?? [])
-    .map(row => ({ name: row.referent_name, contact: row.contact || null }))
-
   return {
     address,
     email: page.email || null,
     phone: page.phone || null,
     openingHours: page.openingHours ?? [],
     transports: (page.transports ?? []).map((row): KqlTransport => ({ travelTime: row.travel_time, lines: row.lines })),
-    vhssReferents: toReferents(page.vhssReferents),
-    disabilityReferents: toReferents(page.disabilityReferents),
+    disabilityReferents: (page.disabilityReferents ?? []).map(row => ({ name: row.referent_name, contact: row.contact || null })),
+    vhssReferents: (page.vhssReferents ?? []).map(row => ({ name: row.referent_name, contact: row.contact || null })),
+    newsletter: {
+      text: page.newsletterText || null,
+      action: page.newsletterAction || null,
+      api: isMailchimpConfigured()
+    },
     credits: (page.credits ?? []).map((row): KqlCredit => ({
-      roles: row.role.split('\n').map(role => role.trim()).filter(Boolean),
+      roles: (row.role ?? '').split('\n').map(role => role.trim()).filter(Boolean),
       name: row.credit_name,
       link: row.link || null
     })),
@@ -149,7 +153,6 @@ export default defineEventHandler(async (): Promise<KqlSiteInfo> => {
     socialLinks: toLinks(SOCIAL_LINKS),
     legalLinks: toLinks(LEGAL_LINKS),
     accessibilityText: page.accessibilityText || null,
-    newsletterText: page.newsletterText || null,
     seoDescription: page.seoDescription || null,
     seoImage: page.seoImage?.url || null
   }

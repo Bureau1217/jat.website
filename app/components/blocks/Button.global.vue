@@ -8,16 +8,13 @@
 import type { ButtonContent } from '~~/shared/types/blocks'
 import type { KqlBlock, KqlFile, KqlPageRefs } from '~~/shared/types/kql'
 
-/**
- * Button of a Kirby link field: page of the site, external URL (new tab),
- * document (downloaded), e-mail (mailto:) or phone number (tel:).
- */
 const props = defineProps<{
   block: KqlBlock<ButtonContent>
   files?: KqlFile[]
   pages?: KqlPageRefs
 }>()
 
+// Kirby link field: page://, file://, https://, mailto: or tel:.
 const isDownload = computed(() => props.block.content.link?.startsWith('file://') ?? false)
 
 // Not rendered at all when the target is missing (unpublished page, deleted
