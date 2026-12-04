@@ -64,14 +64,17 @@ const fillStyle = computed(() => fillVariables(props.variant === 'banner' ? 'her
   }
 }
 
-// « Pleine page »: fills the screen under the sticky bars, as the 730 px
-// banners of the mockup do on a 1440 × 900 screen.
+// « Pleine page »: fills the whole window under the navigation (the
+// Repères bar lies over its top, it takes no room: Anchors.vue), as the
+// 730 px banners of the mockup do on a 1440 × 900 screen; capped on very
+// tall screens.
 .ui-title--banner {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: calc(100svh - var(--navigation-menu-height) - var(--anchors-height));
-  padding-block: var(--spacing-5xl);
+  min-height: min(calc(100svh - var(--navigation-menu-height)), 1100px);
+  // The Repères bar's height on top: the title is centered in what shows.
+  padding-block: calc(var(--spacing-5xl) + var(--anchors-height)) var(--spacing-5xl);
   background: var(--hero-fill, var(--theme-gradient));
   color: var(--hero-text, var(--theme-text));
   text-align: center;
