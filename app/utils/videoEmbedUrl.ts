@@ -19,7 +19,7 @@ export function videoEmbedUrl(url: string): string | null {
     return id ? `https://www.youtube-nocookie.com/embed/${id}` : null
   }
   if (host === 'youtube.com' || host === 'm.youtube.com') {
-    const id = parsed.searchParams.get('v') ?? parsed.pathname.match(/^\/(?:embed|shorts)\/([^/]+)/)?.[1]
+    const id = parsed.searchParams.get('v') ?? parsed.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/)?.[1]
     return id ? `https://www.youtube-nocookie.com/embed/${id}` : null
   }
   if (host === 'vimeo.com') {

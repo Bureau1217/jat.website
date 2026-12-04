@@ -161,8 +161,9 @@ onBeforeUnmount(() => clearInterval(autoplay))
 .ui-carousel--cover .ui-carousel__slide {
   aspect-ratio: 16 / 7;
 
+  // Phone: taller than a landscape crop, so the photo reads.
   @media (max-width: $breakpoint-mobile) {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1;
   }
 }
 

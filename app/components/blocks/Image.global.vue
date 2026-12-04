@@ -70,6 +70,14 @@ const isCover = computed(() => isKirbyTrue(props.block.content.is_cover))
   height: var(--opening-height);
 }
 
+// Full-width visual alone (not a carousel): on a phone, the same square
+// crop as the cover carousel (UiCarousel), around the Panel's focal point.
+.v-block-image--cover .v-block-image__single {
+  @media (max-width: $breakpoint-mobile) {
+    aspect-ratio: 1;
+  }
+}
+
 // Same ¼ / ¾ grid as the Paragraph block.
 .v-block-image:not(.v-block-image--cover) .v-block-image__media,
 .v-block-image:not(.v-block-image--cover) .v-block-image__caption {

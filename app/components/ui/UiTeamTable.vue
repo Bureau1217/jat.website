@@ -8,13 +8,13 @@
       </div>
 
       <component
-        :is="member.profile ? 'details' : 'div'"
+        :is="hasFiche(member) ? 'details' : 'div'"
         v-for="member in members"
         :key="member.id"
         class="ui-team-table__member"
-        :open="member.profile && open ? true : undefined"
+        :open="hasFiche(member) && open ? true : undefined"
       >
-        <component :is="member.profile ? 'summary' : 'div'" class="ui-team-table__row">
+        <component :is="hasFiche(member) ? 'summary' : 'div'" class="ui-team-table__row">
           <span class="ui-team-table__name">{{ member.title }}</span>
           <span class="ui-team-table__lines">
             <span v-for="(line, index) in detailLines(member)" :key="index">{{ line }}</span>
@@ -31,10 +31,19 @@
           </span>
         </component>
 
-        <div v-if="member.profile" class="ui-team-table__profile">
+        <div v-if="hasFiche(member)" class="ui-team-table__profile">
           <div class="ui-team-table__profile-side u-flex u-flex--column u-gap-2xl">
-            <div class="ui-team-table__photo">
-              <UiImage v-if="member.photo" :file="member.photo" cover sizes="(max-width: 900px) 100vw, 25vw" />
+            <div v-if="member.photo" class="ui-team-table__photo">
+              <UiImage :file="member.photo" cover sizes="(max-width: 900px) 100vw, 25vw" />
+            </div>
+            <div v-if="isTeaching && member.role" class="u-flex u-flex--column u-gap-xs">
+              <h4 class="ui-team-table__label">{{ t('Fonction') }}</h4>
+              <p class="ui-team-table__light">{{ member.role }}</p>
+            </div>
+            <div v-if="member.phone || member.email" class="u-flex u-flex--column u-gap-xs">
+              <h4 class="ui-team-table__label">{{ t('Contact') }}</h4>
+              <a v-if="member.phone" :href="`tel:${member.phone.replace(/\s/g, '')}`" class="ui-team-table__link">{{ member.phone }}</a>
+              <a v-if="member.email" :href="`mailto:${member.email}`" class="ui-team-table__link">{{ member.email }}</a>
             </div>
             <div v-for="list in profileLists(member.profile)" :key="list.label" class="u-flex u-flex--column u-gap-xs">
               <h4 class="ui-team-table__label">{{ t(list.label) }}</h4>
@@ -51,7 +60,7 @@
           </div>
 
           <div class="ui-team-table__profile-main u-flex u-flex--column u-gap-2xl">
-            <div v-if="member.profile.bio" class="u-flex u-flex--column u-gap-xs">
+            <div v-if="member.profile?.bio" class="u-flex u-flex--column u-gap-xs">
               <h4 class="ui-team-table__label">{{ t('Parcours') }}</h4>
               <UiRichText :html="member.profile.bio" wide class="ui-team-table__light" />
             </div>
@@ -65,8 +74,9 @@
               allow="autoplay; encrypted-media; picture-in-picture"
               allowfullscreen
             />
-            <button type="button" class="ui-team-table__collapse" @click="collapse">{{ t('réduire la fiche') }}</button>
           </div>
+
+          <button type="button" class="ui-team-table__collapse" @click="collapse">{{ t('réduire la fiche') }}</button>
         </div>
       </component>
     </div>
@@ -78,8 +88,10 @@ import type { KqlTeamMember, KqlTeamMemberProfile } from '~~/shared/types/kql'
 
 /**
  * Team members as a table: name · function or instrument · contact or
- * courses. A member with a "Fiche dépliable" opens under its row (already
- * open with `open`, on the member's own page). Team block, team pages.
+ * courses. Every member with something more to show opens under its row on
+ * click (already open with `open`, on the member's own page): photo,
+ * function, contact, and the "Fiche dépliable" fields of jat.cms (parcours,
+ * cursus, groupes, collaborations, liens, vidéos). Team block, team pages.
  */
 const props = defineProps<{
   members: KqlTeamMember[]
@@ -96,7 +108,14 @@ function detailLines(member: KqlTeamMember): string[] {
   return text ? text.split(/\s*,\s*/) : ['/']
 }
 
-function profileLists(profile: KqlTeamMemberProfile) {
+/** Something to show beyond the row: the row opens. */
+function hasFiche(member: KqlTeamMember): boolean {
+  return !!(member.profile || member.photo || member.email || member.phone || member.websiteUrl
+    || (isTeaching.value && member.role))
+}
+
+function profileLists(profile: KqlTeamMemberProfile | null) {
+  if (!profile) return []
   return [
     { label: 'Cursus', html: profile.cursus },
     { label: 'Groupe·s', html: profile.bands },
@@ -104,13 +123,31 @@ function profileLists(profile: KqlTeamMemberProfile) {
   ].filter((list): list is { label: string, html: string } => !!list.html)
 }
 
-// The personal website leads the links, as in the mockup.
+// The personal website leads the links, as in the mockup; a « Vidéos »
+// address that is not a single video (a YouTube channel…) can't be shown
+// in a player: it ends the links instead.
 function links(member: KqlTeamMember) {
   const website = member.websiteUrl ? [{ label: member.title, url: member.websiteUrl }] : []
-  return [...website, ...(member.profile?.links ?? [])]
+  const otherVideos = (member.profile?.videos ?? [])
+    .filter(url => !videoEmbedUrl(url))
+    .map(url => ({ label: videoHostLabel(url), url }))
+  return [...website, ...(member.profile?.links ?? []), ...otherVideos]
 }
 
-function videos(profile: KqlTeamMemberProfile): string[] {
+function videoHostLabel(url: string): string {
+  try {
+    const host = new URL(url).hostname.replace(/^(www|m)\./, '')
+    if (host.includes('youtube') || host === 'youtu.be') return 'YouTube'
+    if (host.includes('vimeo')) return 'Vimeo'
+    return host
+  }
+  catch {
+    return t('Vidéo')
+  }
+}
+
+function videos(profile: KqlTeamMemberProfile | null): string[] {
+  if (!profile) return []
   return profile.videos.map(videoEmbedUrl).filter((url): url is string => !!url)
 }
 
@@ -157,10 +194,6 @@ function collapse(event: MouseEvent) {
 
 summary.ui-team-table__row {
   cursor: pointer;
-
-  &:hover .ui-team-table__name {
-    text-decoration: underline;
-  }
 }
 
 .ui-team-table__row--header,
@@ -174,8 +207,9 @@ summary.ui-team-table__row {
   }
 }
 
-// Members with a profile: the name reads as a link (Gaya, as in the mockup).
-details > summary .ui-team-table__name {
+// Name in bold Rebond; in Gaya on hover and while the fiche is open.
+details > summary:hover .ui-team-table__name,
+details[open] > summary .ui-team-table__name {
   font-family: var(--font-accent);
   font-weight: 400;
 }
@@ -207,10 +241,6 @@ details > summary .ui-team-table__name {
   aspect-ratio: 292 / 250;
   background: var(--color-surface);
   overflow: hidden;
-
-  &:empty {
-    display: none;
-  }
 }
 
 .ui-team-table__label {
@@ -233,8 +263,10 @@ details > summary .ui-team-table__name {
   border: 0;
 }
 
+// Always last, under both columns, aligned on the right one.
 .ui-team-table__collapse {
-  align-self: flex-start;
+  grid-column: 2;
+  justify-self: start;
   padding: 0;
   border: 0;
   background: none;
@@ -242,5 +274,9 @@ details > summary .ui-team-table__name {
   font-family: var(--font-accent);
   font-size: 21px;
   cursor: pointer;
+
+  @media (max-width: $breakpoint-mobile) {
+    grid-column: 1;
+  }
 }
 </style>

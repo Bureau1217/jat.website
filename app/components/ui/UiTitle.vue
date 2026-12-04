@@ -79,8 +79,9 @@ const fillStyle = computed(() => fillVariables(props.variant === 'banner' ? 'her
   color: var(--hero-text, var(--theme-text));
   text-align: center;
 
+  // Phone: most of the screen, not all of it (one per section).
   @media (max-width: $breakpoint-mobile) {
-    min-height: 280px;
+    min-height: 60svh;
   }
 
   // Fluid: a long word (« PROFESSIONNALISANTES ») fits a phone's width;

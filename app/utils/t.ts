@@ -75,6 +75,8 @@ const EN: Record<string, string> = {
   'Liens': 'Links',
   'Vidéo': 'Video',
   'réduire la fiche': 'close',
+  'Fonction': 'Role',
+  'Contact': 'Contact',
   'Enseignant·e': 'Teacher',
   // Programs
   'Descriptif': 'Description',
