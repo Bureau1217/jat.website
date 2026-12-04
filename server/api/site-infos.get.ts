@@ -1,4 +1,4 @@
-import type { KqlAddress, KqlLink, KqlNavItem, KqlOpeningHours, KqlSiteInfo, KqlTransport } from '~~/shared/types/kql'
+import type { KqlAddress, KqlCredit, KqlLink, KqlNavItem, KqlOpeningHours, KqlSiteInfo, KqlTransport } from '~~/shared/types/kql'
 
 interface RawSiteInfos {
   /** Kirby object field — [] when never filled in. */
@@ -11,6 +11,7 @@ interface RawSiteInfos {
   vhssReferents: Array<{ referent_name: string, contact: string }> | null
   newsletterText: string | null
   newsletterAction: string | null
+  credits: Array<{ role: string, credit_name: string, link: string }> | null
   footerPages: KqlNavItem[] | null
   socialInstagram: string | null
   socialFacebook: string | null
@@ -45,6 +46,7 @@ const EMPTY: KqlSiteInfo = {
   disabilityReferents: [],
   vhssReferents: [],
   newsletter: { text: null, action: null, api: false },
+  credits: [],
   footerPages: [],
   socialLinks: [],
   legalLinks: [],
@@ -56,7 +58,7 @@ const EMPTY: KqlSiteInfo = {
 /**
  * Everything editors manage from "Informations générales" (jat.cms
  * `informations` template): contact details, opening hours, transports,
- * disability referents, footer pages,
+ * disability referents, website credits, footer pages,
  * social networks, legal links, the accessibility text, the newsletter
  * and the SEO defaults.
  */
@@ -86,6 +88,10 @@ export default defineEventHandler(async (event): Promise<KqlSiteInfo> => {
       },
       newsletterText: 'page.newsletter_text',
       newsletterAction: 'page.newsletter_action',
+      credits: {
+        query: 'page.credits.toStructure',
+        select: { role: true, credit_name: true, link: true }
+      },
       footerPages: {
         query: 'page.footer_pages.toPages',
         select: { id: true, title: true, uri: 'page.uri' }
@@ -138,6 +144,11 @@ export default defineEventHandler(async (event): Promise<KqlSiteInfo> => {
       action: page.newsletterAction || null,
       api: isMailchimpConfigured()
     },
+    credits: (page.credits ?? []).map((row): KqlCredit => ({
+      roles: (row.role ?? '').split('\n').map(role => role.trim()).filter(Boolean),
+      name: row.credit_name,
+      link: row.link || null
+    })),
     footerPages: page.footerPages ?? [],
     socialLinks: toLinks(SOCIAL_LINKS),
     legalLinks: toLinks(LEGAL_LINKS),

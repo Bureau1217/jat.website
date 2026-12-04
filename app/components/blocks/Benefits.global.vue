@@ -3,7 +3,9 @@
     <h3 v-if="block.content.heading" class="v-block-benefits__heading">{{ block.content.heading }}</h3>
     <ul class="v-block-benefits__list u-flex u-flex--wrap u-flex--justify-center u-gap-3xl">
       <li v-for="(item, index) in items" :key="index" class="v-block-benefits__item u-flex u-flex--column u-flex--align-center u-gap-m">
-        <img v-if="item.pictogram" :src="item.pictogram.url" alt="" class="v-block-benefits__pictogram">
+        <div v-if="item.pictogram" class="v-block-benefits__pictogram u-flex u-flex--align-center u-flex--justify-center">
+          <img :src="item.pictogram.url" alt="">
+        </div>
         <h4 class="v-block-benefits__label">{{ item.heading }}</h4>
       </li>
     </ul>
@@ -60,10 +62,18 @@ const items = computed(() => (props.block.content.items ?? []).map(item => ({
   }
 }
 
-// Decorative: the label right below carries the meaning.
+// Decorative: the label right below carries the meaning. Each pictogram
+// keeps its own drawn size (as in the mockup), centred in a box of the
+// tallest one's height so the labels stay aligned.
 .v-block-benefits__pictogram {
-  width: 80px;
-  height: 80px;
-  object-fit: contain;
+  width: 100%;
+  height: fluid(110px, 179px);
+
+  img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+  }
 }
 </style>

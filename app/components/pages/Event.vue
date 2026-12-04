@@ -1,6 +1,6 @@
 <template>
   <article v-if="page.event" class="v-page-event">
-    <UiImage v-if="page.event.cover" :file="page.event.cover" cover class="v-page-event__cover" />
+    <UiImage v-if="page.event.cover" :file="page.event.cover" cover eager class="v-page-event__cover" />
 
     <UiDisclosure :title="page.title" :collapsible="false">
       <div class="v-page-event__columns">

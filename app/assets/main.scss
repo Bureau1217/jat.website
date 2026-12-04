@@ -35,33 +35,56 @@
   --color-surface: color-mix(in srgb, var(--color-background), white 35%);
   --color-accent: var(--color-se-former);
   --color-on-accent: var(--color-background);
-  --button-color: var(--color-accent);
-  --button-text: var(--color-on-accent);
+  // Buttons (mockup « Bouton »): pill, lime fill, outlined in the page
+  // text color.
+  --button-background: var(--color-secondaire-2);
+  --button-text: var(--color-accent);
+  --button-border: var(--color-accent);
 
   // Italic emphasis in lead / exergue text (Paragraph block).
   --color-emphasis: var(--color-jat-pink);
 
-  // Gradient stops of the Figma color styles, drawn bottom → top: used as
-  // linear-gradient(to top, var(--degrade-…)), or "to bottom" for the
-  // INVERSE version (app/utils/fills.ts). The names match the values of
-  // jat.cms fields/fill.yml — keep both lists aligned.
+  // Gradient stops of the Figma color styles, always drawn bottom → top:
+  // linear-gradient(to top, var(--degrade-…)). Each one has its « INVERSE »
+  // version, --degrade-…-inverse: the Figma INVERSE color style where there
+  // is one (stops not just mirrored, e.g. Concerts & Projets starts at 30%),
+  // else the stops mirrored. « Inverser le dégradé » in the Panel picks the
+  // -inverse list (app/utils/fills.ts). The names match the values of
+  // jat.cms fields/fill.yml — keep both lists aligned; no INVERSE entry there.
   --degrade-se-former-formations-pro: rgb(250 98 104 / 22%) 0%, #6308c2 100%;
+  --degrade-se-former-formations-pro-inverse: #6308c2 0%, rgb(250 98 104 / 22%) 100%;  // Figma INVERSE style
   --degrade-se-former-diplomantes: #ace7d0 0%, #6308c2 100%;
+  --degrade-se-former-diplomantes-inverse: #6308c2 0%, #ace7d0 100%;
   --degrade-se-former-tarifs: #cbabec 0%, #7fffe5 100%;
+  --degrade-se-former-tarifs-inverse: #7fffe5 0%, #cbabec 100%;
   --degrade-se-former-cours-loisirs: #d7dbff 0%, rgb(99 8 194 / 79%) 100%;
+  --degrade-se-former-cours-loisirs-inverse: rgb(99 8 194 / 79%) 0%, #d7dbff 100%;
   --degrade-se-former-stages-inverse: #cbabec 0%, #f3b67d 100%;
+  --degrade-se-former-stages-inverse-inverse: #f3b67d 0%, #cbabec 100%;
   --degrade-concerts-projets: #fa8200 0%, #ffdab7 70%;
+  --degrade-concerts-projets-inverse: #ffdab7 30%, #fa8200 100%;  // Figma INVERSE style
   --degrade-concerts-projets-pedago: #f3b67d 0%, #cbabec 100%;
+  --degrade-concerts-projets-pedago-inverse: #cbabec 0%, #f3b67d 100%;
   --degrade-concerts-pedago: #f9bdc7 0%, #f3b67d 80%;
+  --degrade-concerts-pedago-inverse: #f3b67d 20%, #f9bdc7 100%;
   --degrade-concerts-bouton: rgb(250 98 104 / 60%) 0%, rgb(250 98 104 / 22%) 100%;
+  --degrade-concerts-bouton-inverse: rgb(250 98 104 / 22%) 0%, rgb(250 98 104 / 60%) 100%;
   --degrade-espace-etudiant: #00fc9b 0%, #000857 100%;
+  --degrade-espace-etudiant-inverse: #000857 0%, #00fc9b 100%;  // Figma INVERSE style
   --degrade-espace-enseignant: #7fffe5 0%, #000857 100%;
+  --degrade-espace-enseignant-inverse: #000857 0%, #7fffe5 100%;
   --degrade-espace-presse: #cbabec 0%, #000857 100%;
+  --degrade-espace-presse-inverse: #000857 0%, #cbabec 100%;
   --degrade-espace-alumni: rgb(250 130 0 / 80%) 0%, #d7dbff 55%;
+  --degrade-espace-alumni-inverse: #d7dbff 45%, rgb(250 130 0 / 80%) 100%;
   --degrade-ecole: #d20a2e 0%, #d7dbff 100%;
+  --degrade-ecole-inverse: #d7dbff 0%, #d20a2e 100%;  // Figma INVERSE style
   --degrade-accueil: #3354f7 0%, #7fffe5 100%;
+  --degrade-accueil-inverse: #7fffe5 0%, #3354f7 100%;
   --degrade-agenda: rgb(203 207 244 / 50%) 0%, #00fc9b 100%;
+  --degrade-agenda-inverse: #00fc9b 0%, rgb(203 207 244 / 50%) 100%;
   --degrade-agenda-fond: #ace7d0 0%, #cbabec 100%;
+  --degrade-agenda-fond-inverse: #cbabec 0%, #ace7d0 100%;
 
   // Solid fills ("aplats") of fields/fill.yml.
   --aplat-accueil: var(--color-accueil);
@@ -77,7 +100,7 @@
   // app/utils/pageTheme.ts.
   --theme-home-gradient: linear-gradient(to top, var(--degrade-accueil));
   --theme-home-text: var(--color-secondaire-5);
-  --theme-home-ink: var(--color-accueil);
+  --theme-home-ink: var(--color-se-former);
   --theme-news-gradient: linear-gradient(to top, var(--degrade-agenda));
   --theme-news-text: var(--color-se-former);
   --theme-news-ink: var(--color-se-former);
@@ -92,11 +115,10 @@
   --theme-concerts-ink: var(--color-se-former);
   --theme-spaces-gradient: linear-gradient(to top, var(--degrade-espace-etudiant));
   --theme-spaces-text: var(--color-background);
-  --theme-spaces-ink: var(--color-footer);
+  --theme-spaces-ink: var(--color-se-former);
 
-  // Navigation bar: its own fill per section (Gab's dev--gab version,
-  // validated on the deployed preview), separate from the section banners.
-  // "to bottom" = the Figma INVERSE version.
+  // Navigation bar: its own fill per section, separate from the section
+  // banners (-inverse = the Figma INVERSE version).
   --theme-home-header-gradient: linear-gradient(to top, var(--degrade-accueil));
   --theme-home-header-text: var(--color-secondaire-5);
   --theme-news-header-gradient: linear-gradient(to top, var(--degrade-agenda));
@@ -105,9 +127,9 @@
   --theme-training-header-text: var(--color-secondaire-2);
   --theme-school-header-gradient: linear-gradient(to top, var(--degrade-ecole));
   --theme-school-header-text: var(--color-secondaire-3);
-  --theme-concerts-header-gradient: linear-gradient(to bottom, var(--degrade-concerts-projets));
+  --theme-concerts-header-gradient: linear-gradient(to top, var(--degrade-concerts-projets-inverse));
   --theme-concerts-header-text: var(--color-se-former);
-  --theme-spaces-header-gradient: linear-gradient(to bottom, var(--degrade-espace-etudiant));
+  --theme-spaces-header-gradient: linear-gradient(to top, var(--degrade-espace-etudiant-inverse));
   --theme-spaces-header-text: var(--color-secondaire-3);
 
   // Mobile menu opened full screen: a solid color the header text reads on
@@ -119,13 +141,13 @@
   --theme-concerts-menu-background: var(--color-concerts-projets);
   --theme-spaces-menu-background: var(--color-espaces);
 
-  // Title / accordion bars: the theme gradient, reversed (mockup).
-  --theme-home-bar-gradient: linear-gradient(to bottom, var(--degrade-accueil));
-  --theme-news-bar-gradient: linear-gradient(to bottom, var(--degrade-agenda));
-  --theme-training-bar-gradient: linear-gradient(to bottom, var(--degrade-se-former-formations-pro));
-  --theme-school-bar-gradient: linear-gradient(to bottom, var(--degrade-ecole));
-  --theme-concerts-bar-gradient: linear-gradient(to bottom, var(--degrade-concerts-projets));
-  --theme-spaces-bar-gradient: linear-gradient(to bottom, var(--degrade-espace-etudiant));
+  // Title / accordion bars: the theme gradient's INVERSE version (mockup).
+  --theme-home-bar-gradient: linear-gradient(to top, var(--degrade-accueil-inverse));
+  --theme-news-bar-gradient: linear-gradient(to top, var(--degrade-agenda-inverse));
+  --theme-training-bar-gradient: linear-gradient(to top, var(--degrade-se-former-formations-pro-inverse));
+  --theme-school-bar-gradient: linear-gradient(to top, var(--degrade-ecole-inverse));
+  --theme-concerts-bar-gradient: linear-gradient(to top, var(--degrade-concerts-projets-inverse));
+  --theme-spaces-bar-gradient: linear-gradient(to top, var(--degrade-espace-etudiant-inverse));
 
   // Italic emphases of lead / exergue text: pink by default, bordeaux on
   // the Se former and Concerts pages (mockup).
@@ -206,7 +228,8 @@ $page-themes: home, news, training, school, concerts, spaces;
     // computed where it is declared, so :root's values would not follow.
     --color-text: var(--theme-#{$theme}-ink);
     --color-accent: var(--theme-#{$theme}-ink);
-    --button-color: var(--theme-#{$theme}-ink);
+    --button-text: var(--theme-#{$theme}-ink);
+    --button-border: var(--theme-#{$theme}-ink);
     --color-emphasis: var(--theme-#{$theme}-emphasis, var(--color-jat-pink));
     --theme-page-background: var(--theme-#{$theme}-page-background, var(--color-background));
   }

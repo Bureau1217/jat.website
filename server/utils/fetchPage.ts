@@ -39,6 +39,8 @@ interface RawPage {
   heroSignature: string | null
   heroFill: string | null
   heroFillReverse: string | null
+  pageFill: string | null
+  pageFillReverse: string | null
   seoTitle: string | null
   seoDescription: string | null
 }
@@ -97,6 +99,9 @@ const PAGE_SELECT = {
   heroSignature: 'page.hero_signature',
   heroFill: 'page.hero_fill',
   heroFillReverse: 'page.hero_fill_reverse',
+  // « Fond de la page » (default template): replaces the theme's page background.
+  pageFill: 'page.page_fill',
+  pageFillReverse: 'page.page_fill_reverse',
   // « SEO » tab (jat.cms sections/seo.yml), both optional: see
   // app/composables/usePageSeo.ts for the fallbacks.
   seoTitle: 'page.seo_title',
@@ -164,6 +169,9 @@ export async function fetchPage(id: string, locale: Locale): Promise<KqlPage | n
     article,
     headerFill: raw.headerFill
       ? { fill: raw.headerFill, reverse: raw.headerFillReverse === 'true' }
+      : null,
+    pageFill: raw.pageFill
+      ? { fill: raw.pageFill, reverse: raw.pageFillReverse === 'true' }
       : null,
     hero: {
       title: raw.heroTitle || null,

@@ -88,7 +88,7 @@ const textColor = computed(() => {
 // Accroche of the mockup (home page, under an event banner): Gaya italic XL.
 .v-block-quote__text {
   margin: 0;
-  max-width: 1360px;
+  max-width: 900px;
   font-family: var(--font-accent);
   font-style: italic;
   font-size: 72px;

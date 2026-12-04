@@ -1,6 +1,6 @@
 <template>
   <article v-if="page.article" class="v-page-article">
-    <UiImage v-if="page.article.cover" :file="page.article.cover" cover class="v-page-article__cover" />
+    <UiImage v-if="page.article.cover" :file="page.article.cover" cover eager class="v-page-article__cover" />
 
     <h1 class="v-page-article__title u-gutter-x">{{ page.title }}</h1>
     <p v-if="page.article.subtitle" class="v-page-article__subtitle u-gutter-x">{{ page.article.subtitle }}</p>

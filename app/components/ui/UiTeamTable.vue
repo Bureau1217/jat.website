@@ -34,7 +34,7 @@
         <div v-if="member.profile" class="ui-team-table__profile">
           <div class="ui-team-table__profile-side u-flex u-flex--column u-gap-2xl">
             <div class="ui-team-table__photo">
-              <UiImage v-if="member.photo" :file="member.photo" cover />
+              <UiImage v-if="member.photo" :file="member.photo" cover sizes="(max-width: 900px) 100vw, 25vw" />
             </div>
             <div v-for="list in profileLists(member.profile)" :key="list.label" class="u-flex u-flex--column u-gap-xs">
               <h4 class="ui-team-table__label">{{ t(list.label) }}</h4>

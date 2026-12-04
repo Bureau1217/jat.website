@@ -8,9 +8,13 @@
       aria-roledescription="carrousel"
       :aria-label="t(label)"
       @scroll.passive="onScroll"
+      @pointerenter="paused = true"
+      @pointerleave="paused = false"
+      @focusin="paused = true"
+      @focusout="paused = false"
     >
       <figure v-for="(image, index) in images" :key="image.uuid" class="ui-carousel__slide" :aria-label="`${index + 1} ${t('sur')} ${images.length}`">
-        <UiImage :file="image" cover />
+        <UiImage :file="image" cover :sizes="variant === 'row' ? '(max-width: 900px) 100vw, 40vw' : '100vw'" :eager="variant !== 'row' && index === 0" />
       </figure>
     </div>
 
@@ -29,7 +33,7 @@
         :class="{ 'is-active': index === current }"
         :aria-label="`${t('Photo')} ${index + 1}`"
         :aria-current="index === current"
-        @click="goTo(index)"
+        @click="goTo(index); restartAutoplay()"
       />
     </div>
   </div>
@@ -41,7 +45,8 @@ import type { KqlFile } from '~~/shared/types/kql'
 /**
  * Horizontal photo carousel on native scroll-snap (swipe and keyboard come
  * for free). `row`: 3 photos per view with arrows + counter (Locaux).
- * `cover`: one full-width photo per view with dots (home page).
+ * `cover`: one full-width photo per view with dots (home page), moving on
+ * by itself every few seconds.
  */
 const props = withDefaults(defineProps<{
   images: KqlFile[]
@@ -79,7 +84,34 @@ function go(direction: 1 | -1) {
   goTo(Math.max(0, Math.min(props.images.length - 1, current.value + direction)))
 }
 
-onMounted(onScroll)
+// Cover: moves on to the next photo every AUTOPLAY_MS, back to the first
+// after the last. Paused while the pointer or the keyboard focus is on it,
+// while the tab is hidden, and off for visitors who ask for reduced motion.
+const AUTOPLAY_MS = 5000
+const paused = ref(false)
+let autoplay: ReturnType<typeof setInterval> | undefined
+
+function startAutoplay() {
+  if (props.variant !== 'cover' || props.images.length < 2) return
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  autoplay = setInterval(() => {
+    if (paused.value || document.hidden) return
+    goTo(current.value >= props.images.length - 1 ? 0 : current.value + 1)
+  }, AUTOPLAY_MS)
+}
+
+// A dot clicked: the next automatic move waits a full interval.
+function restartAutoplay() {
+  clearInterval(autoplay)
+  startAutoplay()
+}
+
+onMounted(() => {
+  onScroll()
+  startAutoplay()
+})
+
+onBeforeUnmount(() => clearInterval(autoplay))
 </script>
 
 <style lang="scss" scoped>

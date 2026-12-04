@@ -1,7 +1,7 @@
 <template>
   <NuxtLink :to="teaser.to" class="ui-teaser-card u-flex u-flex--column u-gap-l">
     <div class="ui-teaser-card__media">
-      <UiImage v-if="teaser.cover" :file="teaser.cover" cover />
+      <UiImage v-if="teaser.cover" :file="teaser.cover" cover sizes="(max-width: 900px) 100vw, 33vw" />
     </div>
     <div class="u-flex u-flex--column u-gap-s">
       <p v-if="teaser.categories.length" class="ui-teaser-card__categories">

@@ -114,10 +114,11 @@ onBeforeUnmount(() => observer?.disconnect())
   color: var(--theme-anchors-text);
 }
 
-// Right-aligned as in the mockup; too many items for the width scroll
-// sideways rather than wrap.
+// Centered on the page, 40px apart. Too many items for the width scroll
+// sideways rather than wrap (« safe »: when they overflow, start from the
+// left instead of cutting the first ones off).
 .v-anchors__list {
-  justify-content: flex-end;
+  justify-content: safe center;
   gap: var(--spacing-3xl);
   height: var(--anchors-height);
   overflow-x: auto;

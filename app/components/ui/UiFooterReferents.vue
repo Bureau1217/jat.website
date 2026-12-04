@@ -17,7 +17,9 @@ defineProps<{
 </script>
 
 <style lang="scss" scoped>
+// Names in Gaya italic, as in the mockup (like the credits).
 .ui-footer-referents {
+  font-family: var(--font-accent);
   font-style: italic;
 }
 </style>

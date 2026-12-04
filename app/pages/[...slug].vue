@@ -6,7 +6,6 @@
     <PagesEvent v-else-if="page?.template === 'event'" :page="page" />
     <PagesArticle v-else-if="page?.template === 'article'" :page="page" />
     <PagesAgenda v-else-if="page?.template === 'agenda'" :page="page" />
-    <PagesArticles v-else-if="page?.template === 'articles'" :page="page" />
     <PagesPrograms v-else-if="page?.template === 'programs' || page?.template === 'program_group'" :page="page" />
     <PagesProgram v-else-if="page?.template === 'program'" :page="page" />
     <PagesTeams v-else-if="page?.template === 'teams' || page?.template === 'team'" :page="page" />

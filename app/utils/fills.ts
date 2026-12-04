@@ -85,7 +85,8 @@ export interface ResolvedFill {
 /**
  * CSS background + text color of a fill, or null when the field is empty
  * (the component then falls back on its default, usually the page theme).
- * Gradients are drawn bottom → top; "Inverser le dégradé" flips them.
+ * Gradients are drawn bottom → top; "Inverser le dégradé" swaps in their
+ * INVERSE version.
  */
 export function resolveFill(
   fill: string | null | undefined,
@@ -97,9 +98,12 @@ export function resolveFill(
   // A flat color as a one-color gradient: an image, so it stays valid as a
   // layer of a multi-layer background (the navigation stacks it over the
   // page color) — a bare color there drops the whole declaration.
+  // « Inverser le dégradé » uses the fill's INVERSE version (--<fill>-inverse
+  // in main.scss: the Figma INVERSE style, else the stops mirrored), never
+  // a flipped direction — some INVERSE styles move the stops too.
   const background = fill.startsWith('aplat-')
     ? `linear-gradient(var(--${fill}), var(--${fill}))`
-    : `linear-gradient(${isReversed ? 'to bottom' : 'to top'}, var(--${fill}))`
+    : `linear-gradient(to top, var(--${fill}${isReversed ? '-inverse' : ''}))`
   const color = `var(--color-${isTextColor(textColor) ? textColor : TEXT_ON_FILL[fill]})`
   return { background, color }
 }

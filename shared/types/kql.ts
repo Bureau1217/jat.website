@@ -13,7 +13,12 @@ export type KirbyPageRef = string
 
 export interface KqlFile {
   filename: string
+  /** Resized to 2000px wide max (see FILE_SELECT). */
   url: string
+  /** Smaller versions for `srcset` (app/utils/imageAttrs.ts). */
+  url600?: string | null
+  url1000?: string | null
+  url1600?: string | null
   alt: string | null
   width: number | null
   height: number | null
@@ -85,6 +90,8 @@ export interface KqlPage {
   article: KqlArticleFields | null
   /** "Fond de la navigation" (jat.cms fields/fill value); null = page theme. */
   headerFill: KqlFillValue | null
+  /** « Fond de la page » (jat.cms fields/fill value); null = the theme's page background. */
+  pageFill: KqlFillValue | null
   /** Page banner, shown when its title is filled: title, italic signature, fill (null = page theme). */
   hero: {
     title: string | null
@@ -256,6 +263,14 @@ export interface KqlLink {
 }
 
 /** Everything editors manage from "Informations générales" (`informations` template). */
+/** Credits of the website (« Crédits du site »), e.g. « Développement web » — Bureau 1217. */
+export interface KqlCredit {
+  /** One per line in the Panel (« Design graphique », « Direction artistique »). */
+  roles: string[]
+  name: string
+  link: string | null
+}
+
 export interface KqlSiteInfo {
   address: KqlAddress | null
   email: string | null
@@ -270,6 +285,7 @@ export interface KqlSiteInfo {
    * Neither: no form.
    */
   newsletter: { text: string | null, action: string | null, api: boolean }
+  credits: KqlCredit[]
   footerPages: KqlNavItem[]
   /** Only the networks with a URL filled in. */
   socialLinks: KqlLink[]

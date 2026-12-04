@@ -14,7 +14,6 @@
         class="v-block-accordion__content"
         :body="item.blocks"
         :aside="item.aside"
-        :side="item.side"
         :files="files"
         :pages="pages"
       />
@@ -42,7 +41,6 @@ const items = computed(() => (props.block.content.items ?? []).map(item => ({
   isThreeColumns: item.layout === 'three_columns',
   blocks: parseKqlBlocks(item.body),
   aside: parseKqlBlocks(item.aside),
-  side: parseKqlBlocks(item.side),
   top: parseKqlBlocks(item.top),
   // Overrides the --bar-* fill inherited from the Section for this bar only.
   fill: fillVariables('bar', resolveFill(item.fill, item.fill_reverse))

@@ -3,7 +3,7 @@
     <ul class="u-flex u-flex--column u-gap-m">
       <li v-for="(laureate, index) in laureates" :key="index" class="v-block-laureates__item u-flex u-flex--align-center u-gap-m">
         <div class="v-block-laureates__photo">
-          <UiImage v-if="laureate.photo" :file="laureate.photo" cover />
+          <UiImage v-if="laureate.photo" :file="laureate.photo" cover sizes="(max-width: 900px) 50vw, 25vw" />
         </div>
         <span class="v-block-laureates__name">{{ laureate.heading }}</span>
       </li>

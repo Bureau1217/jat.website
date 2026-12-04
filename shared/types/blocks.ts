@@ -38,6 +38,10 @@ export interface SectionContent {
 /** Titre block: the level is chosen by the front, editors only type the text. */
 export interface HeadingContent {
   text: string
+  /** « Affichage »: bar = « Bandeau », banner = « Pleine page » (empty = bar). */
+  display?: 'bar' | 'banner' | ''
+  fill?: string | null
+  fill_reverse?: RawToggle
 }
 
 /** "Simple": blocks only · "3 colonnes": Sommaire · blocks · Contenus liés. */
@@ -50,8 +54,6 @@ export interface AccordionItemContent {
   body: RawBlocks
   /** "Contenus liés", only used by the "three_columns" layout. */
   aside: RawBlocks
-  /** Left column of the "three_columns" layout (Infos clés, buttons); empty = generated summary. */
-  side?: RawBlocks
   /** "Haut de la fiche": full width above the three columns (banner, accroche). */
   top?: RawBlocks
   /** Bar fill of this sub-section (empty = the section's bars, else page theme). */

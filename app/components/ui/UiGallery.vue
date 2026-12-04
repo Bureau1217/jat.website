@@ -1,7 +1,7 @@
 <template>
   <div class="ui-gallery">
     <figure v-for="image in images" :key="image.uuid" class="ui-gallery__item">
-      <UiImage :file="image" cover />
+      <UiImage :file="image" cover sizes="(max-width: 900px) 100vw, 50vw" />
     </figure>
   </div>
 </template>

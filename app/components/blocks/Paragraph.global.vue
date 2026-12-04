@@ -4,10 +4,10 @@
     :class="[`v-block-paragraph--${textStyle}`, { 'v-block-paragraph--with-image': image }]"
   >
     <div class="v-block-paragraph__layout">
-      <h2 v-if="block.content.heading" class="v-block-paragraph__heading">{{ block.content.heading }}</h2>
+      <h2 v-if="block.content.heading" :id="block.id" class="v-block-paragraph__heading">{{ block.content.heading }}</h2>
       <div class="v-block-paragraph__content u-flex u-gap-2xl">
         <UiRichText :html="block.content.text" wide class="v-block-paragraph__text" />
-        <UiImage v-if="image" :file="image" class="v-block-paragraph__image" />
+        <UiImage v-if="image" :file="image" sizes="(max-width: 900px) 100vw, 50vw" class="v-block-paragraph__image" />
       </div>
     </div>
   </div>
@@ -51,6 +51,8 @@ const image = computed(() => resolveKqlFile(props.block.content.image, props.fil
 }
 
 .v-block-paragraph__heading {
+  // Target of the 3-column summary: lands under the sticky bars.
+  scroll-margin-top: calc(var(--navigation-menu-height) + var(--anchors-height) + var(--spacing-xl));
   font-family: var(--font-body);
   font-weight: 700;
   font-size: 40px;
@@ -71,10 +73,14 @@ const image = computed(() => resolveKqlFile(props.block.content.image, props.fil
 
 // Without a heading the text still sits in the ¾ column — except an
 // exergue, which spans the full width (home page, under « L'École »).
+// Text and image side by side only on a wide column; in a narrow one
+// (middle of an Accordion "3 colonnes", phone) the image goes under the text.
 .v-block-paragraph__content {
+  flex-direction: column;
   min-width: 0;
 
   @container (min-width: 900px) {
+    flex-direction: row;
     grid-column: 2;
 
     // First child = no heading before it.
@@ -82,20 +88,16 @@ const image = computed(() => resolveKqlFile(props.block.content.image, props.fil
       grid-column: 1 / -1;
     }
   }
-
-  @media (max-width: $breakpoint-mobile) {
-    flex-direction: column;
-  }
 }
 
+// Side by side: two equal halves.
 .v-block-paragraph__text,
 .v-block-paragraph__image {
-  flex: 1;
   min-width: 0;
-}
 
-.v-block-paragraph__image {
-  border-radius: var(--radius-m);
+  @container (min-width: 900px) {
+    flex: 1;
+  }
 }
 
 // Writer HTML: v-html content, hence :deep().

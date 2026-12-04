@@ -41,9 +41,11 @@ const isCover = computed(() => isKirbyTrue(props.block.content.is_cover))
   padding-block: var(--block-spacing);
 }
 
-// Right under a title bar, the visual sticks to it (home: « L’École »,
-// « Formations »…). Whole selector in :global(): `:global(.a) .b` compiles to `.a`.
-:global(.v-block-heading + .v-block-image--cover),
+// Right under a title (Titre block or a section's name, UiTitle.vue), the
+// visual sticks to it (home: « L’École », « Formations »…). Whole selector
+// in :global(): `:global(.a) .b` compiles to `.a`.
+:global(.ui-title + .v-block-image--cover),
+:global(.ui-title + .v-blocks > .v-block-image--cover:first-child),
 :global(.v-block-accordion__top > .v-blocks > .v-block-image--cover:first-child) {
   padding-top: 0;
 }

@@ -1,5 +1,5 @@
 <template>
-  <div :key="locale" class="v-app u-flex u-flex--column" :class="`u-theme--${theme}`">
+  <div :key="locale" class="v-app u-flex u-flex--column" :class="`u-theme--${theme}`" :style="pageBackground">
     <TheIntroLoader />
     <NavigationMenu />
     <Transition name="v-anchors-slide">
@@ -29,6 +29,14 @@ const locale = useLocale()
 // (`default` template), never the home page.
 const { data: currentPage } = await useCurrentPage()
 const route = useRoute()
+
+// « Fond de la page » picked in the Panel replaces the theme's background
+// (beige, or the AGENDA gradient on the Actualités / Agenda pages).
+const pageBackground = computed(() => {
+  const fill = currentPage.value?.pageFill
+  const resolved = fill ? resolveFill(fill.fill, fill.reverse) : null
+  return resolved ? { '--theme-page-background': resolved.background } : undefined
+})
 
 interface AnchorsPage {
   path: string

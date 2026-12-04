@@ -1,7 +1,7 @@
 <template>
   <NuxtLink :to="teaser.to" class="ui-featured-teaser">
     <div class="ui-featured-teaser__media">
-      <UiImage v-if="teaser.cover" :file="teaser.cover" cover />
+      <UiImage v-if="teaser.cover" :file="teaser.cover" cover sizes="(max-width: 900px) 100vw, 62vw" />
     </div>
     <div class="u-flex u-flex--column u-gap-l">
       <h3 class="ui-featured-teaser__title">{{ teaser.title }}</h3>

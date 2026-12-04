@@ -55,6 +55,18 @@
           <UiFooterReferents :referents="siteInfo.disabilityReferents" />
         </section>
 
+        <div v-if="siteInfo?.credits.length" class="v-footer__stack">
+          <section v-for="credit in siteInfo.credits" :key="credit.name">
+            <h3 class="v-footer__title">
+              <template v-for="(role, index) in credit.roles" :key="role"><br v-if="index">{{ role }}</template>
+            </h3>
+            <p class="v-footer__name">
+              <a v-if="credit.link" :href="credit.link" target="_blank" rel="noopener">{{ credit.name }}</a>
+              <template v-else>{{ credit.name }}</template>
+            </p>
+          </section>
+        </div>
+
         <ul v-if="siteInfo?.footerPages.length">
           <li v-for="page in siteInfo.footerPages" :key="page.id">
             <NuxtLink :to="pagePath(page)">{{ page.title }}</NuxtLink>
@@ -73,7 +85,7 @@
         </div>
       </div>
 
-      <div class="v-footer__signature" aria-hidden="true">Jazz à Tours</div>
+      <FooterWordmark class="v-footer__wordmark" />
     </div>
   </footer>
 </template>
@@ -314,17 +326,23 @@ const addressLines = computed(() => {
   margin-top: var(--spacing-xl);
 }
 
-// Giant cropped signature at the bottom (the mockup masks its lower part).
-.v-footer__signature {
-  height: 0.62em;
-  overflow: hidden;
-  font-family: var(--font-heading);
-  // Its whole width at any screen size (no lower bound: it'd overflow a phone).
-  font-size: min(18.5vw, 274px);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.011em;
-  text-align: center;
-  white-space: nowrap;
+// Giant « JAZZ À TOURS » drawn in SVG (FooterWordmark), cropped at the
+// bottom as in the mockup.
+.v-footer__wordmark {
+  padding-top: 0;
+  background: none;
+}
+
+// Several titled groups in one column (credits).
+.v-footer__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-l);
+}
+
+// Credit names in Gaya italic, like the referents.
+.v-footer__name {
+  font-family: var(--font-accent);
+  font-style: italic;
 }
 </style>
