@@ -1,17 +1,24 @@
 import type { TransitionProps } from 'vue'
 
 /**
- * Page change as a crossfade (plugins/pageTransition.ts), never a blank:
- * 0. if the page is scrolled down, it first scrolls back up (scrollToTop);
- * 1. the old page stays on screen while the next one loads;
- * 2. at the swap, the old page is pinned where it is (position: fixed),
- *    the window jumps to the top underneath it (router.options.ts) and the
- *    new page is laid out there;
- * 3. the old page fades out over the new one, while the navigation
- *    crossfades to the new page's colors (NavigationMenu.vue);
- * 4. the Repères bar slides in a little after (app.vue).
+ * Page change driven by real events, not fixed delays (same principle as
+ * JAV's ThePageTransition): the click starts everything at once.
+ * 1. On click (plugins/pageTransition.ts), the navigation goes ahead right
+ *    away — the next page's data starts loading — while the current page
+ *    fades out (PAGE_COVER_MS) onto the page background.
+ * 2. Swap: once the next page is actually loaded (Vue's <Transition> only
+ *    swaps when its data has resolved), the old page is pinned where it is
+ *    (position: fixed), the window jumps to the top underneath it
+ *    (router.options.ts) and the new page fades in (PAGE_REVEAL_MS), while
+ *    the navigation crossfades to its colors (NavigationMenu.vue).
+ * 3. The Repères bar slides in a little after (app.vue).
+ * A fast load (cached data) gives a short crossfade; a slow one shows the
+ * page background until the page is there — never a fixed wait.
  */
-export const PAGE_CROSSFADE_MS = 700
+export const PAGE_COVER_MS = 300
+export const PAGE_REVEAL_MS = 400
+/** Swap → end of the reveal (app.vue, NavigationMenu.vue: 0.4s). */
+export const PAGE_CROSSFADE_MS = PAGE_REVEAL_MS
 export const EASE_IN_OUT = 'cubic-bezier(0.65, 0, 0.35, 1)'
 
 const swapListeners = new Set<() => void>()
@@ -34,29 +41,22 @@ export function reducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
-const easeInOutCubic = (t: number): number => t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2
+/** 1. The page on screen fades out, without holding the navigation back. */
+export function coverCurrentPage(): void {
+  if (reducedMotion()) return
+  const page = document.querySelector<HTMLElement>('main > .v-page')
+  if (!page) return
+  page.style.transition = `opacity ${PAGE_COVER_MS}ms ${EASE_IN_OUT}`
+  page.style.opacity = '0'
+  page.style.pointerEvents = 'none'
+}
 
-/**
- * Scrolls the window back to the top, then resolves. Animated here rather
- * than with scrollTo({ behavior: 'smooth' }): the browser's smooth scroll
- * has no end event and takes longer the further down we are; this one lasts
- * 450 to 900 ms whatever the distance.
- */
-export function scrollToTop(): Promise<void> {
-  const start = window.scrollY
-  if (start <= 0) return Promise.resolve()
-  const duration = Math.min(900, Math.max(450, start / 4))
-  const startTime = performance.now()
-
-  return new Promise((resolve) => {
-    const step = (now: number) => {
-      const progress = Math.min(1, (now - startTime) / duration)
-      window.scrollTo({ top: start * (1 - easeInOutCubic(progress)), behavior: 'instant' })
-      if (progress < 1) requestAnimationFrame(step)
-      else resolve()
-    }
-    requestAnimationFrame(step)
-  })
+/** A navigation that did not happen (error, cancelled): the page comes back. */
+export function uncoverCurrentPage(): void {
+  const page = document.querySelector<HTMLElement>('main > .v-page')
+  if (!page) return
+  page.style.opacity = '1'
+  page.style.removeProperty('pointer-events')
 }
 
 /** Set on every page route (plugins/pageTransition.ts). JS-driven: css false, default mode (both at once). */
@@ -83,14 +83,31 @@ export const pageTransition: TransitionProps = {
     })
     swapListeners.forEach(listener => listener())
 
+    if (reducedMotion() || getComputedStyle(page).opacity === '0') {
+      done()
+      return
+    }
+    // Still fading (the next page came fast): finish over the reveal.
+    page.style.transition = `opacity ${PAGE_REVEAL_MS}ms ${EASE_IN_OUT}`
+    page.style.opacity = '0'
+    setTimeout(done, PAGE_REVEAL_MS)
+  },
+
+  onEnter(el, done) {
+    const page = el as HTMLElement
     if (reducedMotion()) {
       done()
       return
     }
-    // Commit the pinned state before fading from it.
-    void page.offsetHeight
-    page.style.transition = `opacity ${PAGE_CROSSFADE_MS}ms ${EASE_IN_OUT}`
     page.style.opacity = '0'
-    setTimeout(done, PAGE_CROSSFADE_MS)
+    // Commit the hidden state before fading from it.
+    void page.offsetHeight
+    page.style.transition = `opacity ${PAGE_REVEAL_MS}ms ${EASE_IN_OUT}`
+    page.style.opacity = '1'
+    setTimeout(() => {
+      page.style.removeProperty('transition')
+      page.style.removeProperty('opacity')
+      done()
+    }, PAGE_REVEAL_MS)
   }
 }

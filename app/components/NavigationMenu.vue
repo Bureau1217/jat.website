@@ -127,16 +127,16 @@ watch(() => route.path, () => { isOpen.value = false })
   background: var(--theme-header-gradient), var(--color-background);
   color: var(--theme-header-text);
   // The text color follows the crossfade (see .v-navigation-menu__previous).
-  transition: color 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+  transition: color 0.4s cubic-bezier(0.65, 0, 0.35, 1);
 
 }
 
-// 0.7s and curve = PAGE_CROSSFADE_MS and EASE_IN_OUT (utils/pageTransition.ts).
+// 0.4s and curve = PAGE_CROSSFADE_MS and EASE_IN_OUT (utils/pageTransition.ts).
 .v-navigation-menu__previous {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  animation: v-navigation-menu-previous-out 0.7s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation: v-navigation-menu-previous-out 0.4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
 
 @keyframes v-navigation-menu-previous-out {

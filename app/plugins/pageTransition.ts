@@ -3,8 +3,8 @@
  * through its meta: transition hooks are functions, which nuxt.config.ts
  * can't hold. Set on the server too, so both render the same wrapper.
  *
- * Before leaving a page scrolled down, scrolls it back up: the crossfade
- * then happens with the top of both pages on screen.
+ * On click, the page on screen fades out while the next one loads; the
+ * window jumps to the top under it at the swap (router.options.ts).
  *
  * Also keeps the displayed path: the colors of the site (usePageTheme)
  * follow the page on screen, switching at the swap, not on click.
@@ -18,15 +18,16 @@ export default defineNuxtPlugin((nuxtApp) => {
   })
 
   if (import.meta.client) {
-    // Registered before app.vue's guard: the Repères bar stays until the
-    // scroll is over. Not on back / forward (history.state is already the
-    // target's), which returns to the position the page was left at.
-    router.beforeEach(async (to, from) => {
-      const viaHistory = window.history.state?.current === to.fullPath
-      if (from.matched.length && to.path !== from.path && !viaHistory && !reducedMotion()) {
-        await scrollToTop()
-      }
+    // The page on screen fades out at once, while the next one loads
+    // (utils/pageTransition.ts) — the navigation is never held back. Not
+    // for a hash link within the page, nor the first render.
+    router.beforeEach((to, from) => {
+      if (from.matched.length && to.path !== from.path) coverCurrentPage()
     })
+    router.afterEach((_to, _from, failure) => {
+      if (failure) uncoverCurrentPage()
+    })
+    router.onError(uncoverCurrentPage)
 
     const syncPath = () => {
       displayedPath.value = router.currentRoute.value.path

@@ -86,14 +86,14 @@ onBeforeUnmount(() => {
 
 // The Repères bar slides out from under the navigation (z-index below
 // it), over the page, which never moves (the bar takes no room: Anchors.vue).
-// It leaves at once, quick and ease-in. It arrives once the crossfade is
-// over (mounted then), 0.5 s later, sliding slowly and settling (ease-out).
+// It leaves at once, quick and ease-in. It arrives once the new page is in
+// (mounted then), 0.15 s later, sliding and settling (ease-out).
 .v-anchors-slide-leave-active {
   transition: transform 0.3s cubic-bezier(0.4, 0, 1, 1);
 }
 
 .v-anchors-slide-enter-active {
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
 }
 
 .v-anchors-slide-enter-from,

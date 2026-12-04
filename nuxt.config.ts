@@ -28,6 +28,28 @@ export default defineNuxtConfig({
       }
     }
   },
+  // Speed of a page change (measured: 0.8 to 1.4 s per data request).
+  // - The server functions run in Frankfurt (fra1), next to the Kirby CMS
+  //   at Infomaniak (Switzerland): Vercel's default, Washington (iad1),
+  //   meant an Atlantic round trip for every KQL query.
+  // - The CMS data answers are kept 60 s by Vercel (ISR, one copy per
+  //   language): most clicks no longer wait for Kirby, and a change made in
+  //   the Panel shows online within a minute. The newsletter (POST) and the
+  //   sitemap (own cache) are not concerned.
+  nitro: {
+    vercel: {
+      functions: { regions: ['fra1'] }
+    }
+  },
+  routeRules: {
+    '/api/page': { isr: { expiration: 60, allowQuery: ['lang'] } },
+    '/api/page/**': { isr: { expiration: 60, allowQuery: ['lang'] } },
+    '/api/nav': { isr: { expiration: 60, allowQuery: ['lang'] } },
+    '/api/site-infos': { isr: { expiration: 60, allowQuery: ['lang'] } },
+    '/api/events': { isr: { expiration: 60, allowQuery: ['lang'] } },
+    '/api/articles': { isr: { expiration: 60, allowQuery: ['lang'] } },
+    '/api/teams': { isr: { expiration: 60, allowQuery: ['lang'] } }
+  },
   runtimeConfig: {
     public: {
       // Canonical public origin (e.g. "https://www.jazzatours.com") for the
