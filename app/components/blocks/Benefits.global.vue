@@ -1,8 +1,8 @@
 <template>
   <div class="v-block-benefits u-block u-flex u-flex--column u-gap-4xl">
     <h3 v-if="block.content.heading" class="v-block-benefits__heading">{{ block.content.heading }}</h3>
-    <ul class="v-block-benefits__list u-flex u-flex--wrap u-flex--justify-center u-gap-3xl">
-      <li v-for="(item, index) in items" :key="index" class="v-block-benefits__item u-flex u-flex--column u-flex--align-center u-gap-m">
+    <ul class="v-block-benefits__list u-flex u-flex--wrap u-flex--justify-center u-gap-xl">
+      <li v-for="(item, index) in items" :key="index" class="v-block-benefits__item u-flex u-flex--column u-flex--align-center u-gap-xs">
         <div v-if="item.pictogram" class="v-block-benefits__pictogram u-flex u-flex--align-center u-flex--justify-center">
           <img :src="item.pictogram.url" alt="">
         </div>
@@ -48,7 +48,7 @@ const items = computed(() => (props.block.content.items ?? []).map(item => ({
 
   // Two per row on a phone, not a long single column.
   @media (max-width: $breakpoint-mobile) {
-    width: calc(50% - var(--spacing-3xl) / 2);
+    width: calc(50% - var(--spacing-xl) / 2);
   }
 }
 
@@ -67,7 +67,7 @@ const items = computed(() => (props.block.content.items ?? []).map(item => ({
 // tallest one's height so the labels stay aligned.
 .v-block-benefits__pictogram {
   width: 100%;
-  height: fluid(110px, 179px);
+  height: fluid(85px, 130px);
 
   img {
     width: auto;
