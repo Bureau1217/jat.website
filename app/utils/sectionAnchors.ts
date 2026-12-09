@@ -2,7 +2,7 @@ import type { SectionContent } from '~~/shared/types/blocks'
 import type { KqlBlock } from '~~/shared/types/kql'
 
 export interface SectionAnchor {
-  /** Section block id, also the id of its <section> element. */
+  /** Id of the <section> element: its name as a slug (sectionAnchorId). */
   id: string
   label: string
 }
@@ -17,7 +17,25 @@ export function sectionAnchors(blocks: KqlBlock[] | undefined): SectionAnchor[] 
     .filter(block => block.type === 'section' && !block.isHidden)
     .map((block) => {
       const section = block as unknown as KqlBlock<SectionContent>
-      return { id: section.id, label: section.content.heading?.trim() ?? '' }
+      return { id: sectionAnchorId(section), label: section.content.heading?.trim() ?? '' }
     })
     .filter(anchor => anchor.label !== '')
+}
+
+/**
+ * Readable anchor of a section, from its name: « Concerts & projets » →
+ * "concerts-projets" (/page#concerts-projets). Falls back to the block id
+ * for a name with no letter or digit.
+ */
+export function sectionAnchorId(section: KqlBlock<SectionContent>): string {
+  return slugify(section.content.heading ?? '') || section.id
+}
+
+function slugify(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036F]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
 }

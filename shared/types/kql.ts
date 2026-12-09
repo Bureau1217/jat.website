@@ -184,6 +184,8 @@ export interface KqlArticle {
 }
 
 export interface KqlTeamMember {
+  /** Kirby UUID with its "page://" prefix — matches the refs picked in the Team block. */
+  uuid: string
   id: string
   title: string
   firstName: string

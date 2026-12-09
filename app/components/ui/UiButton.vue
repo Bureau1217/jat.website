@@ -7,7 +7,6 @@
     :href="isInternal ? undefined : to"
     :target="opensNewTab ? '_blank' : undefined"
     :rel="opensNewTab ? 'noopener' : undefined"
-    :download="download || undefined"
     :type="to ? undefined : type"
   >
     <slot />
@@ -20,19 +19,19 @@ const props = withDefaults(defineProps<{
   variant?: 'primary' | 'secondary'
   /** Destination — internal path, external URL or file URL. Omit to render a plain <button>. */
   to?: string
-  /** Downloads the target instead of opening it (documents). */
-  download?: boolean
+  /** Opens the target in a new tab even on the site's own domain (documents). */
+  newTab?: boolean
   /** Native button type, used when `to` is not set. */
   type?: 'button' | 'submit'
 }>(), {
   variant: 'primary',
   to: undefined,
-  download: false,
+  newTab: false,
   type: 'button'
 })
 
-const isInternal = computed(() => Boolean(props.to?.startsWith('/')) && !props.download)
-const opensNewTab = computed(() => Boolean(props.to) && !isInternal.value && !props.download && isExternalLink(props.to ?? ''))
+const isInternal = computed(() => Boolean(props.to?.startsWith('/')) && !props.newTab)
+const opensNewTab = computed(() => Boolean(props.to) && !isInternal.value && (props.newTab || isExternalLink(props.to ?? '')))
 const tag = computed(() => {
   if (isInternal.value) return resolveComponent('NuxtLink')
   return props.to ? 'a' : 'button'

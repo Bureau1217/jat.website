@@ -5,6 +5,7 @@ interface RawTeam {
   id: string
   title: string
   members: Array<{
+    uuid: string
     id: string
     title: string
     firstName: string
@@ -39,6 +40,7 @@ export default defineEventHandler(async (event): Promise<KqlTeam[]> => {
       members: {
         query: 'page.children.filterBy("intendedTemplate", "team_member")',
         select: {
+          uuid: 'page.uuid',
           id: true,
           title: true,
           firstName: 'page.first_name',

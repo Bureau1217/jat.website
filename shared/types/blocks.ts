@@ -82,7 +82,9 @@ export interface ParagraphContent {
 export interface ButtonContent {
   button_label: string
   /** Kirby link field: "page://…", "file://…", URL, "mailto:…" or "tel:…". */
-  link: string
+  link?: string
+  /** Uploaded document (PDF…): takes over the link when filled. Absent on blocks saved before it existed. */
+  document?: KirbyFileRef[]
 }
 
 export interface TitleBannerContent {
@@ -127,6 +129,8 @@ export interface BenefitsContent {
 export interface TeamContent {
   /** Teams to show — every team when empty. */
   teams: KirbyPageRef[]
+  /** Members to show, in this order — every member of the teams when empty. Absent on blocks saved before it existed. */
+  members?: KirbyPageRef[]
 }
 
 export interface MapContent {
@@ -156,6 +160,12 @@ export interface ImageContent {
   images: KirbyFileRef[]
   is_cover: RawToggle
   caption: string
+}
+
+export interface VideoContent {
+  /** YouTube / Vimeo page URL. */
+  url: string
+  caption?: string
 }
 
 export interface GalleryContent {

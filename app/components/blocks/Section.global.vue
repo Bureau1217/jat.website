@@ -1,5 +1,5 @@
 <template>
-  <section :id="block.id" class="v-block-section" :class="{ 'v-block-section--school': isSchool }" :style="barVariables">
+  <section :id="sectionAnchorId(block)" class="v-block-section" :class="{ 'v-block-section--school': isSchool }" :style="barVariables">
     <UiTitle
       v-if="titleDisplay !== 'none'"
       :text="heading"
