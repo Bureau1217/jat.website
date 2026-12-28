@@ -7,6 +7,7 @@
       :title="page.hero.title"
       :signature="page.hero.signature"
       :fill-value="page.hero.fill"
+      :text-color="page.hero.textColor"
     />
     <h1 v-else class="u-visually-hidden">{{ page.title }}</h1>
     <Blocks :blocks="page.blocks" :files="page.files" :pages="page.pages" />

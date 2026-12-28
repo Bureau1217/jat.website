@@ -1,6 +1,6 @@
 <template>
   <div v-if="block.content.address" class="v-block-map u-block">
-    <UiMap :address="block.content.address" />
+    <UiMap :address="block.content.address" class="v-block-map__map" />
   </div>
 </template>
 
@@ -12,3 +12,18 @@ defineProps<{
   block: KqlBlock<MapContent>
 }>()
 </script>
+
+<style lang="scss" scoped>
+.v-block-map {
+  container-type: inline-size;
+}
+
+// In the ¾ column, like the text of the Paragraph block and the Image /
+// Vidéo blocks; full width (square) on a narrow column.
+.v-block-map__map {
+  @container (min-width: 900px) {
+    width: calc(75% - var(--spacing-xl) * 0.75);
+    margin-left: calc(25% + var(--spacing-xl) * 0.75);
+  }
+}
+</style>

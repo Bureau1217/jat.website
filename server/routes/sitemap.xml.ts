@@ -10,7 +10,7 @@ interface SitemapPage {
 // Templates the front renders as a page (see app/pages/[...slug].vue).
 const PUBLIC_TEMPLATES = [
   'default', 'event', 'article', 'agenda', 'articles', 'programs', 'program_group',
-  'program', 'teams', 'team', 'team_member', 'informations'
+  'program', 'teams', 'team', 'team_member', 'informations', 'forms', 'form'
 ]
 
 // Pages that exist but stay out of the sitemap, by Kirby page id.

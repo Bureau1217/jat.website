@@ -12,9 +12,10 @@
         v-for="member in members"
         :key="member.id"
         class="ui-team-table__member"
+        :data-group="hasFiche(member) ? 'ui-team-member' : undefined"
         :open="hasFiche(member) && open ? true : undefined"
       >
-        <component :is="hasFiche(member) ? 'summary' : 'div'" class="ui-team-table__row">
+        <component :is="hasFiche(member) ? 'summary' : 'div'" class="ui-team-table__row" v-on="hasFiche(member) ? { click: toggleDetails } : {}">
           <span class="ui-team-table__name">{{ member.title }}</span>
           <span class="ui-team-table__lines">
             <span v-for="(line, index) in detailLines(member)" :key="index">{{ line }}</span>
@@ -154,8 +155,9 @@ function videos(profile: KqlTeamMemberProfile | null): string[] {
 function collapse(event: MouseEvent) {
   const details = (event.currentTarget as HTMLElement).closest('details')
   if (!details) return
-  details.open = false
-  details.scrollIntoView({ block: 'nearest' })
+  closeDetails(details)
+  // Back up to the member's row while the fiche folds.
+  details.querySelector(':scope > summary')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
 }
 </script>
 
@@ -193,6 +195,8 @@ function collapse(event: MouseEvent) {
 }
 
 summary.ui-team-table__row {
+  // Clear of the sticky navigation when scrolled back to (réduire la fiche).
+  scroll-margin-top: calc(var(--navigation-menu-height) + var(--anchors-height, 0px));
   cursor: pointer;
 }
 

@@ -250,6 +250,23 @@ body {
 html {
   scrollbar-gutter: stable;
   scroll-behavior: smooth;
+  // Thin bar in the text color of the page's theme (class set by app.vue),
+  // no track behind it — like the sticky left columns.
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-text) transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+    background: var(--color-text);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

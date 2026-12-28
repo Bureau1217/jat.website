@@ -116,3 +116,19 @@ export function fillVariables(name: string, fill: ResolvedFill | null): Record<s
   if (!fill) return undefined
   return { [`--${name}-fill`]: fill.background, [`--${name}-text`]: fill.color }
 }
+
+/**
+ * Background and text color of an element whose fill and text color are
+ * both picked in the Panel, each one optional (empty = the theme's, left
+ * to the CSS): the text color alone works on the theme's fill too.
+ */
+export function fillAndText(
+  fill: { fill: string, reverse: boolean } | null | undefined,
+  textColor: string | null | undefined
+): { background?: string, color?: string } {
+  const resolved = fill ? resolveFill(fill.fill, fill.reverse, textColor) : null
+  return {
+    ...(resolved ? { background: resolved.background, color: resolved.color } : {}),
+    ...(isTextColor(textColor) ? { color: `var(--color-${textColor})` } : {})
+  }
+}

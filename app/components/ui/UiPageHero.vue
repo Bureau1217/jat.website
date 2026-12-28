@@ -1,7 +1,7 @@
 <template>
   <header
     class="ui-page-hero u-gutter-x u-flex u-flex--column u-flex--align-center u-flex--justify-center u-gap-3xl"
-    :style="fill ? { background: fill.background, color: fill.color } : undefined"
+    :style="style"
   >
     <h1 class="ui-page-hero__title">{{ title }}</h1>
     <p v-if="signature" class="ui-page-hero__signature">{{ signature }}</p>
@@ -16,9 +16,11 @@ const props = defineProps<{
   title: string
   signature?: string | null
   fillValue?: KqlFillValue | null
+  /** « Couleur du titre du bandeau »: overrides the fill's text color. */
+  textColor?: string | null
 }>()
 
-const fill = computed(() => props.fillValue ? resolveFill(props.fillValue.fill, props.fillValue.reverse) : null)
+const style = computed(() => fillAndText(props.fillValue, props.textColor))
 </script>
 
 <style lang="scss" scoped>

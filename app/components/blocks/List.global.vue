@@ -18,13 +18,18 @@ const props = defineProps<{
   pages?: KqlPageRefs
 }>()
 
-/** Manual items, or the titles of the picked courses (with their group) / teams. */
+/**
+ * Manual items, or the titles of the picked courses (with their group), or
+ * of the picked team members — else of the picked teams.
+ */
 const items = computed((): Array<{ label: string, overline: string | null }> => {
-  const { source, items: manualItems, programs, teams } = props.block.content
+  const { source, items: manualItems, programs, teams, members } = props.block.content
   if (source === 'programs') {
     return resolvePageRefs(programs, props.pages).map(page => ({ label: page.title, overline: page.parentTitle }))
   }
   if (source === 'team') {
+    const pickedMembers = resolvePageRefs(members, props.pages)
+    if (pickedMembers.length) return pickedMembers.map(page => ({ label: page.title, overline: null }))
     return resolvePageRefs(teams, props.pages).map(page => ({ label: page.title, overline: null }))
   }
   return (manualItems ?? []).map(item => ({ label: item.item_text, overline: null }))

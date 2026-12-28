@@ -1,4 +1,5 @@
 import type { Locale } from '~~/shared/utils/locales'
+import { withoutFormRecipients } from '~~/server/utils/forms/findFormBlock'
 import type { KqlArticleFields, KqlBlock, KqlEventFields, KqlFile, KqlPage, KqlPageChild, KqlProgramFields } from '~~/shared/types/kql'
 
 interface RawChild {
@@ -8,6 +9,8 @@ interface RawChild {
   title: string
   template: string
   description: string | null
+  /** Raw blocks (JSON): a formation's summary is its first paragraph. */
+  body: string | null
   children?: RawChild[] | null
 }
 
@@ -16,8 +19,12 @@ interface RawPage {
   uuid: string
   parentTitle: string | null
   children: RawChild[] | null
-  description: string | null
-  outline: string | null
+  status: 'draft' | 'unlisted' | 'listed'
+  layout: string | null
+  top: KqlBlock[] | null
+  aside: KqlBlock[] | null
+  formLink: string[] | null
+  formLabel: string | null
   uri: string
   title: string
   template: string
@@ -39,6 +46,10 @@ interface RawPage {
   heroSignature: string | null
   heroFill: string | null
   heroFillReverse: string | null
+  heroTextColor: string | null
+  anchorsFill: string | null
+  anchorsFillReverse: string | null
+  anchorsTextColor: string | null
   pageFill: string | null
   pageFillReverse: string | null
   seoTitle: string | null
@@ -58,7 +69,8 @@ const CHILD_SELECT = {
   uri: 'page.uri',
   title: true,
   template: 'page.intendedTemplate',
-  description: 'page.description'
+  description: 'page.description',
+  body: 'page.body'
 }
 
 const PAGE_SELECT = {
@@ -73,8 +85,14 @@ const PAGE_SELECT = {
       children: { query: 'page.children', select: CHILD_SELECT }
     }
   },
-  description: 'page.description',
-  outline: 'page.outline',
+  // Found by UUID, a draft would come back too: dropped below.
+  status: 'page.status',
+  // Formation built like an Accordion sub-section (program template).
+  layout: 'page.layout',
+  top: { query: 'page.top.toBlocks', select: BLOCK_SELECT },
+  aside: { query: 'page.aside.toBlocks', select: BLOCK_SELECT },
+  formLink: 'page.form_link.yaml',
+  formLabel: 'page.form_label',
   uri: 'page.uri',
   title: true,
   template: 'page.intendedTemplate',
@@ -99,6 +117,10 @@ const PAGE_SELECT = {
   heroSignature: 'page.hero_signature',
   heroFill: 'page.hero_fill',
   heroFillReverse: 'page.hero_fill_reverse',
+  heroTextColor: 'page.hero_text_color',
+  anchorsFill: 'page.anchors_fill',
+  anchorsFillReverse: 'page.anchors_fill_reverse',
+  anchorsTextColor: 'page.anchors_text_color',
   // « Fond de la page » (default template): replaces the theme's page background.
   pageFill: 'page.page_fill',
   pageFillReverse: 'page.page_fill_reverse',
@@ -119,11 +141,12 @@ export async function fetchPage(id: string, locale: Locale): Promise<KqlPage | n
     select: PAGE_SELECT
   }, locale)
 
-  if (!raw) {
+  if (!raw || raw.status === 'draft') {
     return null
   }
 
-  const blocks = raw.blocks ?? []
+  // The reception address of a « Formulaire » block never reaches the browser.
+  const blocks = withoutFormRecipients(raw.blocks ?? [])
 
   const event: KqlEventFields | null = raw.template === 'event'
     ? {
@@ -150,7 +173,13 @@ export async function fetchPage(id: string, locale: Locale): Promise<KqlPage | n
     : null
 
   const program: KqlProgramFields | null = raw.template === 'program'
-    ? { description: raw.description || null, outline: raw.outline || null }
+    ? {
+        layout: raw.layout === 'single' ? 'single' : 'three_columns',
+        top: withoutFormRecipients(raw.top ?? []),
+        aside: withoutFormRecipients(raw.aside ?? []),
+        formLink: raw.formLink?.[0] ?? null,
+        formLabel: raw.formLabel || null
+      }
     : null
 
   return {
@@ -163,7 +192,7 @@ export async function fetchPage(id: string, locale: Locale): Promise<KqlPage | n
     title: raw.title,
     template: raw.template,
     files: raw.files ?? [],
-    pages: await fetchPageRefs(locale, blocks),
+    pages: await fetchPageRefs(locale, blocks, program?.top, program?.aside, program?.formLink),
     blocks,
     event,
     article,
@@ -178,7 +207,14 @@ export async function fetchPage(id: string, locale: Locale): Promise<KqlPage | n
       signature: raw.heroSignature || null,
       fill: raw.heroFill
         ? { fill: raw.heroFill, reverse: raw.heroFillReverse === 'true' }
-        : null
+        : null,
+      textColor: raw.heroTextColor || null
+    },
+    anchors: {
+      fill: raw.anchorsFill
+        ? { fill: raw.anchorsFill, reverse: raw.anchorsFillReverse === 'true' }
+        : null,
+      textColor: raw.anchorsTextColor || null
     },
     seoTitle: raw.seoTitle || null,
     seoDescription: raw.seoDescription || null
@@ -192,7 +228,22 @@ function toChild(raw: RawChild): KqlPageChild {
     uri: raw.uri,
     title: raw.title,
     template: raw.template,
-    description: raw.description || null,
+    description: raw.description || firstParagraph(raw.body),
     children: (raw.children ?? []).map(toChild)
+  }
+}
+
+/**
+ * Text of the first paragraph block with text (a formation's summary in
+ * the listings), as writer HTML; null when none.
+ */
+function firstParagraph(body: string | null): string | null {
+  if (!body) return null
+  try {
+    const blocks = JSON.parse(body) as Array<{ type?: string, isHidden?: boolean, content?: { text?: string } }>
+    const text = blocks.find(block => block.type === 'paragraph' && !block.isHidden && block.content?.text?.trim())?.content?.text
+    return text?.match(/<p>.*?<\/p>/s)?.[0] ?? text ?? null
+  } catch {
+    return null
   }
 }

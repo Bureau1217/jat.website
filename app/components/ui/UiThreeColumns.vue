@@ -1,7 +1,9 @@
 <template>
   <div class="ui-three-columns">
-    <nav v-if="summary.length" class="ui-three-columns__summary" :aria-label="t('Sommaire')">
-      <ol class="u-flex u-flex--column">
+    <nav v-if="summary.length || button" ref="summaryColumn" class="ui-three-columns__summary" :aria-label="t('Sommaire')">
+      <!-- « Bouton vers un formulaire »: the candidature or inscription. -->
+      <UiButton v-if="button" :to="button.to" class="ui-three-columns__button">{{ button.label }}</UiButton>
+      <ol v-if="summary.length" class="ui-three-columns__entries u-flex u-flex--column">
         <li v-for="entry in summary" :key="entry.id" class="ui-three-columns__entry">
           <UiDotItem :href="`#${entry.id}`" :active="entry.id === activeId">{{ entry.text }}</UiDotItem>
         </li>
@@ -10,7 +12,9 @@
     <div class="ui-three-columns__main u-nested">
       <Blocks :blocks="body" :files="files" :pages="pages" />
     </div>
-    <aside v-if="aside.length" class="ui-three-columns__aside u-nested" :aria-label="t('Contenus liés')">
+    <aside v-if="aside.length || $slots.aside" class="ui-three-columns__aside u-nested" :aria-label="t('Contenus liés')">
+      <!-- Before the boxes chosen in the Panel (a formation's teachers). -->
+      <slot name="aside" />
       <Blocks :blocks="aside" :files="files" :pages="pages" />
     </aside>
   </div>
@@ -19,6 +23,7 @@
 <script setup lang="ts">
 import type { HeadingContent, ParagraphContent } from '~~/shared/types/blocks'
 import type { KqlBlock, KqlFile, KqlPageRefs } from '~~/shared/types/kql'
+import type { FormButton } from '~/utils/formButton'
 
 /**
  * "3 colonnes" layout of an Accordion sub-section: Sommaire (generated) ·
@@ -32,6 +37,8 @@ const props = defineProps<{
   aside: KqlBlock[]
   files?: KqlFile[]
   pages?: KqlPageRefs
+  /** Above the summary (candidature, inscription). */
+  button?: FormButton | null
 }>()
 
 const summary = computed(() => props.body
@@ -41,6 +48,10 @@ const summary = computed(() => props.body
     return { id: block.id, text: '' }
   })
   .filter(entry => entry.text !== ''))
+
+// Taller than the screen: follows the page scroll once stuck.
+const summaryColumn = ref<HTMLElement | null>(null)
+useFollowPageScroll(summaryColumn)
 
 // Active entry: the last title scrolled past the sticky bars.
 const activeId = ref<string | null>(null)
@@ -84,14 +95,37 @@ onBeforeUnmount(() => observer?.disconnect())
   grid-area: summary;
   position: sticky;
   top: calc(var(--navigation-menu-height) + var(--anchors-height) + var(--spacing-xl));
+  // Taller than the screen (long list): it scrolls on its own, then the page goes on.
+  max-height: calc(100svh - var(--navigation-menu-height) - var(--anchors-height, 0px) - var(--spacing-xl) * 2);
+  overflow-y: auto;
+  // Thin bar in the text color, no track behind it.
+  scrollbar-width: thin;
+  scrollbar-color: currentColor transparent;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 2px;
+    background: currentColor;
+  }
+  // Room under the last entry, so it can scroll up into easy view.
+  padding-bottom: var(--spacing-4xl);
   // Mockup (« Les organismes »): a thick rule on top, a thin one under each
   // entry, ○ + label in Rebond, ● + label in Gaya bold on the current one.
-  border-top: 3px solid currentColor;
   font-size: 20px;
   line-height: 1.24;
 
   @media (max-width: $breakpoint-mobile) {
     position: static;
+    max-height: none;
+    overflow: visible;
+    padding-bottom: 0;
     font-size: 17px;
   }
 
@@ -116,6 +150,14 @@ onBeforeUnmount(() => observer?.disconnect())
     font-family: var(--font-accent);
     font-weight: 700;
   }
+}
+
+.ui-three-columns__entries {
+  border-top: 3px solid currentColor;
+}
+
+.ui-three-columns__button {
+  margin-bottom: var(--spacing-xl);
 }
 
 .ui-three-columns__entry {

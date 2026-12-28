@@ -97,6 +97,13 @@ export interface KqlPage {
     title: string | null
     signature: string | null
     fill: KqlFillValue | null
+    /** « Couleur du titre du bandeau » (jat.cms fields/text_color); null = from the fill. */
+    textColor: string | null
+  }
+  /** « Repères » bar under the navigation: fill and text color (null = page theme). */
+  anchors: {
+    fill: KqlFillValue | null
+    textColor: string | null
   }
   /** « SEO » tab — null when left empty (usePageSeo falls back). */
   seoTitle: string | null
@@ -121,10 +128,16 @@ export interface KqlPageChild {
 }
 
 export interface KqlProgramFields {
-  /** Writer HTML ("Descriptif"). */
-  description: string | null
-  /** Writer HTML ("Déroulé"). */
-  outline: string | null
+  /** Built like an Accordion sub-section: « Simple » or « 3 colonnes ». Its blocks are the page's `blocks`. */
+  layout: 'single' | 'three_columns'
+  /** « Haut de la fiche » (3 colonnes). */
+  top: KqlBlock[]
+  /** « Contenus liés » (3 colonnes). */
+  aside: KqlBlock[]
+  /** « Bouton vers un formulaire »: "page://<uuid>" of a form page, resolved in `pages`. */
+  formLink: KirbyPageRef | null
+  /** Its text (empty = Candidater / S'inscrire). */
+  formLabel: string | null
 }
 
 export interface KqlArticleFields {

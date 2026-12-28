@@ -11,6 +11,8 @@
     <PagesTeams v-else-if="page?.template === 'teams' || page?.template === 'team'" :page="page" />
     <PagesTeamMember v-else-if="page?.template === 'team_member'" :page="page" />
     <PagesInformations v-else-if="page?.template === 'informations'" :page="page" />
+    <PagesForms v-else-if="page?.template === 'forms'" :page="page" />
+    <PagesForm v-else-if="page?.template === 'form'" :page="page" />
     <p v-else-if="page" class="v-page-unsupported u-block">
       Le template « {{ page.template }} » n'est pas encore pris en charge.
     </p>

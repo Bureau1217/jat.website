@@ -48,7 +48,9 @@ export default defineNuxtConfig({
     '/api/site-infos': { isr: { expiration: 60, allowQuery: ['lang'] } },
     '/api/events': { isr: { expiration: 60, allowQuery: ['lang'] } },
     '/api/articles': { isr: { expiration: 60, allowQuery: ['lang'] } },
-    '/api/teams': { isr: { expiration: 60, allowQuery: ['lang'] } }
+    '/api/teams': { isr: { expiration: 60, allowQuery: ['lang'] } },
+    '/api/forms/**': { isr: { expiration: 60, allowQuery: ['lang'] } },
+    '/api/programs/**': { isr: { expiration: 60, allowQuery: ['lang'] } }
   },
   runtimeConfig: {
     public: {
@@ -67,6 +69,16 @@ export default defineNuxtConfig({
     mailchimp: {
       apiKey: '',
       listId: ''
+    },
+    // « Formulaire » block (server/api/form.post.ts): NUXT_FORMS_RESEND_API_KEY
+    // and NUXT_FORMS_FROM (a sender verified at Resend, "Jazz à Tours <…>").
+    // Empty in `nuxt dev`: the e-mail is written to .data/forms-outbox/.
+    // NUXT_FORMS_SECRET signs the anti-spam token (server/utils/forms/formGuard.ts);
+    // empty: derived from the Resend key.
+    forms: {
+      resendApiKey: '',
+      from: '',
+      secret: ''
     }
   }
 })

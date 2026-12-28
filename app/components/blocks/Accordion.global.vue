@@ -6,29 +6,42 @@
       :title="item.heading"
       :style="item.fill"
     >
-      <div v-if="item.isThreeColumns && item.top.length" class="v-block-accordion__top">
-        <Blocks :blocks="item.top" :files="files" :pages="pages" />
-      </div>
-      <UiThreeColumns
-        v-if="item.isThreeColumns"
-        class="v-block-accordion__content"
+      <!-- « Une fiche »: the content built in it. -->
+      <UiProgramSubsection v-if="item.source === 'program' && item.program" :uuid="item.program" />
+      <!-- « Une liste de fiches »: list on the left, the fiche picked in the middle. -->
+      <UiCatalogue
+        v-else-if="item.source === 'catalogue'"
+        :top="item.catalogueTop"
+        :groups="item.catalogue"
+        :common="item.catalogueCommon"
+        :files="files"
+        :pages="pages"
+      />
+      <!-- « Construit ici ». -->
+      <UiSubsection
+        v-else
+        :layout="item.layout"
+        :top="item.top"
         :body="item.blocks"
         :aside="item.aside"
         :files="files"
         :pages="pages"
+        :form-link="item.formLink"
+        :form-label="item.formLabel"
       />
-      <div v-else class="v-block-accordion__content u-nested">
-        <Blocks :blocks="item.blocks" :files="files" :pages="pages" />
-      </div>
     </UiDisclosure>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { AccordionContent } from '~~/shared/types/blocks'
+import type { AccordionContent, AccordionItemContent, AccordionItemSource } from '~~/shared/types/blocks'
 import type { KqlBlock, KqlFile, KqlPageRefs } from '~~/shared/types/kql'
 
-/** Sous-sections, each with its own layout ("Simple" / "3 colonnes") and bar fill. */
+/**
+ * Sous-sections, each with its bar fill and one source of content
+ * (jat.cms blocks/accordion.yml): built in it (« Simple » / « 3 colonnes »),
+ * one fiche of « Formations, cours et ateliers », or a list of fiches.
+ */
 
 const props = defineProps<{
   block: KqlBlock<AccordionContent>
@@ -38,13 +51,27 @@ const props = defineProps<{
 
 const items = computed(() => (props.block.content.items ?? []).map(item => ({
   heading: item.heading,
-  isThreeColumns: item.layout === 'three_columns',
+  source: itemSource(item),
+  program: item.program?.[0] ?? null,
+  layout: item.layout,
   blocks: parseKqlBlocks(item.body),
   aside: parseKqlBlocks(item.aside),
   top: parseKqlBlocks(item.top),
+  formLink: item.form_link?.[0] ?? null,
+  formLabel: item.form_label ?? null,
+  catalogueTop: parseKqlBlocks(item.catalogue_top),
+  catalogue: (item.catalogue ?? []).map(group => ({ label: group.group_label, programs: group.programs ?? [] })),
+  catalogueCommon: parseKqlBlocks(item.catalogue_common),
   // Overrides the --bar-* fill inherited from the Section for this bar only.
   fill: fillVariables('bar', resolveFill(item.fill, item.fill_reverse))
 })))
+
+/** Sub-sections saved before « Contenu » existed: a picked fiche wins. */
+function itemSource(item: AccordionItemContent): AccordionItemSource {
+  if (item.source) return item.source
+  if (item.program?.length) return 'program'
+  return (item.layout as string) === 'catalogue' ? 'catalogue' : 'manual'
+}
 </script>
 
 <style lang="scss" scoped>
@@ -56,13 +83,4 @@ const items = computed(() => (props.block.content.items ?? []).map(item => ({
   --accordion-gutter: var(--gutter);
 }
 
-// Full width under the bar: a cover image spans the page, other blocks
-// keep the page gutter.
-.v-block-accordion__top {
-  --block-spacing: var(--spacing-2xl);
-}
-
-.v-block-accordion__content {
-  padding: var(--spacing-4xl) var(--accordion-gutter);
-}
 </style>

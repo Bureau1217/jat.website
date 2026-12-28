@@ -47,15 +47,31 @@ export interface HeadingContent {
 /** "Simple": blocks only · "3 colonnes": Sommaire · blocks · Contenus liés. */
 export type AccordionItemLayout = 'single' | 'three_columns'
 
+/** Where a sub-section's content comes from: built in it, one fiche, or a list of fiches. */
+export type AccordionItemSource = 'manual' | 'program' | 'catalogue'
+
 /** One "Sous-section" of an Accordion block, each with its own optional theme. */
 export interface AccordionItemContent {
   heading: string
+  /** Absent on sub-sections saved before it existed: guessed from the other fields. */
+  source?: AccordionItemSource
+  /** « Appeler une formation »: its content replaces this one's (absent on sub-sections saved before it existed). */
+  program?: KirbyPageRef[]
   layout: AccordionItemLayout
   body: RawBlocks
   /** "Contenus liés", only used by the "three_columns" layout. */
   aside: RawBlocks
   /** "Haut de la fiche": full width above the three columns (banner, accroche). */
   top?: RawBlocks
+  /** « Bouton vers un formulaire » (Construit ici): above the summary. */
+  form_link?: KirbyPageRef[]
+  form_label?: string
+  /** « Liste de cours »: above the list (accroche, buttons). */
+  catalogue_top?: RawBlocks
+  /** « Liste de cours »: the groups of courses, each picked in « Formations, cours et ateliers ». */
+  catalogue?: Array<{ group_label: string, programs: KirbyPageRef[] }>
+  /** « Une liste de fiches »: text shown under every fiche (Inscriptions, Contact…). */
+  catalogue_common?: RawBlocks
   /** Bar fill of this sub-section (empty = the section's bars, else page theme). */
   fill?: RawFill
   fill_reverse?: RawToggle
@@ -142,6 +158,8 @@ export interface ListContent {
   items: Array<{ item_text: string }>
   programs: KirbyPageRef[]
   teams: KirbyPageRef[]
+  /** Team source: members listed instead of the teams. Absent on blocks saved before it existed. */
+  members?: KirbyPageRef[]
 }
 
 export interface QuoteContent {

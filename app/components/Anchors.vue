@@ -1,5 +1,5 @@
 <template>
-  <nav v-if="items.length" class="v-anchors u-gutter-x" :class="`u-theme--${pageTheme(path)}`" :aria-label="t(anchors.length ? 'Sections de la page' : 'Pages de la rubrique')">
+  <nav v-if="items.length" class="v-anchors u-gutter-x" :class="`u-theme--${pageTheme(path)}`" :style="colors" :aria-label="t(anchors.length ? 'Sections de la page' : 'Pages de la rubrique')">
     <ul ref="list" class="v-anchors__list u-flex u-flex--align-center">
       <li v-for="item in items" :key="item.id">
         <NuxtLink
@@ -17,7 +17,7 @@
 </template>
 
 <script setup lang="ts">
-import type { KqlBlock } from '~~/shared/types/kql'
+import type { KqlBlock, KqlFillValue } from '~~/shared/types/kql'
 import { stripLocale } from '~~/shared/utils/locales'
 
 /**
@@ -31,7 +31,19 @@ const props = defineProps<{
   /** Path of the page (current locale) the bar belongs to. */
   path: string
   blocks?: KqlBlock[]
+  /** « Fond de la barre des repères » and its text color, picked on the page. */
+  fill?: KqlFillValue | null
+  textColor?: string | null
 }>()
+
+// Over the theme's colors (--theme-anchors-*), so the marker follows too.
+const colors = computed(() => {
+  const { background, color } = fillAndText(props.fill, props.textColor)
+  return {
+    ...(background ? { '--theme-anchors-background': background } : {}),
+    ...(color ? { '--theme-anchors-text': color } : {})
+  }
+})
 
 const { data: nav } = await useSiteNav()
 

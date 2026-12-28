@@ -1,6 +1,6 @@
 <template>
-  <details v-if="collapsible" class="ui-disclosure" :open="open">
-    <summary class="ui-disclosure__bar u-flex u-flex--align-center u-flex--justify-between u-gap-xl">
+  <details v-if="collapsible" class="ui-disclosure" data-group="ui-disclosure" :open="open">
+    <summary class="ui-disclosure__bar u-flex u-flex--align-center u-flex--justify-between u-gap-xl" @click="toggleDetails">
       <h3 class="ui-disclosure__title">{{ title }}</h3>
       <span class="ui-disclosure__icon" aria-hidden="true" />
     </summary>
@@ -19,6 +19,9 @@
  * Full-width colored bar with a title — the "Barre de section" of the
  * mockup — over its content, collapsible (+ / −) or not. Filled by the
  * --bar-* variables of the Section / sub-section, else the page theme.
+ *
+ * One open at a time on the whole page, opening and closing smoothly:
+ * every collapsible bar is in the same group (utils/smoothDetails.ts).
  */
 withDefaults(defineProps<{
   title: string

@@ -3,7 +3,7 @@
     <TheIntroLoader />
     <NavigationMenu />
     <Transition name="v-anchors-slide">
-      <Anchors v-if="anchorsPage" :key="anchorsPage.path" :path="anchorsPage.path" :blocks="anchorsPage.blocks" />
+      <Anchors v-if="anchorsPage" :key="anchorsPage.path" :path="anchorsPage.path" :blocks="anchorsPage.blocks" :fill="anchorsPage.fill" :text-color="anchorsPage.textColor" />
     </Transition>
     <main>
       <NuxtPage />
@@ -13,11 +13,16 @@
 </template>
 
 <script setup lang="ts">
-import type { KqlBlock } from '~~/shared/types/kql'
+import type { KqlBlock, KqlFillValue } from '~~/shared/types/kql'
 
 // The page theme on the root: running text, buttons and default fills of
 // every block follow the section of the site.
 const theme = usePageTheme()
+
+// The page's scrollbar (main.scss, html) takes the theme's text color too.
+useHead({
+  htmlAttrs: { class: computed(() => `u-theme--${theme.value}`) }
+})
 
 // Switching language remounts the app: every interface text (t()) and data
 // source re-renders in the new language, the header and footer included.
@@ -41,12 +46,15 @@ const pageBackground = computed(() => {
 interface AnchorsPage {
   path: string
   blocks: KqlBlock[]
+  fill: KqlFillValue | null
+  textColor: string | null
 }
 
 function anchorsFor(): AnchorsPage | null {
   const page = currentPage.value
-  if (!page || page.template !== 'default' || page.uri === 'home') return null
-  return { path: route.path, blocks: page.blocks }
+  // Form pages are built like site pages (sections, hence anchors).
+  if (!page || !['default', 'form'].includes(page.template) || page.uri === 'home') return null
+  return { path: route.path, blocks: page.blocks, fill: page.anchors?.fill ?? null, textColor: page.anchors?.textColor ?? null }
 }
 
 const anchorsPage = shallowRef<AnchorsPage | null>(anchorsFor())
