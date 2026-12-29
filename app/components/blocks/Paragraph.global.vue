@@ -2,6 +2,7 @@
   <div
     class="v-block-paragraph g-block"
     :class="[`v-block-paragraph--${textStyle}`, { 'v-block-paragraph--with-image': image }]"
+    :style="textColor"
   >
     <div class="v-block-paragraph__layout">
       <h2 v-if="block.content.heading" :id="block.id" class="v-block-paragraph__heading">{{ block.content.heading }}</h2>
@@ -31,6 +32,12 @@ const textStyle = computed<ParagraphTextStyle>(() => {
 })
 
 const image = computed(() => resolveKqlFile(props.block.content.image, props.files))
+
+// « Couleur du texte »: empty = the page's.
+const textColor = computed(() => {
+  const { color } = fillAndText(null, props.block.content.text_color)
+  return color ? { color } : undefined
+})
 </script>
 
 <style lang="scss" scoped>

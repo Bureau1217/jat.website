@@ -6,6 +6,7 @@
     :anchor="block.id"
     :fill="block.content.fill"
     :fill-reverse="block.content.fill_reverse"
+    :text-color="block.content.text_color"
   />
 </template>
 

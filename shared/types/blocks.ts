@@ -42,6 +42,8 @@ export interface HeadingContent {
   display?: 'bar' | 'banner' | ''
   fill?: string | null
   fill_reverse?: RawToggle
+  /** « Couleur du texte » (empty = the fill's, else the theme's). */
+  text_color?: string | null
 }
 
 /** "Simple": blocks only · "3 colonnes": Sommaire · blocks · Contenus liés. */
@@ -93,6 +95,8 @@ export interface ParagraphContent {
   /** Writer HTML. */
   text: string
   image: KirbyFileRef[]
+  /** « Couleur du texte » (empty = the page's). */
+  text_color?: string | null
 }
 
 export interface ButtonContent {
@@ -118,6 +122,9 @@ export interface TitleBannerContent {
 export interface NewsContent {
   /** "Afficher les événements passés" (absent on blocks saved before it existed). */
   show_past?: RawToggle
+  /** « Fond des barres » of À la une / À venir / Passés (empty = the section's). */
+  bar_fill?: string | null
+  bar_fill_reverse?: RawToggle
 }
 
 export interface TabsContent {

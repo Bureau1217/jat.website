@@ -23,14 +23,23 @@ const props = withDefaults(defineProps<{
   anchor?: string
   fill?: string | null
   fillReverse?: RawToggle | null
+  /** « Couleur du texte »: over the fill's own, or the theme's. */
+  textColor?: string | null
 }>(), {
   variant: 'bar',
   anchor: undefined,
   fill: null,
-  fillReverse: null
+  fillReverse: null,
+  textColor: null
 })
 
-const fillStyle = computed(() => fillVariables(props.variant === 'banner' ? 'hero' : 'bar', resolveFill(props.fill, props.fillReverse)))
+const fillStyle = computed(() => {
+  const name = props.variant === 'banner' ? 'hero' : 'bar'
+  const style = fillVariables(name, resolveFill(props.fill, props.fillReverse, props.textColor))
+  // Without its own fill, the text color still applies on the section's / theme's.
+  const color = fillAndText(null, props.textColor).color
+  return color ? { ...style, [`--${name}-text`]: color } : style
+})
 </script>
 
 <style lang="scss" scoped>
