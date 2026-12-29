@@ -28,7 +28,8 @@ export const EVENT_SELECT = {
   endDate: 'page.end_date.toDate("Y-m-d")',
   schedule: 'page.schedule',
   location: 'page.location',
-  categories: 'page.categories.split',
+  // Names in the request language (jat.cms translation-sync: translatedChoices).
+  categories: 'page.translatedChoices("categories", "categories")',
   cover: {
     query: 'page.cover.toFile',
     select: FILE_SELECT

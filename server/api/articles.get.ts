@@ -17,7 +17,7 @@ export default defineEventHandler(async (event): Promise<KqlArticle[]> => {
       title: true,
       subtitle: 'page.subtitle',
       publishedAt: 'page.published_at.toDate("Y-m-d")',
-      categories: 'page.categories.split',
+      categories: 'page.translatedChoices("categories", "article_categories")',
       cover: {
         query: 'page.cover.toFile',
         select: FILE_SELECT
