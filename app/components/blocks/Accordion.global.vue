@@ -63,7 +63,7 @@ const items = computed(() => (props.block.content.items ?? []).map(item => ({
   catalogue: (item.catalogue ?? []).map(group => ({ label: group.group_label, programs: group.programs ?? [] })),
   catalogueCommon: parseKqlBlocks(item.catalogue_common),
   // Overrides the --bar-* fill inherited from the Section for this bar only.
-  fill: fillVariables('bar', resolveFill(item.fill, item.fill_reverse))
+  fill: fillVariables('bar', resolveFill(item.fill, item.fill_reverse, null, { layer: 'bar-gradient' }))
 })))
 
 /** Sub-sections saved before « Contenu » existed: a picked fiche wins. */

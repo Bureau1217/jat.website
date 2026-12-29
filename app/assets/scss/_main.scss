@@ -117,6 +117,27 @@
   --theme-spaces-text: var(--color-background);
   --theme-spaces-ink: var(--color-se-former);
 
+  // « Inverser le dégradé » with no fill picked: the theme gradient's
+  // INVERSE version (banners, bars, navigation).
+  --theme-home-gradient-inverse: linear-gradient(to top, var(--degrade-accueil-inverse));
+  --theme-news-gradient-inverse: linear-gradient(to top, var(--degrade-agenda-inverse));
+  --theme-training-gradient-inverse: linear-gradient(to top, var(--degrade-se-former-formations-pro-inverse));
+  --theme-school-gradient-inverse: linear-gradient(to top, var(--degrade-ecole-inverse));
+  --theme-concerts-gradient-inverse: linear-gradient(to top, var(--degrade-concerts-projets-inverse));
+  --theme-spaces-gradient-inverse: linear-gradient(to top, var(--degrade-espace-etudiant-inverse));
+  --theme-home-bar-gradient-inverse: linear-gradient(to top, var(--degrade-accueil));
+  --theme-news-bar-gradient-inverse: linear-gradient(to top, var(--degrade-agenda));
+  --theme-training-bar-gradient-inverse: linear-gradient(to top, var(--degrade-se-former-formations-pro));
+  --theme-school-bar-gradient-inverse: linear-gradient(to top, var(--degrade-ecole));
+  --theme-concerts-bar-gradient-inverse: linear-gradient(to top, var(--degrade-concerts-projets));
+  --theme-spaces-bar-gradient-inverse: linear-gradient(to top, var(--degrade-espace-etudiant));
+  --theme-home-header-gradient-inverse: linear-gradient(to top, var(--degrade-accueil-inverse));
+  --theme-news-header-gradient-inverse: linear-gradient(to top, var(--degrade-agenda-inverse));
+  --theme-training-header-gradient-inverse: linear-gradient(to top, var(--degrade-se-former-diplomantes-inverse));
+  --theme-school-header-gradient-inverse: linear-gradient(to top, var(--degrade-ecole-inverse));
+  --theme-concerts-header-gradient-inverse: linear-gradient(to top, var(--degrade-concerts-projets));
+  --theme-spaces-header-gradient-inverse: linear-gradient(to top, var(--degrade-espace-etudiant));
+
   // Navigation bar: its own fill per section, separate from the section
   // banners (-inverse = the Figma INVERSE version).
   --theme-home-header-gradient: linear-gradient(to top, var(--degrade-accueil));
@@ -169,8 +190,9 @@
   --theme-school-anchors-text: var(--color-ecole);
   --theme-concerts-anchors-background: var(--color-secondaire-8);
   --theme-concerts-anchors-text: var(--color-se-former);
-  --theme-spaces-anchors-background: var(--color-espaces);
-  --theme-spaces-anchors-text: var(--color-background);
+  // Espaces: mint bar, purple text (mockup), not the navy of the gradient.
+  --theme-spaces-anchors-background: var(--color-secondaire-3);
+  --theme-spaces-anchors-text: var(--color-se-former);
 
   // Sticky bars: sections scroll to just below both.
   --navigation-menu-height: #{fluid(64px, 86px)};
@@ -224,6 +246,9 @@ $page-themes: home, news, training, school, concerts, spaces;
     --theme-anchors-text: var(--theme-#{$theme}-anchors-text);
     --theme-ink: var(--theme-#{$theme}-ink);
     --theme-bar-gradient: var(--theme-#{$theme}-bar-gradient);
+    --theme-gradient-inverse: var(--theme-#{$theme}-gradient-inverse);
+    --theme-bar-gradient-inverse: var(--theme-#{$theme}-bar-gradient-inverse);
+    --theme-header-gradient-inverse: var(--theme-#{$theme}-header-gradient-inverse);
     // Re-resolved here: a custom property referencing another one is
     // computed where it is declared, so :root's values would not follow.
     --color-text: var(--theme-#{$theme}-ink);

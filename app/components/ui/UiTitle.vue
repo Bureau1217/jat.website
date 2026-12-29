@@ -35,7 +35,7 @@ const props = withDefaults(defineProps<{
 
 const fillStyle = computed(() => {
   const name = props.variant === 'banner' ? 'hero' : 'bar'
-  const style = fillVariables(name, resolveFill(props.fill, props.fillReverse, props.textColor))
+  const style = fillVariables(name, resolveFill(props.fill, props.fillReverse, props.textColor, { layer: props.variant === 'banner' ? 'gradient' : 'bar-gradient' }))
   // Without its own fill, the text color still applies on the section's / theme's.
   const color = fillAndText(null, props.textColor).color
   return color ? { ...style, [`--${name}-text`]: color } : style

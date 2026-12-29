@@ -73,7 +73,7 @@ const locale = useLocale()
 const { data: currentPage } = await useCurrentPage()
 const headerFill = computed(() => {
   const fill = currentPage.value?.headerFill
-  return fill ? resolveFill(fill.fill, fill.reverse) : null
+  return fill ? resolveFill(fill.fill, fill.reverse, null, { layer: 'header-gradient', theme: theme.value }) : null
 })
 
 // At a page change the colors crossfade with the page

@@ -196,23 +196,23 @@ export async function fetchPage(id: string, locale: Locale): Promise<KqlPage | n
     blocks,
     event,
     article,
-    headerFill: raw.headerFill
-      ? { fill: raw.headerFill, reverse: raw.headerFillReverse === 'true' }
+    headerFill: (raw.headerFill || raw.headerFillReverse === 'true')
+      ? { fill: raw.headerFill ?? '', reverse: raw.headerFillReverse === 'true' }
       : null,
-    pageFill: raw.pageFill
-      ? { fill: raw.pageFill, reverse: raw.pageFillReverse === 'true' }
+    pageFill: (raw.pageFill || raw.pageFillReverse === 'true')
+      ? { fill: raw.pageFill ?? '', reverse: raw.pageFillReverse === 'true' }
       : null,
     hero: {
       title: raw.heroTitle || null,
       signature: raw.heroSignature || null,
-      fill: raw.heroFill
-        ? { fill: raw.heroFill, reverse: raw.heroFillReverse === 'true' }
+      fill: (raw.heroFill || raw.heroFillReverse === 'true')
+        ? { fill: raw.heroFill ?? '', reverse: raw.heroFillReverse === 'true' }
         : null,
       textColor: raw.heroTextColor || null
     },
     anchors: {
-      fill: raw.anchorsFill
-        ? { fill: raw.anchorsFill, reverse: raw.anchorsFillReverse === 'true' }
+      fill: (raw.anchorsFill || raw.anchorsFillReverse === 'true')
+        ? { fill: raw.anchorsFill ?? '', reverse: raw.anchorsFillReverse === 'true' }
         : null,
       textColor: raw.anchorsTextColor || null
     },

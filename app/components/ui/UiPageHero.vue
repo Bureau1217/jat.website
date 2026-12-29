@@ -20,7 +20,7 @@ const props = defineProps<{
   textColor?: string | null
 }>()
 
-const style = computed(() => fillAndText(props.fillValue, props.textColor))
+const style = computed(() => fillAndText(props.fillValue, props.textColor, { layer: 'gradient' }))
 </script>
 
 <style lang="scss" scoped>

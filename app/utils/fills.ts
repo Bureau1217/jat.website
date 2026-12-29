@@ -77,6 +77,19 @@ function isTextColor(value: string | null | undefined): value is TextColor {
   return !!value && (TEXT_COLORS as readonly string[]).includes(value)
 }
 
+/**
+ * Theme gradient a fill falls back on (see --theme-*-inverse in main.scss):
+ * the section banners / page hero, the title and accordion bars, the
+ * navigation.
+ */
+export type ThemeLayer = 'gradient' | 'bar-gradient' | 'header-gradient'
+
+export interface ThemeFallback {
+  layer: ThemeLayer
+  /** Page theme, when the element sits outside its `.g-theme--*` (navigation). */
+  theme?: string
+}
+
 export interface ResolvedFill {
   background: string
   color: string
@@ -86,14 +99,24 @@ export interface ResolvedFill {
  * CSS background + text color of a fill, or null when the field is empty
  * (the component then falls back on its default, usually the page theme).
  * Gradients are drawn bottom → top; "Inverser le dégradé" swaps in their
- * INVERSE version.
+ * INVERSE version. With no fill picked, "Inverser le dégradé" inverts the
+ * theme's gradient the element would show (`fallback`: which one).
  */
 export function resolveFill(
   fill: string | null | undefined,
   reverse?: RawToggle | null,
-  textColor?: string | null
+  textColor?: string | null,
+  fallback?: ThemeFallback
 ): ResolvedFill | null {
-  if (!isFill(fill)) return null
+  if (!isFill(fill)) {
+    if (!fallback || !isKirbyTrue(reverse ?? undefined)) return null
+    const prefix = fallback.theme ? `--theme-${fallback.theme}-` : '--theme-'
+    const text = fallback.layer === 'header-gradient' ? 'header-text' : 'text'
+    return {
+      background: `var(${prefix}${fallback.layer}-inverse)`,
+      color: isTextColor(textColor) ? `var(--color-${textColor})` : `var(${prefix}${text})`
+    }
+  }
   const isReversed = isKirbyTrue(reverse ?? undefined)
   // A flat color as a one-color gradient: an image, so it stays valid as a
   // layer of a multi-layer background (the navigation stacks it over the
@@ -124,9 +147,10 @@ export function fillVariables(name: string, fill: ResolvedFill | null): Record<s
  */
 export function fillAndText(
   fill: { fill: string, reverse: boolean } | null | undefined,
-  textColor: string | null | undefined
+  textColor: string | null | undefined,
+  fallback?: ThemeFallback
 ): { background?: string, color?: string } {
-  const resolved = fill ? resolveFill(fill.fill, fill.reverse, textColor) : null
+  const resolved = fill ? resolveFill(fill.fill, fill.reverse, textColor, fallback) : null
   return {
     ...(resolved ? { background: resolved.background, color: resolved.color } : {}),
     ...(isTextColor(textColor) ? { color: `var(--color-${textColor})` } : {})

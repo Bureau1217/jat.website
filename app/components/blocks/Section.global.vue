@@ -5,7 +5,7 @@
       :text="heading"
       :variant="titleDisplay"
       :fill="titleDisplay === 'banner' ? block.content.fill : null"
-      :fill-reverse="block.content.fill_reverse"
+      :fill-reverse="titleDisplay === 'banner' ? block.content.fill_reverse : null"
     />
     <Blocks :blocks="body" :files="files" :pages="pages" />
   </section>
@@ -50,7 +50,7 @@ const body = computed(() => titleDisplay.value !== 'none' && leadsWithName.value
 const isSchool = computed(() => /^(degrade|aplat)-ecole/.test(props.block.content.bar_fill ?? ''))
 
 // Inherited by the Titre and Accordion bars of the section.
-const barVariables = computed(() => fillVariables('bar', resolveFill(props.block.content.bar_fill, props.block.content.bar_fill_reverse)))
+const barVariables = computed(() => fillVariables('bar', resolveFill(props.block.content.bar_fill, props.block.content.bar_fill_reverse, null, { layer: 'bar-gradient' })))
 </script>
 
 <style lang="scss" scoped>

@@ -18,5 +18,5 @@ const showPast = computed(() => {
 })
 
 // « Fond des barres »: the --bar-* variables the bars read (UiDisclosure).
-const barFill = computed(() => fillVariables('bar', resolveFill(props.block.content.bar_fill, props.block.content.bar_fill_reverse)))
+const barFill = computed(() => fillVariables('bar', resolveFill(props.block.content.bar_fill, props.block.content.bar_fill_reverse, null, { layer: 'bar-gradient' })))
 </script>
