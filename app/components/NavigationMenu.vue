@@ -17,7 +17,7 @@
       @animationend="previousBackground = null"
     />
     <div class="v-navigation-menu__bar g-flex g-flex--align-center g-gap-5xl g-gutter-x">
-      <NuxtLink :to="withLocale('/', locale)" class="v-navigation-menu__logo" :aria-label="t('Jazz à Tours — accueil')" @click="isOpen = false">JÀT</NuxtLink>
+      <NuxtLink :to="withLocale('/', locale)" class="v-navigation-menu__logo" :aria-label="t('Jazz à Tours — accueil')" @click="isOpen = false"><UiLogo /></NuxtLink>
 
       <nav class="v-navigation-menu__desktop-nav" :aria-label="t('Navigation principale')">
         <ul class="g-flex g-flex--align-center g-gap-2xl">
@@ -160,8 +160,9 @@ watch(() => route.path, () => { isOpen.value = false })
 }
 
 .v-navigation-menu__logo {
-  font-family: var(--font-heading);
-  font-size: fluid(36px, 55px);
+  display: block;
+  // Height of the logo (UiLogo is 1em high).
+  font-size: fluid(30px, 44px);
   line-height: 1;
   text-decoration: none;
 }

@@ -1,12 +1,12 @@
 <template>
   <div v-if="!done" class="v-intro-loader" aria-hidden="true" @animationend="done = true">
-    <span class="v-intro-loader__logo">JÀT</span>
+    <UiLogo class="v-intro-loader__logo" />
   </div>
 </template>
 
 <script setup lang="ts">
 /**
- * Opening screen: the home page's blue gradient with JÀT in the middle,
+ * Opening screen: the home page's blue gradient with the JÀT logo in the middle,
  * fading away onto the site. Pure CSS animation, so it runs from the first
  * paint of the server HTML, before (or without) JavaScript. Once per visit:
  * a language switch remounts the app but not this.
@@ -38,10 +38,9 @@ onMounted(() => setTimeout(() => { done.value = true }, 4500))
   }
 }
 
+// Height of the logo (UiLogo is 1em high).
 .v-intro-loader__logo {
-  font-family: var(--font-heading);
-  font-size: fluid(96px, 220px);
-  line-height: 1;
+  font-size: fluid(76px, 170px);
 }
 
 @keyframes v-intro-loader-out {
