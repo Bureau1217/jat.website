@@ -9,6 +9,9 @@ export function useFormDefinition(uuid: MaybeRefOrGetter<string | null | undefin
   return useFetch<FormDefinition>(() => `/api/forms/${id.value}`, {
     query: { lang: locale },
     key: () => `form:${id.value}:${locale.value}`,
+    // Several components ask at once: they share one request (the default
+    // « cancel » would abort it and send it again for each).
+    dedupe: 'defer',
     immediate: !!id.value
   })
 }

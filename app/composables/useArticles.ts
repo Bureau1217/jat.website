@@ -5,6 +5,9 @@ export function useArticles() {
   const locale = useLocale()
   return useFetch<KqlArticle[]>('/api/articles', {
     query: { lang: locale },
-    key: () => `articles:${locale.value}`
+    key: () => `articles:${locale.value}`,
+    // Several components ask at once: they share one request (the default
+    // « cancel » would abort it and send it again for each).
+    dedupe: 'defer'
   })
 }

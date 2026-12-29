@@ -20,7 +20,16 @@ export function useCurrentPage() {
     () => (path.value === '' ? '/api/page' : `/api/page/${path.value}`),
     {
       query: { lang: locale },
-      key: () => `page:${locale.value}:${path.value}`
+      key: () => `page:${locale.value}:${path.value}`,
+      // Several components ask at once: they share one request (the default
+      // « cancel » would abort it and send it again for each).
+      dedupe: 'defer',
+      // The navigation reads the same key once the route has changed: the
+      // page the router just loaded is reused instead of fetched again.
+      // A manual refresh() still goes to the server.
+      getCachedData: (key, nuxtApp, context) => context.cause === 'refresh:manual'
+        ? undefined
+        : nuxtApp.payload.data[key] ?? nuxtApp.static.data[key]
     }
   )
 }

@@ -27,6 +27,11 @@ const locale = useLocale()
 const id = computed(() => props.uuid.replace(/^page:\/\//, ''))
 const { data: program } = await useFetch(() => `/api/programs/${id.value}`, {
   query: { lang: locale },
-  key: () => `program:${id.value}:${locale.value}`
+  key: () => `program:${id.value}:${locale.value}`,
+  // Lazy: a page change doesn't wait for the formations of its (closed)
+  // accordions, they load once the page is shown. The server still renders
+  // them on a first visit.
+  lazy: true,
+  dedupe: 'defer'
 })
 </script>

@@ -5,6 +5,9 @@ export function useEvents() {
   const locale = useLocale()
   return useFetch<KqlEvent[]>('/api/events', {
     query: { lang: locale },
-    key: () => `events:${locale.value}`
+    key: () => `events:${locale.value}`,
+    // Several components ask at once: they share one request (the default
+    // « cancel » would abort it and send it again for each).
+    dedupe: 'defer'
   })
 }

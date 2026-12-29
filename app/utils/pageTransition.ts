@@ -15,9 +15,9 @@ import type { TransitionProps } from 'vue'
  * A fast load (cached data) gives a short crossfade; a slow one shows the
  * page background until the page is there — never a fixed wait.
  */
-export const PAGE_COVER_MS = 300
-export const PAGE_REVEAL_MS = 400
-/** Swap → end of the reveal (app.vue, NavigationMenu.vue: 0.4s). */
+export const PAGE_COVER_MS = 200
+export const PAGE_REVEAL_MS = 300
+/** Swap → end of the reveal (app.vue, NavigationMenu.vue: 0.3s). */
 export const PAGE_CROSSFADE_MS = PAGE_REVEAL_MS
 export const EASE_IN_OUT = 'cubic-bezier(0.65, 0, 0.35, 1)'
 
