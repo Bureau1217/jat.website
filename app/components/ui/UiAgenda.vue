@@ -1,48 +1,48 @@
 <template>
-  <div v-if="featured || upcoming.length || past.length" class="ui-agenda">
+  <div v-if="featured || upcoming.length || past.length" class="v-ui-agenda">
     <UiDisclosure v-if="featured" :title="t('À la une')" :collapsible="false">
-      <div class="ui-agenda__content">
+      <div class="v-ui-agenda__content">
         <UiFeaturedTeaser :teaser="eventTeaser(featured)" />
       </div>
     </UiDisclosure>
 
     <UiDisclosure v-if="upcoming.length" :title="t('À venir')" open>
-      <div class="ui-agenda__content u-flex u-flex--column u-gap-4xl">
-        <div v-if="categories.length > 1" class="ui-agenda__filters" role="group" :aria-label="t('Filtrer par catégorie')">
+      <div class="v-ui-agenda__content g-flex g-flex--column g-gap-4xl">
+        <div v-if="categories.length > 1" class="v-ui-agenda__filters" role="group" :aria-label="t('Filtrer par catégorie')">
           <button
             v-for="category in ['', ...categories]"
             :key="category"
             type="button"
-            class="ui-agenda__filter u-flex u-flex--align-center u-gap-xs"
+            class="v-ui-agenda__filter g-flex g-flex--align-center g-gap-xs"
             :class="{ 'is-active': category === activeCategory }"
             :aria-pressed="category === activeCategory"
             @click="activeCategory = category; upcomingCount = PAGE_SIZE"
           >
-            <span class="ui-agenda__marker" aria-hidden="true" />
+            <span class="v-ui-agenda__marker" aria-hidden="true" />
             {{ category || t('Tout') }}
           </button>
         </div>
 
-        <ul class="ui-agenda__grid">
+        <ul class="v-ui-agenda__grid">
           <li v-for="event in filteredUpcoming.slice(0, upcomingCount)" :key="event.id">
             <UiTeaserCard :teaser="eventTeaser(event)" />
           </li>
         </ul>
-        <p v-if="!filteredUpcoming.length" class="ui-agenda__empty">{{ t('Aucun événement à venir dans cette catégorie.') }}</p>
-        <button v-if="filteredUpcoming.length > upcomingCount" type="button" class="ui-agenda__more" @click="upcomingCount += PAGE_SIZE">
+        <p v-if="!filteredUpcoming.length" class="v-ui-agenda__empty">{{ t('Aucun événement à venir dans cette catégorie.') }}</p>
+        <button v-if="filteredUpcoming.length > upcomingCount" type="button" class="v-ui-agenda__more" @click="upcomingCount += PAGE_SIZE">
           {{ t('charger +') }}
         </button>
       </div>
     </UiDisclosure>
 
     <UiDisclosure v-if="past.length" :title="t('Passé')">
-      <div class="ui-agenda__content u-flex u-flex--column u-gap-4xl">
-        <ul class="ui-agenda__grid">
+      <div class="v-ui-agenda__content g-flex g-flex--column g-gap-4xl">
+        <ul class="v-ui-agenda__grid">
           <li v-for="event in past.slice(0, pastCount)" :key="event.id">
             <UiTeaserCard :teaser="eventTeaser(event)" />
           </li>
         </ul>
-        <button v-if="past.length > pastCount" type="button" class="ui-agenda__more" @click="pastCount += PAGE_SIZE">
+        <button v-if="past.length > pastCount" type="button" class="v-ui-agenda__more" @click="pastCount += PAGE_SIZE">
           {{ t('charger +') }}
         </button>
       </div>
@@ -90,11 +90,11 @@ const pastCount = ref(3)
 
 <style lang="scss" scoped>
 
-.ui-agenda__content {
+.v-ui-agenda__content {
   padding: var(--spacing-4xl) var(--gutter);
 }
 
-.ui-agenda__filters {
+.v-ui-agenda__filters {
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-xs) var(--spacing-3xl);
@@ -102,7 +102,7 @@ const pastCount = ref(3)
   border-block: 1px solid currentColor;
 }
 
-.ui-agenda__filter {
+.v-ui-agenda__filter {
   padding: var(--spacing-xs) 0;
   border: 0;
   background: none;
@@ -114,7 +114,7 @@ const pastCount = ref(3)
   cursor: pointer;
 }
 
-.ui-agenda__marker {
+.v-ui-agenda__marker {
   width: 16px;
   height: 16px;
   border: 1px solid currentColor;
@@ -125,18 +125,18 @@ const pastCount = ref(3)
   }
 }
 
-.ui-agenda__grid {
+.v-ui-agenda__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--spacing-6xl) var(--spacing-5xl);
 
-  @media (max-width: $breakpoint-mobile) {
+  @container (max-width: #{$breakpoint-mobile}) {
     grid-template-columns: 1fr;
     gap: var(--spacing-3xl);
   }
 }
 
-.ui-agenda__more {
+.v-ui-agenda__more {
   align-self: center;
   padding: 0;
   border: 0;

@@ -1,8 +1,8 @@
 <template>
-  <dl class="ui-key-info u-flex u-flex--column u-gap-2xl">
-    <div v-for="(item, index) in items" :key="index" class="u-flex u-flex--column u-gap-xs">
-      <dt class="ui-key-info__label">{{ item.label }}</dt>
-      <dd class="ui-key-info__text">
+  <dl class="v-ui-key-info g-flex g-flex--column g-gap-2xl">
+    <div v-for="(item, index) in items" :key="index" class="g-flex g-flex--column g-gap-xs">
+      <dt class="v-ui-key-info__label">{{ item.label }}</dt>
+      <dd class="v-ui-key-info__text">
         <UiRichText :html="item.html" />
       </dd>
     </div>
@@ -20,13 +20,13 @@ defineProps<{
 </script>
 
 <style lang="scss" scoped>
-.ui-key-info__label {
+.v-ui-key-info__label {
   font-weight: 700;
   font-size: 20px;
   line-height: 1.24;
 }
 
-.ui-key-info__text {
+.v-ui-key-info__text {
   margin: 0;
 
   // Writer HTML: v-html content, hence :deep().

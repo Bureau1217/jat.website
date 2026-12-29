@@ -1,6 +1,6 @@
 <template>
   <UiAsideBox :title="t('Témoignage')">
-    <figure class="v-block-testimonial u-flex u-flex--column u-gap-s">
+    <figure class="v-block-testimonial g-flex g-flex--column g-gap-s">
       <blockquote class="v-block-testimonial__text">
         <UiRichText :html="block.content.text" />
       </blockquote>

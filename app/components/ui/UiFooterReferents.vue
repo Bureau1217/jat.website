@@ -1,5 +1,5 @@
 <template>
-  <ul class="ui-footer-referents">
+  <ul class="v-ui-footer-referents">
     <li v-for="referent in referents" :key="referent.name">
       <a v-if="referent.contact" :href="referent.contact">{{ referent.name }}</a>
       <template v-else>{{ referent.name }}</template>
@@ -18,7 +18,7 @@ defineProps<{
 
 <style lang="scss" scoped>
 // Names in Gaya italic, as in the mockup (like the credits).
-.ui-footer-referents {
+.v-ui-footer-referents {
   font-family: var(--font-accent);
   font-style: italic;
 }

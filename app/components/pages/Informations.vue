@@ -1,7 +1,7 @@
 <template>
   <article class="v-page-informations">
     <UiPageHero :title="page.title" />
-    <UiPracticalInfo class="u-block" />
+    <UiPracticalInfo class="g-block" />
   </article>
 </template>
 

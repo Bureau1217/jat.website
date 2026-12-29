@@ -3,7 +3,7 @@
     <UiPageHero :title="page.title" />
     <div class="v-page-programs__groups">
       <UiDisclosure v-for="(group, index) in groups" :key="group.id" :title="group.title" :open="index === 0">
-        <ul class="v-page-programs__list u-gutter-x">
+        <ul class="v-page-programs__list g-gutter-x">
           <li v-for="program in group.children" :key="program.id" class="v-page-programs__item">
             <NuxtLink :to="pagePath(program)" class="v-page-programs__title">{{ program.title }}</NuxtLink>
             <UiRichText v-if="program.description" :html="program.description" class="v-page-programs__description" />

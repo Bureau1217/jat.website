@@ -1,5 +1,5 @@
 <template>
-  <figure v-if="embedUrl" class="v-block-video u-block u-flex u-flex--column u-gap-s">
+  <figure v-if="embedUrl" class="v-block-video g-block g-flex g-flex--column g-gap-s">
     <iframe
       :src="embedUrl"
       :title="block.content.caption || t('Vidéo')"
@@ -45,7 +45,7 @@ const embedUrl = computed(() => props.block.content.url ? videoEmbedUrl(props.bl
 // Same ¼ / ¾ grid as the Paragraph and Image blocks.
 .v-block-video__player,
 .v-block-video__caption {
-  @container (min-width: 900px) {
+  @container (min-width: #{$breakpoint-mobile}) {
     width: calc(75% - var(--spacing-xl) * 0.75);
     margin-left: calc(25% + var(--spacing-xl) * 0.75);
   }

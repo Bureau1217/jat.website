@@ -67,7 +67,7 @@ export default defineEventHandler(async (event): Promise<KqlSiteInfo> => {
   const page = await kqlFetch<RawSiteInfos | null>({
     query: 'site.index.filterBy("intendedTemplate", "informations").first',
     select: {
-      address: 'page.address.toObject.toArray',
+      address: 'page.address.toObject',
       email: 'page.email',
       phone: 'page.phone',
       openingHours: {

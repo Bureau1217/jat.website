@@ -3,7 +3,7 @@
     <UiPageHero :title="page.title" :signature="page.template === 'team' ? page.parentTitle : null" />
     <div class="v-page-teams__teams">
       <UiDisclosure v-for="(team, index) in teams" :key="team.uuid" :title="team.title" :open="index === 0">
-        <UiTeamTable :members="team.members" class="u-block" />
+        <UiTeamTable :members="team.members" class="g-block" />
       </UiDisclosure>
     </div>
   </article>

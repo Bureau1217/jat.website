@@ -71,7 +71,7 @@ export const pageTransition: TransitionProps = {
     const rect = page.getBoundingClientRect()
     // It keeps its own colors: the app's theme class switches to the new
     // page's at the swap (usePageTheme), and the theme variables cascade.
-    const theme = [...(page.closest('.v-app')?.classList ?? [])].find(name => name.startsWith('u-theme--'))
+    const theme = [...(page.closest('.v-app')?.classList ?? [])].find(name => name.startsWith('g-theme--'))
     if (theme) page.classList.add(theme)
     Object.assign(page.style, {
       position: 'fixed',

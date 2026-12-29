@@ -1,14 +1,14 @@
 <template>
   <figure
     v-if="images.length"
-    class="v-block-image u-flex u-flex--column u-gap-s"
-    :class="isCover ? 'v-block-image--cover' : 'u-block'"
+    class="v-block-image g-flex g-flex--column g-gap-s"
+    :class="isCover ? 'v-block-image--cover' : 'g-block'"
   >
     <div class="v-block-image__media">
       <UiCarousel v-if="images.length > 1" :images="images" :variant="isCover ? 'cover' : 'row'" :label="block.content.caption || t('Photos')" />
       <UiImage v-else :file="images[0]!" :cover="isCover" class="v-block-image__single" />
     </div>
-    <figcaption v-if="block.content.caption" class="v-block-image__caption" :class="{ 'u-gutter-x': isCover }">
+    <figcaption v-if="block.content.caption" class="v-block-image__caption" :class="{ 'g-gutter-x': isCover }">
       {{ block.content.caption }}
     </figcaption>
   </figure>
@@ -44,8 +44,8 @@ const isCover = computed(() => isKirbyTrue(props.block.content.is_cover))
 // Right under a title (Titre block or a section's name, UiTitle.vue), the
 // visual sticks to it (home: « L’École », « Formations »…). Whole selector
 // in :global(): `:global(.a) .b` compiles to `.a`.
-:global(.ui-title + .v-block-image--cover),
-:global(.ui-title + .v-blocks > .v-block-image--cover:first-child),
+:global(.v-ui-title + .v-block-image--cover),
+:global(.v-ui-title + .v-blocks > .v-block-image--cover:first-child),
 :global(.v-block-accordion__top > .v-blocks > .v-block-image--cover:first-child) {
   padding-top: 0;
 }
@@ -64,7 +64,7 @@ const isCover = computed(() => isKirbyTrue(props.block.content.is_cover))
   padding-block: 0;
 }
 
-:global(.v-page-default > .v-blocks > .v-block-image--cover:first-child .ui-carousel__slide),
+:global(.v-page-default > .v-blocks > .v-block-image--cover:first-child .v-ui-carousel__slide),
 :global(.v-page-default > .v-blocks > .v-block-image--cover:first-child .v-block-image__single) {
   aspect-ratio: auto;
   height: var(--opening-height);
@@ -73,7 +73,7 @@ const isCover = computed(() => isKirbyTrue(props.block.content.is_cover))
 // Full-width visual alone (not a carousel): on a phone, the same square
 // crop as the cover carousel (UiCarousel), around the Panel's focal point.
 .v-block-image--cover .v-block-image__single {
-  @media (max-width: $breakpoint-mobile) {
+  @container (max-width: #{$breakpoint-mobile}) {
     aspect-ratio: 1;
   }
 }
@@ -81,7 +81,7 @@ const isCover = computed(() => isKirbyTrue(props.block.content.is_cover))
 // Same ¼ / ¾ grid as the Paragraph block.
 .v-block-image:not(.v-block-image--cover) .v-block-image__media,
 .v-block-image:not(.v-block-image--cover) .v-block-image__caption {
-  @container (min-width: 900px) {
+  @container (min-width: #{$breakpoint-mobile}) {
     margin-left: calc(25% + var(--spacing-xl) * 0.75);
   }
 }

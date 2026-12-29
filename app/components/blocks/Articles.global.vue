@@ -1,5 +1,5 @@
 <template>
-  <UiArticleGrid class="u-block" />
+  <UiArticleGrid class="g-block" />
 </template>
 
 <script setup lang="ts">

@@ -15,7 +15,7 @@
       <UiTeachersBox :program-id="programId" />
     </template>
   </UiThreeColumns>
-  <div v-else class="v-block-accordion__content u-nested">
+  <div v-else class="v-block-accordion__content g-nested">
     <UiButton v-if="button" :to="button.to" class="v-block-accordion__button">{{ button.label }}</UiButton>
     <Blocks :blocks="body" :files="files" :pages="pages" />
     <UiTeachersBox v-if="programId" :program-id="programId" class="v-block-accordion__teachers" />

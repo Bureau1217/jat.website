@@ -1,10 +1,10 @@
 <template>
-  <nav v-if="items.length" class="v-anchors u-gutter-x" :class="`u-theme--${pageTheme(path)}`" :style="colors" :aria-label="t(anchors.length ? 'Sections de la page' : 'Pages de la rubrique')">
-    <ul ref="list" class="v-anchors__list u-flex u-flex--align-center">
+  <nav v-if="items.length" class="v-anchors g-gutter-x" :class="`g-theme--${pageTheme(path)}`" :style="colors" :aria-label="t(anchors.length ? 'Sections de la page' : 'Pages de la rubrique')">
+    <ul ref="list" class="v-anchors__list g-flex g-flex--align-center">
       <li v-for="item in items" :key="item.id">
         <NuxtLink
           :to="item.to"
-          class="v-anchors__link u-flex u-flex--align-center u-gap-xs"
+          class="v-anchors__link g-flex g-flex--align-center g-gap-xs"
           :class="{ 'is-active': item.isActive }"
           :aria-current="item.isActive ? (anchors.length ? 'location' : 'page') : undefined"
         >

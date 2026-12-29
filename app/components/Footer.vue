@@ -1,7 +1,7 @@
 <template>
   <footer class="v-footer">
-    <div class="v-footer__newsletter u-gutter-x">
-      <div class="u-flex u-flex--column u-gap-xs">
+    <div class="v-footer__newsletter g-gutter-x">
+      <div class="g-flex g-flex--column g-gap-xs">
         <p class="v-footer__newsletter-text">{{ siteInfo?.newsletter.text ?? t('Pour vous tenir au courant de l’actualité de l’école, inscrivez-vous à notre') }}</p>
         <h2 class="v-footer__newsletter-title">Newsletter</h2>
       </div>
@@ -12,11 +12,11 @@
         class="v-footer__form"
         @submit="onSubmit"
       >
-        <label class="u-visually-hidden" for="v-footer-email">{{ t('E-mail') }}</label>
+        <label class="g-visually-hidden" for="v-footer-email">{{ t('E-mail') }}</label>
         <input id="v-footer-email" v-model="email" name="EMAIL" type="email" required autocomplete="email" :placeholder="t('e-mail')" class="v-footer__input">
-        <label class="u-visually-hidden" for="v-footer-first-name">{{ t('Prénom') }}</label>
+        <label class="g-visually-hidden" for="v-footer-first-name">{{ t('Prénom') }}</label>
         <input id="v-footer-first-name" v-model="firstName" name="FNAME" type="text" autocomplete="given-name" :placeholder="t('Prénom')" class="v-footer__input">
-        <label class="u-visually-hidden" for="v-footer-last-name">{{ t('Nom') }}</label>
+        <label class="g-visually-hidden" for="v-footer-last-name">{{ t('Nom') }}</label>
         <input id="v-footer-last-name" v-model="lastName" name="LNAME" type="text" autocomplete="family-name" :placeholder="t('Nom')" class="v-footer__input">
         <button type="submit" class="v-footer__submit" :disabled="sending">{{ t('S’inscrire') }}</button>
         <p class="v-footer__newsletter-status" aria-live="polite">{{ statusMessage }}</p>
@@ -24,7 +24,7 @@
     </div>
 
     <div class="v-footer__main">
-      <div class="v-footer__columns u-gutter-x">
+      <div class="v-footer__columns g-gutter-x">
         <section v-if="siteInfo?.openingHours.length || addressLines.length">
           <h3 class="v-footer__title">{{ t('Infos pratiques') }}</h3>
           <p v-for="slot in siteInfo?.openingHours" :key="slot.days">→ {{ slot.days }}<br>{{ slot.hours }}</p>

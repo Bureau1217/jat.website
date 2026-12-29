@@ -1,6 +1,6 @@
 <template>
-  <div class="ui-gallery">
-    <figure v-for="image in images" :key="image.uuid" class="ui-gallery__item">
+  <div class="v-ui-gallery">
+    <figure v-for="image in images" :key="image.uuid" class="v-ui-gallery__item">
       <UiImage :file="image" cover sizes="(max-width: 900px) 100vw, 50vw" />
     </figure>
   </div>
@@ -19,12 +19,12 @@ defineProps<{
 </script>
 
 <style lang="scss" scoped>
-.ui-gallery {
+.v-ui-gallery {
   display: grid;
   gap: var(--spacing-m);
 }
 
-.ui-gallery__item {
+.v-ui-gallery__item {
   margin: 0;
   // Square corners, as every photo of the mockup.
   aspect-ratio: 4 / 3;

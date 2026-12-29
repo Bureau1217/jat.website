@@ -1,5 +1,5 @@
 <template>
-  <div v-if="href" class="v-block-button u-block">
+  <div v-if="href" class="v-block-button g-block">
     <UiButton :to="href" :new-tab="!!downloadUrl" @click="download">{{ block.content.button_label }}</UiButton>
   </div>
 </template>

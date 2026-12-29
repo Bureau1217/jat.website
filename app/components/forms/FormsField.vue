@@ -1,20 +1,20 @@
 <template>
   <!-- Heading of a part of the form: no answer. -->
-  <div v-if="field.type === 'heading'" :id="formPartId(field.id)" class="forms-heading">
-    <h3 class="forms-heading__title">{{ field.label }}</h3>
-    <p v-if="field.help" class="forms-field__help">{{ field.help }}</p>
+  <div v-if="field.type === 'heading'" :id="formPartId(field.id)" class="v-forms-heading">
+    <h3 class="v-forms-heading__title">{{ field.label }}</h3>
+    <p v-if="field.help" class="v-forms-field__help">{{ field.help }}</p>
   </div>
 
-  <component :is="grouped ? 'fieldset' : 'div'" v-else class="forms-field" :aria-describedby="describedby">
-    <component :is="grouped ? 'legend' : 'label'" :for="grouped ? undefined : id" class="forms-field__label">
-      {{ field.label }}<span v-if="!field.required" class="forms-field__optional"> ({{ t('facultatif') }})</span>
+  <component :is="grouped ? 'fieldset' : 'div'" v-else class="v-forms-field" :aria-describedby="describedby">
+    <component :is="grouped ? 'legend' : 'label'" :for="grouped ? undefined : id" class="v-forms-field__label">
+      {{ field.label }}<span v-if="!field.required" class="v-forms-field__optional"> ({{ t('facultatif') }})</span>
     </component>
-    <p v-if="field.help" :id="`${id}-help`" class="forms-field__help">{{ field.help }}</p>
+    <p v-if="field.help" :id="`${id}-help`" class="v-forms-field__help">{{ field.help }}</p>
 
     <input
       v-if="inputType"
       :id="id"
-      class="forms-field__control"
+      class="v-forms-field__control"
       :type="inputType"
       :name="field.id"
       :value="text(field.id)"
@@ -32,7 +32,7 @@
     <textarea
       v-else-if="field.type === 'textarea'"
       :id="id"
-      class="forms-field__control forms-field__control--area"
+      class="v-forms-field__control v-forms-field__control--area"
       rows="6"
       :name="field.id"
       :value="text(field.id)"
@@ -43,10 +43,10 @@
       @input="emit('update', field.id, ($event.target as HTMLTextAreaElement).value)"
     />
 
-    <div v-else-if="field.type === 'select'" class="forms-field__select">
+    <div v-else-if="field.type === 'select'" class="v-forms-field__select">
       <select
         :id="id"
-        class="forms-field__control"
+        class="v-forms-field__control"
         :name="field.id"
         :value="text(field.id)"
         :required="field.required"
@@ -69,8 +69,8 @@
       @update:model-value="emit('update', field.id, $event)"
     />
 
-    <div v-else-if="field.type === 'radio' || field.type === 'checkboxes'" class="forms-field__choices">
-      <label v-for="option in field.options" :key="option" class="forms-field__choice">
+    <div v-else-if="field.type === 'radio' || field.type === 'checkboxes'" class="v-forms-field__choices">
+      <label v-for="option in field.options" :key="option" class="v-forms-field__choice">
         <input
           :type="field.type === 'radio' ? 'radio' : 'checkbox'"
           :name="field.id"
@@ -83,7 +83,7 @@
       </label>
     </div>
 
-    <div v-else-if="field.type === 'slider'" class="forms-field__slider">
+    <div v-else-if="field.type === 'slider'" class="v-forms-field__slider">
       <input
         :id="id"
         type="range"
@@ -98,18 +98,18 @@
         :aria-valuetext="text(field.id) === '' ? t('Non renseigné') : undefined"
         @input="emit('update', field.id, ($event.target as HTMLInputElement).value)"
       >
-      <div class="forms-field__scale" aria-hidden="true">
+      <div class="v-forms-field__scale" aria-hidden="true">
         <span>{{ field.min }}</span>
         <strong>{{ text(field.id) === '' ? '—' : text(field.id) }}</strong>
         <span>{{ field.max }}</span>
       </div>
     </div>
 
-    <div v-else-if="field.type === 'file'" class="forms-field__file">
+    <div v-else-if="field.type === 'file'" class="v-forms-field__file">
       <!-- Drop zone: the native input stays (keyboard, screen readers), visually hidden behind the button. -->
       <div
-        class="forms-field__drop"
-        :class="{ 'forms-field__drop--over': dragOver }"
+        class="v-forms-field__drop"
+        :class="{ 'v-forms-field__drop--over': dragOver }"
         @dragenter.prevent="dragOver = true"
         @dragover.prevent="dragOver = true"
         @dragleave.self="dragOver = false"
@@ -118,7 +118,7 @@
         <input
           :id="id"
           type="file"
-          class="forms-field__file-input u-visually-hidden"
+          class="v-forms-field__file-input g-visually-hidden"
           :name="field.id"
           :accept="fileAccept(field)"
           :multiple="field.multipleFiles"
@@ -126,28 +126,28 @@
           :aria-describedby="describedby"
           @change="onPick"
         >
-        <label :for="id" class="forms-field__pick">{{ field.multipleFiles ? t('Choisir des fichiers') : t('Choisir un fichier') }}</label>
-        <span class="forms-field__drop-hint">{{ t('ou glisser-déposer ici') }}</span>
+        <label :for="id" class="v-forms-field__pick">{{ field.multipleFiles ? t('Choisir des fichiers') : t('Choisir un fichier') }}</label>
+        <span class="v-forms-field__drop-hint">{{ t('ou glisser-déposer ici') }}</span>
       </div>
 
-      <ul v-if="chosenFiles.length" class="forms-field__files">
-        <li v-for="(file, index) in chosenFiles" :key="`${file.name}-${index}`" class="forms-field__chosen">
-          <span class="forms-field__file-name">{{ file.name }}</span>
-          <span class="forms-field__file-size">{{ fileSize(file.size) }}</span>
-          <button type="button" class="forms-field__remove" :aria-label="`${t('Retirer')} ${file.name}`" @click="removeFile(index)">
+      <ul v-if="chosenFiles.length" class="v-forms-field__files">
+        <li v-for="(file, index) in chosenFiles" :key="`${file.name}-${index}`" class="v-forms-field__chosen">
+          <span class="v-forms-field__file-name">{{ file.name }}</span>
+          <span class="v-forms-field__file-size">{{ fileSize(file.size) }}</span>
+          <button type="button" class="v-forms-field__remove" :aria-label="`${t('Retirer')} ${file.name}`" @click="removeFile(index)">
             <span aria-hidden="true">×</span>
           </button>
         </li>
       </ul>
 
-      <p class="forms-field__constraints">{{ fileExtensions(field).map(extension => extension.toUpperCase()).join(', ') }} · {{ t('4 Mo au maximum') }}</p>
+      <p class="v-forms-field__constraints">{{ fileExtensions(field).map(extension => extension.toUpperCase()).join(', ') }} · {{ t('4 Mo au maximum') }}</p>
     </div>
 
-    <div v-else-if="field.type === 'name'" class="forms-field__row">
+    <div v-else-if="field.type === 'name'" class="v-forms-field__row">
       <input
         v-for="part in inputs"
         :key="part.key"
-        class="forms-field__control"
+        class="v-forms-field__control"
         type="text"
         :name="part.key"
         :value="text(part.key)"
@@ -161,12 +161,12 @@
       >
     </div>
 
-    <div v-else-if="field.type === 'address'" class="forms-field__address">
+    <div v-else-if="field.type === 'address'" class="v-forms-field__address">
       <input
         v-for="part in inputs"
         :key="part.key"
-        class="forms-field__control"
-        :class="`forms-field__control--${part.part}`"
+        class="v-forms-field__control"
+        :class="`v-forms-field__control--${part.part}`"
         type="text"
         :name="part.key"
         :value="text(part.key)"
@@ -180,7 +180,7 @@
       >
     </div>
 
-    <p v-if="message" :id="`${id}-error`" class="forms-field__error" role="alert">{{ message }}</p>
+    <p v-if="message" :id="`${id}-error`" class="v-forms-field__error" role="alert">{{ message }}</p>
   </component>
 </template>
 
@@ -314,7 +314,7 @@ function onChoice(option: string, checked: boolean) {
 <style lang="scss" scoped>
 @use '~/components/forms/control' as *;
 
-.forms-field {
+.v-forms-field {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-s);
@@ -326,7 +326,7 @@ function onChoice(option: string, checked: boolean) {
 
 // A part of the form: set well apart from the previous fields. Target of
 // the form's summary (FormsForm): lands under the sticky bars.
-.forms-heading {
+.v-forms-heading {
   scroll-margin-top: calc(var(--navigation-menu-height) + var(--anchors-height, 0px) + var(--spacing-xl));
 
   display: flex;
@@ -339,14 +339,14 @@ function onChoice(option: string, checked: boolean) {
   }
 }
 
-.forms-heading__title {
+.v-forms-heading__title {
   font-family: var(--font-body);
   font-size: 24px;
   font-weight: 700;
   line-height: 1.2;
 }
 
-.forms-field__label {
+.v-forms-field__label {
   // A floated <legend> is laid out like any child: same gap to the inputs
   // as a <label> (Nom et prénom, Adresse, choices).
   float: left;
@@ -357,31 +357,31 @@ function onChoice(option: string, checked: boolean) {
   line-height: 1.28;
 }
 
-.forms-field__label + .forms-field__help {
+.v-forms-field__label + .v-forms-field__help {
   margin-top: calc(var(--spacing-xs) - var(--spacing-s));
 }
 
-.forms-field__optional {
+.v-forms-field__optional {
   font-weight: 300;
 }
 
-.forms-field__help {
+.v-forms-field__help {
   font-size: 14px;
   line-height: 1.28;
   opacity: 0.8;
 }
 
-.forms-field__control {
-  @include forms-control;
+.v-forms-field__control {
+  @include v-forms-control;
 }
 
-.forms-field__control--area {
+.v-forms-field__control--area {
   border-radius: var(--radius-m);
   resize: vertical;
 }
 
 // A native <select>, its arrow redrawn so it follows the text color.
-.forms-field__select {
+.v-forms-field__select {
   position: relative;
 
   select {
@@ -404,14 +404,14 @@ function onChoice(option: string, checked: boolean) {
   }
 }
 
-.forms-field__choices {
+.v-forms-field__choices {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-s);
   padding-top: var(--spacing-xxs);
 }
 
-.forms-field__choice {
+.v-forms-field__choice {
   display: flex;
   align-items: center;
   gap: var(--spacing-s);
@@ -419,11 +419,11 @@ function onChoice(option: string, checked: boolean) {
   cursor: pointer;
 
   input {
-    @include forms-choice;
+    @include v-forms-choice;
   }
 }
 
-.forms-field__slider {
+.v-forms-field__slider {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
@@ -484,20 +484,20 @@ function onChoice(option: string, checked: boolean) {
   }
 }
 
-.forms-field__scale {
+.v-forms-field__scale {
   display: flex;
   justify-content: space-between;
   font-size: 14px;
 }
 
-.forms-field__file {
+.v-forms-field__file {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-s);
 }
 
 // Long dashed zone: files can be dropped anywhere in it.
-.forms-field__drop {
+.v-forms-field__drop {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -511,12 +511,12 @@ function onChoice(option: string, checked: boolean) {
   transition: background-color 0.15s ease;
 }
 
-.forms-field__drop--over {
+.v-forms-field__drop--over {
   border-style: solid;
   background: color-mix(in srgb, var(--color-accent) 10%, transparent);
 }
 
-.forms-field__pick {
+.v-forms-field__pick {
   display: inline-flex;
   align-items: center;
   min-height: 50px;
@@ -532,27 +532,27 @@ function onChoice(option: string, checked: boolean) {
   }
 }
 
-.forms-field__file-input:focus-visible + .forms-field__pick {
+.v-forms-field__file-input:focus-visible + .v-forms-field__pick {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
-.forms-field__file-input[aria-invalid="true"] + .forms-field__pick {
+.v-forms-field__file-input[aria-invalid="true"] + .v-forms-field__pick {
   border-width: 2px;
 }
 
-.forms-field__drop-hint {
+.v-forms-field__drop-hint {
   font-weight: 300;
   opacity: 0.7;
 }
 
-.forms-field__files {
+.v-forms-field__files {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
 }
 
-.forms-field__chosen {
+.v-forms-field__chosen {
   display: flex;
   align-items: center;
   gap: var(--spacing-m);
@@ -561,7 +561,7 @@ function onChoice(option: string, checked: boolean) {
   border-radius: var(--radius-pill);
 }
 
-.forms-field__file-name {
+.v-forms-field__file-name {
   flex: 1;
   min-width: 0;
   overflow: hidden;
@@ -569,14 +569,14 @@ function onChoice(option: string, checked: boolean) {
   white-space: nowrap;
 }
 
-.forms-field__file-size {
+.v-forms-field__file-size {
   flex: none;
   font-size: 14px;
   font-weight: 300;
   opacity: 0.7;
 }
 
-.forms-field__remove {
+.v-forms-field__remove {
   display: grid;
   place-content: center;
   flex: none;
@@ -598,7 +598,7 @@ function onChoice(option: string, checked: boolean) {
 }
 
 // Formats and size limit: small, italic, discreet.
-.forms-field__constraints {
+.v-forms-field__constraints {
   margin-top: var(--spacing-xxs);
   font-size: 13px;
   font-style: italic;
@@ -606,23 +606,23 @@ function onChoice(option: string, checked: boolean) {
   opacity: 0.6;
 }
 
-.forms-field__row,
-.forms-field__address {
+.v-forms-field__row,
+.v-forms-field__address {
   display: grid;
   gap: var(--spacing-m);
   grid-template-columns: 1fr 1fr;
 
-  @media (max-width: $breakpoint-mobile) {
+  @container (max-width: #{$breakpoint-mobile}) {
     grid-template-columns: 1fr;
   }
 }
 
 // Street on its own line, then postal code and city.
-.forms-field__control--street {
+.v-forms-field__control--street {
   grid-column: 1 / -1;
 }
 
-.forms-field__error {
+.v-forms-field__error {
   font-size: 14px;
   font-weight: 700;
   line-height: 1.28;

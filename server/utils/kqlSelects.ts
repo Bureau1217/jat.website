@@ -1,20 +1,22 @@
 // Every image is requested resized by Kirby's thumb generator (2000px wide
-// max, aspect ratio kept) instead of its original upload size. `.resize()`
+// max, aspect ratio kept) instead of its original upload size. `.thumb()`
 // is a no-op on non-resizable files (SVG pictograms, PDF documents), so
 // FILE_SELECT is safe for every file.
+// KQL 4 only accepts presets: w600…w2000 are declared in `thumbs.presets`,
+// jat.cms site/config/config.php.
 // url600 / url1000 / url1600: smaller versions of the same image, generated
 // and cached by Kirby on first request — offered to the browser through
 // `srcset` (app/utils/imageAttrs.ts, keep SRCSET_WIDTHS in sync), which then
 // downloads only the one that fits the space the image occupies.
 export const FILE_SELECT = {
   filename: true,
-  url: 'file.resize(2000).url',
-  url600: 'file.resize(600).url',
-  url1000: 'file.resize(1000).url',
-  url1600: 'file.resize(1600).url',
+  url: 'file.thumb("w2000").url',
+  url600: 'file.thumb("w600").url',
+  url1000: 'file.thumb("w1000").url',
+  url1600: 'file.thumb("w1600").url',
   alt: 'file.alt',
-  width: 'file.resize(2000).width',
-  height: 'file.resize(2000).height',
+  width: 'file.thumb("w2000").width',
+  height: 'file.thumb("w2000").height',
   extension: true,
   uuid: 'file.uuid',
   focus: 'file.focus'

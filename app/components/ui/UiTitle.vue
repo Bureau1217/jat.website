@@ -1,6 +1,6 @@
 <template>
-  <div :class="['ui-title', `ui-title--${variant}`, variant === 'bar' ? 'u-block' : 'u-gutter-x']" :style="fillStyle">
-    <h2 :id="anchor" class="ui-title__text">{{ text }}</h2>
+  <div :class="['v-ui-title', `v-ui-title--${variant}`, variant === 'bar' ? 'g-block' : 'g-gutter-x']" :style="fillStyle">
+    <h2 :id="anchor" class="v-ui-title__text">{{ text }}</h2>
   </div>
 </template>
 
@@ -34,14 +34,14 @@ const fillStyle = computed(() => fillVariables(props.variant === 'banner' ? 'her
 </script>
 
 <style lang="scss" scoped>
-.ui-title__text {
+.v-ui-title__text {
   // Lands below the sticky nav + anchors bars when linked to.
   scroll-margin-top: calc(var(--navigation-menu-height) + var(--anchors-height) + var(--spacing-xl));
 }
 
 // « Bandeau »: full-width colored bar, filled by the section's bar fill or
 // else the page theme. Mockup: 119px high at 1440px, title centered in it.
-.ui-title--bar {
+.v-ui-title--bar {
   display: flex;
   align-items: center;
   min-height: 119px;
@@ -49,11 +49,11 @@ const fillStyle = computed(() => fillVariables(props.variant === 'banner' ? 'her
   background: var(--bar-fill, var(--theme-bar-gradient));
   color: var(--bar-text, var(--theme-text));
 
-  @media (max-width: $breakpoint-mobile) {
+  @container (max-width: #{$breakpoint-mobile}) {
     min-height: 72px;
   }
 
-  .ui-title__text {
+  .v-ui-title__text {
     font-size: 72px;
     line-height: 1.07;
     text-transform: uppercase;
@@ -68,7 +68,7 @@ const fillStyle = computed(() => fillVariables(props.variant === 'banner' ? 'her
 // Repères bar lies over its top, it takes no room: Anchors.vue), as the
 // 730 px banners of the mockup do on a 1440 × 900 screen; capped on very
 // tall screens.
-.ui-title--banner {
+.v-ui-title--banner {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -80,13 +80,13 @@ const fillStyle = computed(() => fillVariables(props.variant === 'banner' ? 'her
   text-align: center;
 
   // Phone: most of the screen, not all of it (one per section).
-  @media (max-width: $breakpoint-mobile) {
+  @container (max-width: #{$breakpoint-mobile}) {
     min-height: 60svh;
   }
 
   // Fluid: a long word (« PROFESSIONNALISANTES ») fits a phone's width;
   // hyphenation as a last resort.
-  .ui-title__text {
+  .v-ui-title__text {
     font-size: fluid(30px, 90px);
     line-height: 1.2;
     text-transform: uppercase;
@@ -98,7 +98,7 @@ const fillStyle = computed(() => fillVariables(props.variant === 'banner' ? 'her
 // Inside a column or an accordion: a plain label above its content, in
 // either display. (The whole selector goes in :global() — `:global(.a) .b`
 // compiles to `.a`.)
-:global(.u-nested .ui-title) {
+:global(.g-nested .v-ui-title) {
   display: block;
   min-height: 0;
   padding: var(--block-spacing) var(--gutter) 0;
@@ -107,7 +107,7 @@ const fillStyle = computed(() => fillVariables(props.variant === 'banner' ? 'her
   text-align: left;
 }
 
-:global(.u-nested .ui-title__text) {
+:global(.g-nested .v-ui-title__text) {
   font-family: var(--font-body);
   font-weight: 700;
   font-size: 20px;

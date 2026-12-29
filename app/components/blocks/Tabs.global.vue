@@ -1,15 +1,15 @@
 <template>
-  <div v-if="tabs.length" class="v-block-tabs u-block">
+  <div v-if="tabs.length" class="v-block-tabs g-block">
     <div class="v-block-tabs__list">
       <h4 v-if="block.content.heading" :id="`${block.id}-heading`" class="v-block-tabs__heading">{{ block.content.heading }}</h4>
-      <div role="tablist" :aria-labelledby="block.content.heading ? `${block.id}-heading` : undefined" class="u-flex u-flex--column">
+      <div role="tablist" :aria-labelledby="block.content.heading ? `${block.id}-heading` : undefined" class="g-flex g-flex--column">
         <button
           v-for="(tab, index) in tabs"
           :id="`${block.id}-tab-${index}`"
           :key="index"
           type="button"
           role="tab"
-          class="v-block-tabs__tab u-flex u-flex--align-center u-gap-s"
+          class="v-block-tabs__tab g-flex g-flex--align-center g-gap-s"
           :class="{ 'is-active': index === active }"
           :aria-selected="index === active"
           :aria-controls="`${block.id}-panel`"
@@ -29,7 +29,7 @@
 
     <aside v-if="current!.programs.length" class="v-block-tabs__programs">
       <h4 class="v-block-tabs__heading">{{ block.content.programs_heading || t('Formations concernées') }}</h4>
-      <ul class="u-flex u-flex--column u-gap-xl">
+      <ul class="g-flex g-flex--column g-gap-xl">
         <li v-for="program in current!.programs" :key="program.uuid">
           <NuxtLink :to="pagePath(program)" class="v-block-tabs__program">{{ program.title }}</NuxtLink>
         </li>
@@ -72,7 +72,7 @@ function onKeydown(event: KeyboardEvent) {
   gap: var(--spacing-4xl);
   align-items: start;
 
-  @media (max-width: $breakpoint-mobile) {
+  @container (max-width: #{$breakpoint-mobile}) {
     grid-template-columns: 1fr;
     gap: var(--spacing-2xl);
   }

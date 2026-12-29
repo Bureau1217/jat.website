@@ -14,7 +14,7 @@ import { DEFAULT_LOCALE, type Locale } from '~~/shared/utils/locales'
  */
 export async function kqlFetch<T>(body: Record<string, unknown>, locale?: Locale): Promise<T> {
   // A translation: its blocks follow the French version, only their texts
-  // are translated (jat.cms plugins/translation-sync, same rule).
+  // are translated (jat.cms site/plugins/translation-sync, same rule).
   if (locale && locale !== DEFAULT_LOCALE) {
     const [translated, original] = await Promise.all([kqlRequest<T>(body, locale), kqlRequest<T>(body, DEFAULT_LOCALE)])
     return withOriginalBlocks(translated, original) as T
@@ -43,7 +43,8 @@ async function kqlRequest<T>(body: Record<string, unknown>, locale?: Locale): Pr
 
 /**
  * Block fields that hold text (jat.cms blueprints: text, textarea, writer,
- * list). Keep aligned with JAT_TEXT_KEYS in jat.cms plugins/translation-sync.
+ * list). Keep aligned with the option bureau1217.translation-sync.textKeys
+ * in jat.cms site/config/config.php.
  */
 const TEXT_KEYS = new Set([
   'address', 'author', 'button_label', 'caps', 'caption', 'closed_message',

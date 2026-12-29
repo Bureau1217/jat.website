@@ -1,7 +1,7 @@
 <template>
   <div
     v-if="lines.length"
-    class="v-block-title-banner u-gutter-x u-flex u-flex--align-center"
+    class="v-block-title-banner g-gutter-x g-flex g-flex--align-center"
     :style="fill ? { background: fill.background, color: fill.color } : textColor"
   >
     <div class="v-block-title-banner__inner">
@@ -57,7 +57,7 @@ const textColor = computed(() => {
   width: min(100%, 1280px);
   margin-inline: auto;
 
-  @media (max-width: $breakpoint-mobile) {
+  @container (max-width: #{$breakpoint-mobile}) {
     grid-template-columns: 1fr;
   }
 }
@@ -100,8 +100,11 @@ const textColor = computed(() => {
   grid-row: 1;
   font-size: 90px;
 
-  @media (max-width: $breakpoint-mobile) {
+  @container (max-width: #{$breakpoint-mobile}) {
     grid-column: 1;
+  }
+
+  @media (max-width: $breakpoint-mobile) {
     font-size: 40px;
   }
 }

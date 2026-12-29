@@ -1,9 +1,9 @@
 <template>
   <UiAsideBox v-if="teachers.length" :title="t('Enseignant·es')">
-    <ul class="ui-teachers-box u-flex u-flex--column u-gap-s">
-      <li v-for="teacher in teachers" :key="teacher.id" class="u-flex u-flex--column u-gap-xxs">
-        <NuxtLink :to="pagePath({ uri: teacher.id })" class="ui-teachers-box__name">{{ teacher.title }}</NuxtLink>
-        <span v-if="teacher.instrument" class="ui-teachers-box__instrument">{{ teacher.instrument }}</span>
+    <ul class="v-ui-teachers-box g-flex g-flex--column g-gap-s">
+      <li v-for="teacher in teachers" :key="teacher.id" class="g-flex g-flex--column g-gap-xxs">
+        <NuxtLink :to="pagePath({ uri: teacher.id })" class="v-ui-teachers-box__name">{{ teacher.title }}</NuxtLink>
+        <span v-if="teacher.instrument" class="v-ui-teachers-box__instrument">{{ teacher.instrument }}</span>
       </li>
     </ul>
   </UiAsideBox>
@@ -27,7 +27,7 @@ const teachers = computed(() => (teams.value ?? [])
 </script>
 
 <style lang="scss" scoped>
-.ui-teachers-box__name {
+.v-ui-teachers-box__name {
   color: inherit;
   font-size: 18px;
   font-weight: 600;
@@ -38,7 +38,7 @@ const teachers = computed(() => (teams.value ?? [])
   }
 }
 
-.ui-teachers-box__instrument {
+.v-ui-teachers-box__instrument {
   font-size: 14px;
 }
 </style>

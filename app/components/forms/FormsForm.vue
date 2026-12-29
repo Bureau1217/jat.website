@@ -1,32 +1,32 @@
 <template>
-  <section v-if="definition.fields.length" class="forms-form u-block" :aria-labelledby="showTitle ? titleId : undefined" :aria-label="showTitle ? undefined : definition.title">
-    <div class="forms-form__layout">
-      <div ref="sideColumn" class="forms-form__side u-flex u-flex--column u-gap-xl">
-        <h2 v-if="showTitle" :id="titleId" class="forms-form__title">{{ definition.title }}</h2>
-        <UiRichText v-if="definition.intro" :html="definition.intro" class="forms-form__intro" />
-        <nav v-if="parts.length && availability.open" class="forms-form__summary" :aria-label="t('Sommaire')">
-          <ol class="u-flex u-flex--column">
-            <li v-for="part in parts" :key="part.id" class="forms-form__entry">
+  <section v-if="definition.fields.length" class="v-forms-form g-block" :aria-labelledby="showTitle ? titleId : undefined" :aria-label="showTitle ? undefined : definition.title">
+    <div class="v-forms-form__layout">
+      <div ref="sideColumn" class="v-forms-form__side g-flex g-flex--column g-gap-xl">
+        <h2 v-if="showTitle" :id="titleId" class="v-forms-form__title">{{ definition.title }}</h2>
+        <UiRichText v-if="definition.intro" :html="definition.intro" class="v-forms-form__intro" />
+        <nav v-if="parts.length && availability.open" class="v-forms-form__summary" :aria-label="t('Sommaire')">
+          <ol class="g-flex g-flex--column">
+            <li v-for="part in parts" :key="part.id" class="v-forms-form__entry">
               <UiDotItem :href="`#${part.id}`" :active="part.id === activeId">{{ part.label }}</UiDotItem>
             </li>
           </ol>
         </nav>
       </div>
 
-      <div class="forms-form__body">
+      <div class="v-forms-form__body">
         <!-- « Ouverture »: closed, or outside its dates. -->
-        <div v-if="!availability.open" class="forms-form__closed u-flex u-flex--column u-gap-xs" role="status">
+        <div v-if="!availability.open" class="v-forms-form__closed g-flex g-flex--column g-gap-xs" role="status">
           <p>{{ definition.closedMessage || t('Les candidatures sont fermées pour le moment.') }}</p>
-          <p v-if="availability.notYet && definition.opensAt" class="forms-form__opening">
+          <p v-if="availability.notYet && definition.opensAt" class="v-forms-form__opening">
             {{ t('Ouverture le') }} {{ formatOpening(definition.opensAt) }}
           </p>
         </div>
 
-        <p v-else-if="status === 'success'" class="forms-form__success" role="status">
+        <p v-else-if="status === 'success'" class="v-forms-form__success" role="status">
           {{ definition.successMessage || t('Merci, votre demande a bien été envoyée.') }}
         </p>
 
-        <form v-else ref="form" class="forms-form__form" novalidate @submit.prevent="onSubmit">
+        <form v-else ref="form" class="v-forms-form__form" novalidate @submit.prevent="onSubmit">
           <FormsField
             v-for="field in definition.fields"
             :key="field.id"
@@ -38,16 +38,16 @@
           />
 
           <!-- Honeypot: out of sight and out of the tab order; only a robot fills it. -->
-          <div class="forms-form__trap" aria-hidden="true">
+          <div class="v-forms-form__trap" aria-hidden="true">
             <label>
               Website
               <input v-model="honeypot" type="text" name="website" tabindex="-1" autocomplete="off">
             </label>
           </div>
 
-          <div class="forms-form__actions">
+          <div class="v-forms-form__actions">
             <UiButton type="submit">{{ sending ? t('Envoi en cours…') : definition.submitLabel || t('Envoyer') }}</UiButton>
-            <p v-if="message" class="forms-form__status" role="alert">{{ message }}</p>
+            <p v-if="message" class="v-forms-form__status" role="alert">{{ message }}</p>
           </div>
         </form>
       </div>
@@ -144,22 +144,22 @@ async function onSubmit(): Promise<void> {
 // Same ¼ title / ¾ content split as the Paragraph block: the form's name
 // (and its introduction) on the left, the fields on the right. Stacked on a
 // narrow column.
-.forms-form {
+.v-forms-form {
   container-type: inline-size;
 }
 
-.forms-form__layout {
+.v-forms-form__layout {
   display: grid;
   align-items: start;
   gap: var(--spacing-2xl);
 
-  @container (min-width: 900px) {
+  @container (min-width: #{$breakpoint-mobile}) {
     grid-template-columns: 1fr 3fr;
     column-gap: var(--spacing-xl);
   }
 }
 
-.forms-form__title {
+.v-forms-form__title {
   font-family: var(--font-body);
   font-weight: 700;
   font-size: 40px;
@@ -171,14 +171,14 @@ async function onSubmit(): Promise<void> {
   }
 }
 
-.forms-form__intro {
+.v-forms-form__intro {
   font-size: 16px;
 }
 
 // The left column follows the scroll on a wide column, under the sticky
 // navigation and anchors bar.
-.forms-form__side {
-  @container (min-width: 900px) {
+.v-forms-form__side {
+  @container (min-width: #{$breakpoint-mobile}) {
     position: sticky;
     top: calc(var(--navigation-menu-height) + var(--anchors-height, 0px) + var(--spacing-xl));
     // Taller than the screen (long list): it scrolls on its own, then the page goes on.
@@ -207,7 +207,7 @@ async function onSubmit(): Promise<void> {
 
 // Same look as the 3-column Sommaire (UiThreeColumns): a thick rule on top,
 // a thin one under each entry, ● + Gaya bold on the current part.
-.forms-form__summary {
+.v-forms-form__summary {
   border-top: 3px solid currentColor;
   font-size: 20px;
   line-height: 1.24;
@@ -216,46 +216,46 @@ async function onSubmit(): Promise<void> {
     display: none;
   }
 
-  :deep(.ui-dot-item) {
+  :deep(.v-ui-dot-item) {
     align-items: center;
     gap: var(--spacing-m);
     width: 100%;
   }
 
-  :deep(.ui-dot-item__dot) {
+  :deep(.v-ui-dot-item__dot) {
     width: 0.95em;
     height: 0.95em;
     margin-top: 0;
     border-width: 2px;
   }
 
-  :deep(.ui-dot-item:hover .ui-dot-item__label) {
+  :deep(.v-ui-dot-item:hover .v-ui-dot-item__label) {
     text-decoration: none;
   }
 
-  :deep(.ui-dot-item.is-active) {
+  :deep(.v-ui-dot-item.is-active) {
     font-family: var(--font-accent);
     font-weight: 700;
   }
 }
 
-.forms-form__entry {
+.v-forms-form__entry {
   padding-block: var(--spacing-s);
   border-bottom: 1px solid currentColor;
 }
 
-.forms-form__body {
+.v-forms-form__body {
   min-width: 0;
   max-width: 720px;
 }
 
-.forms-form__form {
+.v-forms-form__form {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-2xl);
 }
 
-.forms-form__trap {
+.v-forms-form__trap {
   position: absolute;
   left: -10000px;
   width: 1px;
@@ -263,7 +263,7 @@ async function onSubmit(): Promise<void> {
   overflow: hidden;
 }
 
-.forms-form__actions {
+.v-forms-form__actions {
   margin-top: var(--spacing-xl);
   display: flex;
   flex-wrap: wrap;
@@ -271,11 +271,11 @@ async function onSubmit(): Promise<void> {
   gap: var(--spacing-m);
 }
 
-.forms-form__status {
+.v-forms-form__status {
   font-weight: 700;
 }
 
-.forms-form__closed {
+.v-forms-form__closed {
   padding: var(--spacing-xl);
   border: 1px solid var(--color-accent);
   border-radius: var(--radius-m);
@@ -284,12 +284,12 @@ async function onSubmit(): Promise<void> {
   line-height: 1.24;
 }
 
-.forms-form__opening {
+.v-forms-form__opening {
   font-size: 16px;
   font-weight: 300;
 }
 
-.forms-form__success {
+.v-forms-form__success {
   padding: var(--spacing-xl);
   border: 1px solid var(--color-accent);
   border-radius: var(--radius-m);

@@ -1,7 +1,7 @@
 <template>
-  <div v-if="groups.length" class="v-block-list-columns u-block">
+  <div v-if="groups.length" class="v-block-list-columns g-block">
     <div class="v-block-list-columns__groups">
-      <div v-for="(group, index) in groups" :key="index" class="v-block-list-columns__group u-flex u-flex--column u-gap-l">
+      <div v-for="(group, index) in groups" :key="index" class="v-block-list-columns__group g-flex g-flex--column g-gap-l">
         <h3 class="v-block-list-columns__heading">{{ group.heading }}</h3>
         <UiRichText :html="group.text" class="v-block-list-columns__items" />
       </div>
@@ -35,7 +35,7 @@ const groups = computed(() => (props.block.content.groups ?? []).filter(group =>
     columns: 2;
   }
 
-  @container (min-width: 900px) {
+  @container (min-width: #{$breakpoint-mobile}) {
     columns: 3;
     margin-left: calc(25% + var(--spacing-xl) * 0.75);
   }

@@ -1,11 +1,11 @@
 <template>
-  <div class="ui-rich-text" :class="{ 'ui-rich-text--wide': wide }" v-html="formatted" />
+  <div class="v-ui-rich-text" :class="{ 'v-ui-rich-text--wide': wide }" v-html="formatted" />
 </template>
 
 <script setup lang="ts">
 /**
  * HTML of a Kirby writer field (paragraphs, lists, bold, italic, links),
- * with the list markers the global reset strips (typo.scss) restored and
+ * with the list markers the global reset strips (typography.scss) restored and
  * French punctuation spacing in French, and no widow or orphan (noWidows).
  */
 const props = defineProps<{
@@ -19,7 +19,7 @@ const formatted = computed(() => noWidows(locale.value === 'fr' ? frenchSpacing(
 </script>
 
 <style lang="scss" scoped>
-.ui-rich-text {
+.v-ui-rich-text {
   max-width: var(--content-max-width);
   // Last resort: words held by no-break spaces (utils/noWidows.ts) or a long
   // URL break inside the column rather than widen the page on a phone.
@@ -59,7 +59,7 @@ const formatted = computed(() => noWidows(locale.value === 'fr' ? frenchSpacing(
   }
 }
 
-.ui-rich-text--wide {
+.v-ui-rich-text--wide {
   max-width: none;
 }
 </style>

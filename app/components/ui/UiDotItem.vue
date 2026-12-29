@@ -1,15 +1,15 @@
 <template>
   <component
     :is="href ? 'a' : 'button'"
-    class="ui-dot-item u-inline-flex u-flex--align-start u-gap-s"
+    class="v-ui-dot-item g-inline-flex g-flex--align-start g-gap-s"
     :class="{ 'is-active': active }"
     :href="href"
     :type="href ? undefined : 'button'"
     :aria-current="active && href ? 'location' : undefined"
     :aria-pressed="!href ? active : undefined"
   >
-    <span class="ui-dot-item__dot" aria-hidden="true" />
-    <span class="ui-dot-item__label"><slot /></span>
+    <span class="v-ui-dot-item__dot" aria-hidden="true" />
+    <span class="v-ui-dot-item__label"><slot /></span>
   </component>
 </template>
 
@@ -29,7 +29,7 @@ withDefaults(defineProps<{
 </script>
 
 <style lang="scss" scoped>
-.ui-dot-item {
+.v-ui-dot-item {
   padding: 0;
   background: none;
   border: none;
@@ -38,12 +38,12 @@ withDefaults(defineProps<{
   text-decoration: none;
   cursor: pointer;
 
-  &:hover .ui-dot-item__label {
+  &:hover .v-ui-dot-item__label {
     text-decoration: underline;
   }
 }
 
-.ui-dot-item__dot {
+.v-ui-dot-item__dot {
   flex-shrink: 0;
   // Same marker as the anchors bar (Anchors.vue).
   width: 16px;

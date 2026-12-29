@@ -1,14 +1,14 @@
 <template>
-  <details v-if="collapsible" class="ui-disclosure" data-group="ui-disclosure" :open="open">
-    <summary class="ui-disclosure__bar u-flex u-flex--align-center u-flex--justify-between u-gap-xl" @click="toggleDetails">
-      <h3 class="ui-disclosure__title">{{ title }}</h3>
-      <span class="ui-disclosure__icon" aria-hidden="true" />
+  <details v-if="collapsible" class="v-ui-disclosure" data-group="v-ui-disclosure" :open="open">
+    <summary class="v-ui-disclosure__bar g-flex g-flex--align-center g-flex--justify-between g-gap-xl" @click="toggleDetails">
+      <h3 class="v-ui-disclosure__title">{{ title }}</h3>
+      <span class="v-ui-disclosure__icon" aria-hidden="true" />
     </summary>
     <slot />
   </details>
-  <div v-else class="ui-disclosure">
-    <div class="ui-disclosure__bar u-flex u-flex--align-center">
-      <h3 class="ui-disclosure__title">{{ title }}</h3>
+  <div v-else class="v-ui-disclosure">
+    <div class="v-ui-disclosure__bar g-flex g-flex--align-center">
+      <h3 class="v-ui-disclosure__title">{{ title }}</h3>
     </div>
     <slot />
   </div>
@@ -34,16 +34,16 @@ withDefaults(defineProps<{
 </script>
 
 <style lang="scss" scoped>
-.ui-disclosure {
+.v-ui-disclosure {
   // Bars span the whole width; the gutter moves inside the bar.
   --disclosure-gutter: var(--gutter);
 
-  &[open] .ui-disclosure__icon::after {
+  &[open] .v-ui-disclosure__icon::after {
     transform: translate(-50%, -50%) scaleY(0);
   }
 }
 
-.ui-disclosure__bar {
+.v-ui-disclosure__bar {
   min-height: 119px;
   padding: var(--spacing-xl) var(--disclosure-gutter);
   background: var(--bar-fill, var(--theme-bar-gradient));
@@ -54,16 +54,16 @@ withDefaults(defineProps<{
     display: none;
   }
 
-  @media (max-width: $breakpoint-mobile) {
+  @container (max-width: #{$breakpoint-mobile}) {
     min-height: 72px;
   }
 }
 
-summary.ui-disclosure__bar {
+summary.v-ui-disclosure__bar {
   cursor: pointer;
 }
 
-.ui-disclosure__title {
+.v-ui-disclosure__title {
   flex: 1;
   // Lets a long title wrap instead of pushing the icon out of the row.
   min-width: 0;
@@ -79,7 +79,7 @@ summary.ui-disclosure__bar {
 }
 
 // "+" that becomes a "−" when open.
-.ui-disclosure__icon {
+.v-ui-disclosure__icon {
   position: relative;
   flex-shrink: 0;
   width: 24px;

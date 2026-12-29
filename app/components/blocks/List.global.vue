@@ -1,7 +1,7 @@
 <template>
-  <div v-if="items.length" class="v-block-list u-block">
-    <ul class="v-block-list__items u-flex u-flex--column">
-      <li v-for="(item, index) in items" :key="index" class="v-block-list__item u-flex u-flex--column u-gap-xxs">
+  <div v-if="items.length" class="v-block-list g-block">
+    <ul class="v-block-list__items g-flex g-flex--column">
+      <li v-for="(item, index) in items" :key="index" class="v-block-list__item g-flex g-flex--column g-gap-xxs">
         <span v-if="item.overline" class="v-block-list__overline">{{ item.overline }}</span>
         <span class="v-block-list__label">{{ item.label }}</span>
       </li>

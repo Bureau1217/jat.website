@@ -2,12 +2,12 @@
   <article v-if="page.article" class="v-page-article">
     <UiImage v-if="page.article.cover" :file="page.article.cover" cover eager class="v-page-article__cover" />
 
-    <h1 class="v-page-article__title u-gutter-x">{{ page.title }}</h1>
-    <p v-if="page.article.subtitle" class="v-page-article__subtitle u-gutter-x">{{ page.article.subtitle }}</p>
+    <h1 class="v-page-article__title g-gutter-x">{{ page.title }}</h1>
+    <p v-if="page.article.subtitle" class="v-page-article__subtitle g-gutter-x">{{ page.article.subtitle }}</p>
 
-    <div class="v-page-article__body u-block">
+    <div class="v-page-article__body g-block">
       <UiRichText v-if="page.article.text" :html="page.article.text" wide class="v-page-article__text" />
-      <aside v-if="page.article.gallery.length" class="v-page-article__aside u-nested" :aria-label="t('Galerie')">
+      <aside v-if="page.article.gallery.length" class="v-page-article__aside g-nested" :aria-label="t('Galerie')">
         <UiAsideGallery :images="page.article.gallery" />
       </aside>
     </div>

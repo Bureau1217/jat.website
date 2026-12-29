@@ -1,6 +1,6 @@
 <template>
   <UiAsideBox v-if="events.length" :title="t('Actualités en lien')">
-    <ul class="u-flex u-flex--column u-gap-xl">
+    <ul class="g-flex g-flex--column g-gap-xl">
       <li v-for="event in events" :key="event.id">
         <UiTeaserCard :teaser="eventTeaser(event)" compact />
       </li>

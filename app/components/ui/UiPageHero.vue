@@ -1,10 +1,10 @@
 <template>
   <header
-    class="ui-page-hero u-gutter-x u-flex u-flex--column u-flex--align-center u-flex--justify-center u-gap-3xl"
+    class="v-ui-page-hero g-gutter-x g-flex g-flex--column g-flex--align-center g-flex--justify-center g-gap-3xl"
     :style="style"
   >
-    <h1 class="ui-page-hero__title">{{ title }}</h1>
-    <p v-if="signature" class="ui-page-hero__signature">{{ signature }}</p>
+    <h1 class="v-ui-page-hero__title">{{ title }}</h1>
+    <p v-if="signature" class="v-ui-page-hero__signature">{{ signature }}</p>
   </header>
 </template>
 
@@ -25,7 +25,7 @@ const style = computed(() => fillAndText(props.fillValue, props.textColor))
 
 <style lang="scss" scoped>
 // "Hero de page" of the mockup: the section's gradient unless the page picks one.
-.ui-page-hero {
+.v-ui-page-hero {
   // The first screen, under the navigation (and the Repères bar if any).
   min-height: calc(100svh - var(--navigation-menu-height) - var(--opening-offset, 0px));
   padding-block: var(--spacing-6xl);
@@ -33,12 +33,12 @@ const style = computed(() => fillAndText(props.fillValue, props.textColor))
   color: var(--theme-text);
   text-align: center;
 
-  @media (max-width: $breakpoint-mobile) {
+  @container (max-width: #{$breakpoint-mobile}) {
     min-height: 360px;
   }
 }
 
-.ui-page-hero__title {
+.v-ui-page-hero__title {
   font-size: 200px;
   line-height: 0.8;
   text-transform: uppercase;
@@ -49,7 +49,7 @@ const style = computed(() => fillAndText(props.fillValue, props.textColor))
   }
 }
 
-.ui-page-hero__signature {
+.v-ui-page-hero__signature {
   font-family: var(--font-accent);
   font-style: italic;
   font-size: 112px;

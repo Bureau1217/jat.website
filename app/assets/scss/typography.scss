@@ -1,4 +1,5 @@
-@use "_params" as *;
+@use "variables" as *;
+@use "mixins" as *;
 
 // Bare tag defaults — the type scale of the site. Components only override
 // a tag locally when the design genuinely differs.
@@ -69,9 +70,9 @@ ol {
 // Link whose label switches to Gaya on hover / when current, without moving
 // its neighbours: two invisible, zero-height copies of the label — one in
 // the link's own font, one in Gaya — reserve the wider of the two widths.
-// Markup: <a class="u-stable-label" :data-label="text"><span>text</span></a>;
+// Markup: <a class="g-stable-label" :data-label="text"><span>text</span></a>;
 // the component switches the <span> to Gaya.
-.u-stable-label {
+.g-stable-label {
   display: inline-grid;
 
   > span,

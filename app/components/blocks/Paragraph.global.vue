@@ -1,11 +1,11 @@
 <template>
   <div
-    class="v-block-paragraph u-block"
+    class="v-block-paragraph g-block"
     :class="[`v-block-paragraph--${textStyle}`, { 'v-block-paragraph--with-image': image }]"
   >
     <div class="v-block-paragraph__layout">
       <h2 v-if="block.content.heading" :id="block.id" class="v-block-paragraph__heading">{{ block.content.heading }}</h2>
-      <div class="v-block-paragraph__content u-flex u-gap-2xl">
+      <div class="v-block-paragraph__content g-flex g-gap-2xl">
         <UiRichText :html="block.content.text" wide class="v-block-paragraph__text" />
         <UiImage v-if="image" :file="image" sizes="(max-width: 900px) 100vw, 50vw" class="v-block-paragraph__image" />
       </div>
@@ -44,7 +44,7 @@ const image = computed(() => resolveKqlFile(props.block.content.image, props.fil
   display: grid;
   gap: var(--spacing-m);
 
-  @container (min-width: 900px) {
+  @container (min-width: #{$breakpoint-mobile}) {
     grid-template-columns: 1fr 3fr;
     column-gap: var(--spacing-xl);
   }
@@ -79,7 +79,7 @@ const image = computed(() => resolveKqlFile(props.block.content.image, props.fil
   flex-direction: column;
   min-width: 0;
 
-  @container (min-width: 900px) {
+  @container (min-width: #{$breakpoint-mobile}) {
     flex-direction: row;
     grid-column: 2;
 
@@ -95,7 +95,7 @@ const image = computed(() => resolveKqlFile(props.block.content.image, props.fil
 .v-block-paragraph__image {
   min-width: 0;
 
-  @container (min-width: 900px) {
+  @container (min-width: #{$breakpoint-mobile}) {
     flex: 1;
   }
 }

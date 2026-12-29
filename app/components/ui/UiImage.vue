@@ -1,7 +1,7 @@
 <template>
   <img
-    class="ui-image"
-    :class="{ 'ui-image--cover': cover }"
+    class="v-ui-image"
+    :class="{ 'v-ui-image--cover': cover }"
     v-bind="imageAttrs(file, sizes, { eager })"
     :alt="file.alt ?? ''"
     :style="cover ? { objectPosition: objectPosition(file) } : undefined"
@@ -32,12 +32,12 @@ withDefaults(defineProps<{
 </script>
 
 <style lang="scss" scoped>
-.ui-image {
+.v-ui-image {
   width: 100%;
   height: auto;
 }
 
-.ui-image--cover {
+.v-ui-image--cover {
   height: 100%;
   object-fit: cover;
 }

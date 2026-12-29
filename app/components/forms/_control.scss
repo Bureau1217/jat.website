@@ -1,6 +1,6 @@
 // Look shared by the inputs of the « Formulaire » block (FormsField,
 // FormsMultiSelect): pill outlined in the accent color, like the buttons.
-@mixin forms-control {
+@mixin v-forms-control {
   width: 100%;
   min-height: 50px;
   padding: 12px var(--spacing-l);
@@ -30,7 +30,7 @@
 
 // Radio buttons and checkboxes: a round outlined in the accent color, filled
 // with a dot when checked (FormsField choices, FormsMultiSelect options).
-@mixin forms-choice {
+@mixin v-forms-choice {
   appearance: none;
   display: grid;
   place-content: center;

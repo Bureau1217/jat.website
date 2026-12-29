@@ -1,13 +1,13 @@
 <template>
-  <div v-if="siteInfo" class="ui-practical-info">
-    <div class="ui-practical-info__inner">
-      <UiMap v-if="mapAddress" :address="mapAddress" class="ui-practical-info__map" />
+  <div v-if="siteInfo" class="v-ui-practical-info">
+    <div class="v-ui-practical-info__inner">
+      <UiMap v-if="mapAddress" :address="mapAddress" class="v-ui-practical-info__map" />
 
       <!-- Left: contact, then hours. Right: transports, then disability. -->
-      <div class="ui-practical-info__columns">
-        <div class="u-flex u-flex--column u-gap-2xl">
-          <section v-if="addressLines.length || siteInfo.email || siteInfo.phone" class="u-flex u-flex--column u-gap-s">
-            <h3 class="ui-practical-info__title">{{ t('Informations pratiques') }}</h3>
+      <div class="v-ui-practical-info__columns">
+        <div class="g-flex g-flex--column g-gap-2xl">
+          <section v-if="addressLines.length || siteInfo.email || siteInfo.phone" class="g-flex g-flex--column g-gap-s">
+            <h3 class="v-ui-practical-info__title">{{ t('Informations pratiques') }}</h3>
             <p v-if="addressLines.length">
               <template v-for="line in addressLines" :key="line">{{ line }}<br></template>
             </p>
@@ -19,24 +19,24 @@
             </p>
           </section>
 
-          <section v-if="siteInfo.openingHours.length" class="u-flex u-flex--column u-gap-s">
-            <h3 class="ui-practical-info__title">{{ t('Horaires d’ouverture') }}</h3>
+          <section v-if="siteInfo.openingHours.length" class="g-flex g-flex--column g-gap-s">
+            <h3 class="v-ui-practical-info__title">{{ t('Horaires d’ouverture') }}</h3>
             <p v-for="slot in siteInfo.openingHours" :key="slot.days">
               {{ slot.days }}<br>{{ slot.hours }}
             </p>
           </section>
         </div>
 
-        <div class="u-flex u-flex--column u-gap-2xl">
-          <section v-if="siteInfo.transports.length" class="u-flex u-flex--column u-gap-s">
-            <h3 class="ui-practical-info__title">{{ t('Transports') }}</h3>
+        <div class="g-flex g-flex--column g-gap-2xl">
+          <section v-if="siteInfo.transports.length" class="g-flex g-flex--column g-gap-s">
+            <h3 class="v-ui-practical-info__title">{{ t('Transports') }}</h3>
             <p v-for="transport in siteInfo.transports" :key="transport.travelTime + transport.lines">
               {{ transport.travelTime }} : {{ transport.lines }}
             </p>
           </section>
 
-          <section v-if="siteInfo.disabilityReferents.length || siteInfo.accessibilityText" class="u-flex u-flex--column u-gap-s">
-            <h3 class="ui-practical-info__title">{{ t('Situation de handicap') }}</h3>
+          <section v-if="siteInfo.disabilityReferents.length || siteInfo.accessibilityText" class="g-flex g-flex--column g-gap-s">
+            <h3 class="v-ui-practical-info__title">{{ t('Situation de handicap') }}</h3>
             <p v-if="siteInfo.disabilityReferents.length">
               {{ t(siteInfo.disabilityReferents.length > 1 ? 'Personnes référentes' : 'Personne référente') }} :
               <template v-for="referent in siteInfo.disabilityReferents" :key="referent.name">
@@ -81,19 +81,19 @@ const mapAddress = computed(() => {
 
 <style lang="scss" scoped>
 // Map on the left, the information on the right (home page mockup).
-.ui-practical-info__inner {
+.v-ui-practical-info__inner {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--spacing-4xl);
   align-items: start;
 
-  @media (max-width: $breakpoint-mobile) {
+  @container (max-width: #{$breakpoint-mobile}) {
     grid-template-columns: 1fr;
     gap: var(--spacing-2xl);
   }
 }
 
-.ui-practical-info__columns {
+.v-ui-practical-info__columns {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--spacing-2xl) var(--spacing-4xl);
@@ -103,23 +103,23 @@ const mapAddress = computed(() => {
     line-height: 1.24;
   }
 
-  @media (max-width: $breakpoint-mobile) {
+  @container (max-width: #{$breakpoint-mobile}) {
     grid-template-columns: 1fr;
   }
 }
 
-.ui-practical-info__title {
+.v-ui-practical-info__title {
   font-family: var(--font-body);
   font-weight: 700;
   font-size: 20px;
   line-height: 1.24;
 }
 
-.ui-practical-info__map {
+.v-ui-practical-info__map {
   width: 100%;
   aspect-ratio: 646 / 326;
 
-  @media (max-width: $breakpoint-mobile) {
+  @container (max-width: #{$breakpoint-mobile}) {
     grid-row: 2;
   }
 }

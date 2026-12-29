@@ -1,5 +1,5 @@
 <template>
-  <div v-if="block.content.address" class="v-block-map u-block">
+  <div v-if="block.content.address" class="v-block-map g-block">
     <UiMap :address="block.content.address" class="v-block-map__map" />
   </div>
 </template>
@@ -21,7 +21,7 @@ defineProps<{
 // In the ¾ column, like the text of the Paragraph block and the Image /
 // Vidéo blocks; full width (square) on a narrow column.
 .v-block-map__map {
-  @container (min-width: 900px) {
+  @container (min-width: #{$breakpoint-mobile}) {
     width: calc(75% - var(--spacing-xl) * 0.75);
     margin-left: calc(25% + var(--spacing-xl) * 0.75);
   }

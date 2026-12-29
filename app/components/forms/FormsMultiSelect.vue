@@ -1,10 +1,10 @@
 <template>
-  <details ref="root" class="forms-multiselect">
-    <summary :id="id" class="forms-multiselect__summary" :aria-invalid="invalid || undefined" :aria-describedby="describedby">
+  <details ref="root" class="v-forms-multiselect">
+    <summary :id="id" class="v-forms-multiselect__summary" :aria-invalid="invalid || undefined" :aria-describedby="describedby">
       {{ summary }}
     </summary>
-    <div class="forms-multiselect__panel">
-      <label v-for="option in options" :key="option" class="forms-multiselect__option">
+    <div class="v-forms-multiselect__panel">
+      <label v-for="option in options" :key="option" class="v-forms-multiselect__option">
         <input
           type="checkbox"
           :value="option"
@@ -62,12 +62,12 @@ onBeforeUnmount(() => {
 <style lang="scss" scoped>
 @use '~/components/forms/control' as *;
 
-.forms-multiselect {
+.v-forms-multiselect {
   position: relative;
 }
 
-.forms-multiselect__summary {
-  @include forms-control;
+.v-forms-multiselect__summary {
+  @include v-forms-control;
 
   display: flex;
   align-items: center;
@@ -92,11 +92,11 @@ onBeforeUnmount(() => {
   }
 }
 
-.forms-multiselect[open] .forms-multiselect__summary::after {
+.v-forms-multiselect[open] .v-forms-multiselect__summary::after {
   transform: translateY(2px) rotate(-135deg);
 }
 
-.forms-multiselect__panel {
+.v-forms-multiselect__panel {
   position: absolute;
   z-index: 2;
   inset-inline: 0;
@@ -112,14 +112,14 @@ onBeforeUnmount(() => {
   background: var(--color-background);
 }
 
-.forms-multiselect__option {
+.v-forms-multiselect__option {
   display: flex;
   align-items: center;
   gap: var(--spacing-s);
   cursor: pointer;
 
   input {
-    @include forms-choice;
+    @include v-forms-choice;
   }
 }
 </style>

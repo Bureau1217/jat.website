@@ -1,7 +1,7 @@
 <template>
-  <div class="ui-team-table">
-    <div class="ui-team-table__table">
-      <div v-if="isTeaching" class="ui-team-table__row ui-team-table__row--header" aria-hidden="true">
+  <div class="v-ui-team-table">
+    <div class="v-ui-team-table__table">
+      <div v-if="isTeaching" class="v-ui-team-table__row v-ui-team-table__row--header" aria-hidden="true">
         <span>{{ t('Enseignant·es') }}</span>
         <span>{{ t('Instruments') }}</span>
         <span>{{ t('Ateliers') }}</span>
@@ -11,65 +11,65 @@
         :is="hasFiche(member) ? 'details' : 'div'"
         v-for="member in members"
         :key="member.id"
-        class="ui-team-table__member"
-        :data-group="hasFiche(member) ? 'ui-team-member' : undefined"
+        class="v-ui-team-table__member"
+        :data-group="hasFiche(member) ? 'v-ui-team-member' : undefined"
         :open="hasFiche(member) && open ? true : undefined"
       >
-        <component :is="hasFiche(member) ? 'summary' : 'div'" class="ui-team-table__row" v-on="hasFiche(member) ? { click: toggleDetails } : {}">
-          <span class="ui-team-table__name">{{ member.title }}</span>
-          <span class="ui-team-table__lines">
+        <component :is="hasFiche(member) ? 'summary' : 'div'" class="v-ui-team-table__row" v-on="hasFiche(member) ? { click: toggleDetails } : {}">
+          <span class="v-ui-team-table__name">{{ member.title }}</span>
+          <span class="v-ui-team-table__lines">
             <span v-for="(line, index) in detailLines(member)" :key="index">{{ line }}</span>
           </span>
-          <span class="ui-team-table__lines">
+          <span class="v-ui-team-table__lines">
             <template v-if="isTeaching">
               <NuxtLink v-for="course in member.courses" :key="course.id" :to="pagePath(course)">{{ course.title }}</NuxtLink>
               <span v-if="!member.courses.length">/</span>
             </template>
             <template v-else>
-              <a v-if="member.phone" :href="`tel:${member.phone.replace(/\s/g, '')}`" class="ui-team-table__contact">{{ member.phone }}</a>
-              <a v-if="member.email" :href="`mailto:${member.email}`" class="ui-team-table__contact">{{ member.phone ? member.email : t('contacter') }}</a>
+              <a v-if="member.phone" :href="`tel:${member.phone.replace(/\s/g, '')}`" class="v-ui-team-table__contact">{{ member.phone }}</a>
+              <a v-if="member.email" :href="`mailto:${member.email}`" class="v-ui-team-table__contact">{{ member.phone ? member.email : t('contacter') }}</a>
             </template>
           </span>
         </component>
 
-        <div v-if="hasFiche(member)" class="ui-team-table__profile">
-          <div class="ui-team-table__profile-side u-flex u-flex--column u-gap-2xl">
-            <div v-if="member.photo" class="ui-team-table__photo">
+        <div v-if="hasFiche(member)" class="v-ui-team-table__profile">
+          <div class="v-ui-team-table__profile-side g-flex g-flex--column g-gap-2xl">
+            <div v-if="member.photo" class="v-ui-team-table__photo">
               <UiImage :file="member.photo" cover sizes="(max-width: 900px) 100vw, 25vw" />
             </div>
-            <div v-if="isTeaching && member.role" class="u-flex u-flex--column u-gap-xs">
-              <h4 class="ui-team-table__label">{{ t('Fonction') }}</h4>
-              <p class="ui-team-table__light">{{ member.role }}</p>
+            <div v-if="isTeaching && member.role" class="g-flex g-flex--column g-gap-xs">
+              <h4 class="v-ui-team-table__label">{{ t('Fonction') }}</h4>
+              <p class="v-ui-team-table__light">{{ member.role }}</p>
             </div>
-            <div v-if="member.phone || member.email" class="u-flex u-flex--column u-gap-xs">
-              <h4 class="ui-team-table__label">{{ t('Contact') }}</h4>
-              <a v-if="member.phone" :href="`tel:${member.phone.replace(/\s/g, '')}`" class="ui-team-table__link">{{ member.phone }}</a>
-              <a v-if="member.email" :href="`mailto:${member.email}`" class="ui-team-table__link">{{ member.email }}</a>
+            <div v-if="member.phone || member.email" class="g-flex g-flex--column g-gap-xs">
+              <h4 class="v-ui-team-table__label">{{ t('Contact') }}</h4>
+              <a v-if="member.phone" :href="`tel:${member.phone.replace(/\s/g, '')}`" class="v-ui-team-table__link">{{ member.phone }}</a>
+              <a v-if="member.email" :href="`mailto:${member.email}`" class="v-ui-team-table__link">{{ member.email }}</a>
             </div>
-            <div v-for="list in profileLists(member.profile)" :key="list.label" class="u-flex u-flex--column u-gap-xs">
-              <h4 class="ui-team-table__label">{{ t(list.label) }}</h4>
-              <UiRichText :html="list.html" class="ui-team-table__light" />
+            <div v-for="list in profileLists(member.profile)" :key="list.label" class="g-flex g-flex--column g-gap-xs">
+              <h4 class="v-ui-team-table__label">{{ t(list.label) }}</h4>
+              <UiRichText :html="list.html" class="v-ui-team-table__light" />
             </div>
-            <div v-if="links(member).length" class="u-flex u-flex--column u-gap-xs">
-              <h4 class="ui-team-table__label">{{ t('Liens') }}</h4>
-              <ul class="u-flex u-flex--column u-gap-xs">
+            <div v-if="links(member).length" class="g-flex g-flex--column g-gap-xs">
+              <h4 class="v-ui-team-table__label">{{ t('Liens') }}</h4>
+              <ul class="g-flex g-flex--column g-gap-xs">
                 <li v-for="link in links(member)" :key="link.url">
-                  <a :href="link.url" target="_blank" rel="noopener" class="ui-team-table__link">{{ link.label }}</a>
+                  <a :href="link.url" target="_blank" rel="noopener" class="v-ui-team-table__link">{{ link.label }}</a>
                 </li>
               </ul>
             </div>
           </div>
 
-          <div class="ui-team-table__profile-main u-flex u-flex--column u-gap-2xl">
-            <div v-if="member.profile?.bio" class="u-flex u-flex--column u-gap-xs">
-              <h4 class="ui-team-table__label">{{ t('Parcours') }}</h4>
-              <UiRichText :html="member.profile.bio" wide class="ui-team-table__light" />
+          <div class="v-ui-team-table__profile-main g-flex g-flex--column g-gap-2xl">
+            <div v-if="member.profile?.bio" class="g-flex g-flex--column g-gap-xs">
+              <h4 class="v-ui-team-table__label">{{ t('Parcours') }}</h4>
+              <UiRichText :html="member.profile.bio" wide class="v-ui-team-table__light" />
             </div>
             <iframe
               v-for="video in videos(member.profile)"
               :key="video"
               :src="video"
-              class="ui-team-table__video"
+              class="v-ui-team-table__video"
               :title="t('Vidéo')"
               loading="lazy"
               allow="autoplay; encrypted-media; picture-in-picture"
@@ -77,7 +77,7 @@
             />
           </div>
 
-          <button type="button" class="ui-team-table__collapse" @click="collapse">{{ t('réduire la fiche') }}</button>
+          <button type="button" class="v-ui-team-table__collapse" @click="collapse">{{ t('réduire la fiche') }}</button>
         </div>
       </component>
     </div>
@@ -163,17 +163,17 @@ function collapse(event: MouseEvent) {
 
 <style lang="scss" scoped>
 // Same ¼ / ¾ grid as the Paragraph block: the table sits in the ¾ column.
-.ui-team-table {
+.v-ui-team-table {
   container-type: inline-size;
 }
 
-.ui-team-table__table {
-  @container (min-width: 900px) {
+.v-ui-team-table__table {
+  @container (min-width: #{$breakpoint-mobile}) {
     margin-left: calc(25% + var(--spacing-xl) * 0.75);
   }
 }
 
-.ui-team-table__row {
+.v-ui-team-table__row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--spacing-xl);
@@ -187,67 +187,70 @@ function collapse(event: MouseEvent) {
     display: none;
   }
 
-  @media (max-width: $breakpoint-mobile) {
+  @container (max-width: #{$breakpoint-mobile}) {
     grid-template-columns: 1fr;
     gap: var(--spacing-xxs);
+  }
+
+  @media (max-width: $breakpoint-mobile) {
     font-size: 18px;
   }
 }
 
-summary.ui-team-table__row {
+summary.v-ui-team-table__row {
   // Clear of the sticky navigation when scrolled back to (réduire la fiche).
   scroll-margin-top: calc(var(--navigation-menu-height) + var(--anchors-height, 0px));
   cursor: pointer;
 }
 
-.ui-team-table__row--header,
-.ui-team-table__name {
+.v-ui-team-table__row--header,
+.v-ui-team-table__name {
   font-weight: 700;
 }
 
-.ui-team-table__row--header {
-  @media (max-width: $breakpoint-mobile) {
+.v-ui-team-table__row--header {
+  @container (max-width: #{$breakpoint-mobile}) {
     display: none;
   }
 }
 
 // Name in bold Rebond; in Gaya on hover and while the fiche is open.
-details > summary:hover .ui-team-table__name,
-details[open] > summary .ui-team-table__name {
+details > summary:hover .v-ui-team-table__name,
+details[open] > summary .v-ui-team-table__name {
   font-family: var(--font-accent);
   font-weight: 400;
 }
 
-.ui-team-table__lines {
+.v-ui-team-table__lines {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xxs);
 }
 
-.ui-team-table__contact,
-.ui-team-table__link {
+.v-ui-team-table__contact,
+.v-ui-team-table__link {
   text-decoration: underline;
 }
 
-.ui-team-table__profile {
+.v-ui-team-table__profile {
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: var(--spacing-xl);
   padding-block: var(--spacing-2xl);
   border-bottom: 1px solid currentColor;
 
-  @media (max-width: $breakpoint-mobile) {
+  @container (max-width: #{$breakpoint-mobile}) {
     grid-template-columns: 1fr;
   }
 }
 
-.ui-team-table__photo {
+.v-ui-team-table__photo {
   aspect-ratio: 292 / 250;
   background: var(--color-surface);
   overflow: hidden;
 }
 
-.ui-team-table__label {
+.v-ui-team-table__label {
   font-family: var(--font-body);
   font-weight: 700;
   font-size: 20px;
@@ -255,20 +258,20 @@ details[open] > summary .ui-team-table__name {
 }
 
 // Writer HTML: v-html content, hence :deep().
-.ui-team-table__light :deep(p) {
+.v-ui-team-table__light :deep(p) {
   margin-bottom: 0;
   font-size: 20px;
   line-height: 1.24;
 }
 
-.ui-team-table__video {
+.v-ui-team-table__video {
   width: 100%;
   aspect-ratio: 16 / 9;
   border: 0;
 }
 
 // Always last, under both columns, aligned on the right one.
-.ui-team-table__collapse {
+.v-ui-team-table__collapse {
   grid-column: 2;
   justify-self: start;
   padding: 0;
@@ -279,7 +282,7 @@ details[open] > summary .ui-team-table__name {
   font-size: 21px;
   cursor: pointer;
 
-  @media (max-width: $breakpoint-mobile) {
+  @container (max-width: #{$breakpoint-mobile}) {
     grid-column: 1;
   }
 }

@@ -59,7 +59,7 @@ const barVariables = computed(() => fillVariables('bar', resolveFill(props.block
   scroll-margin-top: calc(var(--navigation-menu-height) + var(--anchors-height));
 }
 
-// The school theme's ink only (main.scss, .u-theme--school): the bars and
+// The school theme's ink only (_main.scss, .g-theme--school): the bars and
 // banner keep their own fills.
 .v-block-section--school {
   --color-text: var(--theme-school-ink);

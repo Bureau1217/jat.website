@@ -1,5 +1,5 @@
 <template>
-  <div :key="locale" class="v-app u-flex u-flex--column" :class="`u-theme--${theme}`" :style="pageBackground">
+  <div :key="locale" class="v-app g-flex g-flex--column" :class="`g-theme--${theme}`" :style="pageBackground">
     <TheIntroLoader />
     <NavigationMenu />
     <Transition name="v-anchors-slide">
@@ -19,9 +19,9 @@ import type { KqlBlock, KqlFillValue } from '~~/shared/types/kql'
 // every block follow the section of the site.
 const theme = usePageTheme()
 
-// The page's scrollbar (main.scss, html) takes the theme's text color too.
+// The page's scrollbar (_main.scss, html) takes the theme's text color too.
 useHead({
-  htmlAttrs: { class: computed(() => `u-theme--${theme.value}`) }
+  htmlAttrs: { class: computed(() => `g-theme--${theme.value}`) }
 })
 
 // Switching language remounts the app: every interface text (t()) and data

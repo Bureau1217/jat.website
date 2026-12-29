@@ -1,7 +1,7 @@
 import type { PageTheme } from '~/utils/pageTheme'
 
 /**
- * Theme of the page on screen — add `u-theme--${theme}` to read the
+ * Theme of the page on screen — add `g-theme--${theme}` to read the
  * --theme-* variables. Follows the displayed path (plugins/pageTransition.ts)
  * rather than the route, so the colors switch with the page at the crossfade.
  */

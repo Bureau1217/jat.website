@@ -13,7 +13,7 @@
     <PagesInformations v-else-if="page?.template === 'informations'" :page="page" />
     <PagesForms v-else-if="page?.template === 'forms'" :page="page" />
     <PagesForm v-else-if="page?.template === 'form'" :page="page" />
-    <p v-else-if="page" class="v-page-unsupported u-block">
+    <p v-else-if="page" class="v-page-unsupported g-block">
       Le template « {{ page.template }} » n'est pas encore pris en charge.
     </p>
   </div>
@@ -39,3 +39,12 @@ if (error.value) {
 
 usePageSeo(page)
 </script>
+
+<style lang="scss" scoped>
+// Container of the components' @container queries outside a list of
+// blocks. On the page, not on <main>: the page leaving during a transition
+// is position: fixed, and a container would become its containing block.
+.v-page {
+  container-type: inline-size;
+}
+</style>

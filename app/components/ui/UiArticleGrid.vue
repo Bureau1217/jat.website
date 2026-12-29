@@ -1,11 +1,11 @@
 <template>
-  <div v-if="articles.length" class="ui-article-grid u-flex u-flex--column u-gap-4xl">
-    <ul class="ui-article-grid__grid">
+  <div v-if="articles.length" class="v-ui-article-grid g-flex g-flex--column g-gap-4xl">
+    <ul class="v-ui-article-grid__grid">
       <li v-for="article in articles.slice(0, count)" :key="article.id">
         <UiTeaserCard :teaser="articleTeaser(article)" />
       </li>
     </ul>
-    <button v-if="articles.length > count" type="button" class="ui-article-grid__more" @click="count += PAGE_SIZE">
+    <button v-if="articles.length > count" type="button" class="v-ui-article-grid__more" @click="count += PAGE_SIZE">
       {{ t('charger +') }}
     </button>
   </div>
@@ -25,18 +25,18 @@ const count = ref(PAGE_SIZE)
 </script>
 
 <style lang="scss" scoped>
-.ui-article-grid__grid {
+.v-ui-article-grid__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--spacing-6xl) var(--spacing-5xl);
 
-  @media (max-width: $breakpoint-mobile) {
+  @container (max-width: #{$breakpoint-mobile}) {
     grid-template-columns: 1fr;
     gap: var(--spacing-3xl);
   }
 }
 
-.ui-article-grid__more {
+.v-ui-article-grid__more {
   align-self: center;
   padding: 0;
   border: 0;

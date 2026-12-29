@@ -1,6 +1,6 @@
 <template>
   <iframe
-    class="ui-map"
+    class="v-ui-map"
     :src="embedUrl"
     :title="`${t('Carte')} : ${address}`"
     loading="lazy"
@@ -22,13 +22,13 @@ const embedUrl = computed(() =>
 </script>
 
 <style lang="scss" scoped>
-.ui-map {
+.v-ui-map {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   border: 0;
 
-  @media (max-width: $breakpoint-mobile) {
+  @container (max-width: #{$breakpoint-mobile}) {
     aspect-ratio: 1;
   }
 }

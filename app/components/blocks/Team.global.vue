@@ -1,5 +1,5 @@
 <template>
-  <UiTeamTable v-if="members.length" :members="members" class="u-block" />
+  <UiTeamTable v-if="members.length" :members="members" class="g-block" />
 </template>
 
 <script setup lang="ts">

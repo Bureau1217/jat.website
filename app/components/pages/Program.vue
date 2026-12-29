@@ -18,7 +18,7 @@
 
     <!-- Fiche not built yet: its teachers in a bar, as before. -->
     <UiDisclosure v-if="!hasContent && teachers.length" :title="t('Enseignant·es')" open>
-      <UiTeamTable :members="teachers" class="u-block" />
+      <UiTeamTable :members="teachers" class="g-block" />
     </UiDisclosure>
   </article>
 </template>

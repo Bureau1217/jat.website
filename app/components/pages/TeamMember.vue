@@ -1,7 +1,7 @@
 <template>
   <article class="v-page-team-member">
     <UiPageHero :title="page.title" :signature="member?.instrument || member?.role" />
-    <UiTeamTable v-if="member" :members="[member]" open class="u-block" />
+    <UiTeamTable v-if="member" :members="[member]" open class="g-block" />
   </article>
 </template>
 

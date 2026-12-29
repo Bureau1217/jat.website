@@ -1,8 +1,8 @@
 <template>
-  <div class="ui-carousel u-flex u-flex--column u-gap-l" :class="`ui-carousel--${variant}`">
+  <div class="v-ui-carousel g-flex g-flex--column g-gap-l" :class="`v-ui-carousel--${variant}`">
     <div
       ref="track"
-      class="ui-carousel__track"
+      class="v-ui-carousel__track"
       tabindex="0"
       role="region"
       aria-roledescription="carrousel"
@@ -13,23 +13,23 @@
       @focusin="paused = true"
       @focusout="paused = false"
     >
-      <figure v-for="(image, index) in images" :key="image.uuid" class="ui-carousel__slide" :aria-label="`${index + 1} ${t('sur')} ${images.length}`">
+      <figure v-for="(image, index) in images" :key="image.uuid" class="v-ui-carousel__slide" :aria-label="`${index + 1} ${t('sur')} ${images.length}`">
         <UiImage :file="image" cover :sizes="variant === 'row' ? '(max-width: 900px) 100vw, 40vw' : '100vw'" :eager="variant !== 'row' && index === 0" />
       </figure>
     </div>
 
-    <div v-if="variant === 'row'" class="ui-carousel__controls u-flex u-flex--align-center u-flex--justify-center u-gap-xs">
-      <button type="button" class="ui-carousel__arrow ui-carousel__arrow--prev" :aria-label="t('Photos précédentes')" :disabled="current === 0" @click="go(-1)" />
-      <span class="ui-carousel__counter" aria-live="polite">{{ current + 1 }}|{{ images.length }}</span>
-      <button type="button" class="ui-carousel__arrow" :aria-label="t('Photos suivantes')" :disabled="isAtEnd" @click="go(1)" />
+    <div v-if="variant === 'row'" class="v-ui-carousel__controls g-flex g-flex--align-center g-flex--justify-center g-gap-xs">
+      <button type="button" class="v-ui-carousel__arrow v-ui-carousel__arrow--prev" :aria-label="t('Photos précédentes')" :disabled="current === 0" @click="go(-1)" />
+      <span class="v-ui-carousel__counter" aria-live="polite">{{ current + 1 }}|{{ images.length }}</span>
+      <button type="button" class="v-ui-carousel__arrow" :aria-label="t('Photos suivantes')" :disabled="isAtEnd" @click="go(1)" />
     </div>
 
-    <div v-else class="ui-carousel__dots u-flex u-flex--justify-center u-gap-s">
+    <div v-else class="v-ui-carousel__dots g-flex g-flex--justify-center g-gap-s">
       <button
         v-for="(image, index) in images"
         :key="image.uuid"
         type="button"
-        class="ui-carousel__dot"
+        class="v-ui-carousel__dot"
         :class="{ 'is-active': index === current }"
         :aria-label="`${t('Photo')} ${index + 1}`"
         :aria-current="index === current"
@@ -62,7 +62,7 @@ const current = ref(0)
 const isAtEnd = ref(props.images.length <= 1)
 
 function slideWidth(): number {
-  const slide = track.value?.querySelector<HTMLElement>('.ui-carousel__slide')
+  const slide = track.value?.querySelector<HTMLElement>('.v-ui-carousel__slide')
   if (!slide || !track.value) return 1
   const gap = Number.parseFloat(getComputedStyle(track.value).columnGap) || 0
   return slide.offsetWidth + gap
@@ -115,7 +115,7 @@ onBeforeUnmount(() => clearInterval(autoplay))
 </script>
 
 <style lang="scss" scoped>
-.ui-carousel__track {
+.v-ui-carousel__track {
   display: grid;
   grid-auto-flow: column;
   gap: var(--spacing-5xl);
@@ -133,41 +133,41 @@ onBeforeUnmount(() => clearInterval(autoplay))
   }
 }
 
-.ui-carousel__slide {
+.v-ui-carousel__slide {
   margin: 0;
   scroll-snap-align: start;
   overflow: hidden;
 }
 
 // 3 per view, 293 × 195 in the mockup.
-.ui-carousel--row .ui-carousel__track {
+.v-ui-carousel--row .v-ui-carousel__track {
   grid-auto-columns: calc((100% - 2 * var(--spacing-5xl)) / 3);
 
-  @media (max-width: $breakpoint-mobile) {
+  @container (max-width: #{$breakpoint-mobile}) {
     grid-auto-columns: 80%;
     gap: var(--spacing-m);
   }
 }
 
-.ui-carousel--row .ui-carousel__slide {
+.v-ui-carousel--row .v-ui-carousel__slide {
   aspect-ratio: 293 / 195;
 }
 
-.ui-carousel--cover .ui-carousel__track {
+.v-ui-carousel--cover .v-ui-carousel__track {
   grid-auto-columns: 100%;
   gap: 0;
 }
 
-.ui-carousel--cover .ui-carousel__slide {
+.v-ui-carousel--cover .v-ui-carousel__slide {
   aspect-ratio: 16 / 7;
 
   // Phone: taller than a landscape crop, so the photo reads.
-  @media (max-width: $breakpoint-mobile) {
+  @container (max-width: #{$breakpoint-mobile}) {
     aspect-ratio: 1;
   }
 }
 
-.ui-carousel__counter {
+.v-ui-carousel__counter {
   min-width: 57px;
   padding: var(--spacing-xs);
   font-size: 16px;
@@ -177,7 +177,7 @@ onBeforeUnmount(() => clearInterval(autoplay))
 }
 
 // The mockup's long arrow (assets/icons), tinted with the text color.
-.ui-carousel__arrow {
+.v-ui-carousel__arrow {
   width: 74px;
   height: 24px;
   padding: 0;
@@ -192,29 +192,29 @@ onBeforeUnmount(() => clearInterval(autoplay))
   }
 }
 
-.ui-carousel__arrow--prev {
+.v-ui-carousel__arrow--prev {
   transform: rotate(180deg);
 }
 
 // Cover: the dots float over the bottom of the photo, in light blue
 // (home mockup), so the carousel ends right on the photo's edge.
-.ui-carousel--cover {
+.v-ui-carousel--cover {
   position: relative;
 }
 
-.ui-carousel--cover .ui-carousel__dots {
+.v-ui-carousel--cover .v-ui-carousel__dots {
   position: absolute;
   inset-inline: 0;
   bottom: var(--spacing-xl);
   color: var(--color-secondaire-5);
   pointer-events: none;
 
-  .ui-carousel__dot {
+  .v-ui-carousel__dot {
     pointer-events: auto;
   }
 }
 
-.ui-carousel__dot {
+.v-ui-carousel__dot {
   width: 10px;
   height: 10px;
   padding: 0;

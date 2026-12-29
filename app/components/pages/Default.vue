@@ -9,7 +9,7 @@
       :fill-value="page.hero.fill"
       :text-color="page.hero.textColor"
     />
-    <h1 v-else class="u-visually-hidden">{{ page.title }}</h1>
+    <h1 v-else class="g-visually-hidden">{{ page.title }}</h1>
     <Blocks :blocks="page.blocks" :files="page.files" :pages="page.pages" />
   </article>
 </template>

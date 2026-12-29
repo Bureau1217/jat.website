@@ -1,6 +1,6 @@
-@use "_font-loading.scss";
-@use "grid.scss";
-@use "typo.scss";
+@use "font-loading";
+@use "grid";
+@use "typography";
 
 :root {
   // Base colors of the Figma library. The names after --color- match the
@@ -30,7 +30,7 @@
   --color-jat-pink: #fa2e5a;
 
   // Semantic tokens: what blocks read. Text and accent follow the page
-  // theme (redeclared in .u-theme--*, below).
+  // theme (redeclared in .g-theme--*, below).
   --color-text: var(--color-ecole-texte);
   --color-surface: color-mix(in srgb, var(--color-background), white 35%);
   --color-accent: var(--color-se-former);
@@ -208,13 +208,13 @@
   // responsive override, kept together in one file).
 }
 
-// .u-theme--<theme> (class from usePageTheme()) maps the current page theme
+// .g-theme--<theme> (class from usePageTheme()) maps the current page theme
 // onto generic --theme-* variables, so a themed component reads one set of
 // names whatever the page.
 $page-themes: home, news, training, school, concerts, spaces;
 
 @each $theme in $page-themes {
-  .u-theme--#{$theme} {
+  .g-theme--#{$theme} {
     --theme-gradient: var(--theme-#{$theme}-gradient);
     --theme-text: var(--theme-#{$theme}-text);
     --theme-header-gradient: var(--theme-#{$theme}-header-gradient);

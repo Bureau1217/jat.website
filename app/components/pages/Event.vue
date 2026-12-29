@@ -6,7 +6,7 @@
       <div class="v-page-event__columns">
         <UiKeyInfo v-if="keyInfo.length" :items="keyInfo" class="v-page-event__side" />
         <UiRichText v-if="page.event.text" :html="page.event.text" wide class="v-page-event__text" />
-        <aside v-if="page.event.gallery.length" class="v-page-event__aside u-nested" :aria-label="t('Galerie')">
+        <aside v-if="page.event.gallery.length" class="v-page-event__aside g-nested" :aria-label="t('Galerie')">
           <UiAsideGallery :images="page.event.gallery" />
         </aside>
       </div>

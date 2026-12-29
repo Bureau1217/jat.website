@@ -1,7 +1,7 @@
 <template>
   <UiAsideBox v-if="laureates.length" :title="t('Lauréats')">
-    <ul class="u-flex u-flex--column u-gap-m">
-      <li v-for="(laureate, index) in laureates" :key="index" class="v-block-laureates__item u-flex u-flex--align-center u-gap-m">
+    <ul class="g-flex g-flex--column g-gap-m">
+      <li v-for="(laureate, index) in laureates" :key="index" class="v-block-laureates__item g-flex g-flex--align-center g-gap-m">
         <div class="v-block-laureates__photo">
           <UiImage v-if="laureate.photo" :file="laureate.photo" cover sizes="(max-width: 900px) 50vw, 25vw" />
         </div>

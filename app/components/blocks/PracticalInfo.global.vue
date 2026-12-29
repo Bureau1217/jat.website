@@ -1,5 +1,5 @@
 <template>
-  <UiPracticalInfo class="u-block" />
+  <UiPracticalInfo class="g-block" />
 </template>
 
 <script setup lang="ts">

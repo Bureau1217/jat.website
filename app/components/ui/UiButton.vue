@@ -1,8 +1,8 @@
 <template>
   <component
     :is="tag"
-    class="ui-button u-inline-flex u-flex--align-center u-flex--justify-center u-gap-xs"
-    :class="`ui-button--${variant}`"
+    class="v-ui-button g-inline-flex g-flex--align-center g-flex--justify-center g-gap-xs"
+    :class="`v-ui-button--${variant}`"
     :to="isInternal ? to : undefined"
     :href="isInternal ? undefined : to"
     :target="opensNewTab ? '_blank' : undefined"
@@ -40,8 +40,8 @@ const tag = computed(() => {
 
 <style lang="scss" scoped>
 // Mockup « Bouton »: pill 50px high, 1px outline, Rebond Light 16. Colors
-// come from --button-* (main.scss), which follow the page theme.
-.ui-button {
+// come from --button-* (_main.scss), which follow the page theme.
+.v-ui-button {
   min-height: 50px;
   width: fit-content;
   font-family: var(--font-body);
@@ -52,7 +52,7 @@ const tag = computed(() => {
   text-decoration: none;
 }
 
-.ui-button--primary {
+.v-ui-button--primary {
   padding: 15px 19px;
   background: var(--button-background);
   color: var(--button-text);
@@ -68,7 +68,7 @@ const tag = computed(() => {
   }
 }
 
-.ui-button--secondary {
+.v-ui-button--secondary {
   min-height: 0;
   padding: 0 0 2px;
   background: transparent;

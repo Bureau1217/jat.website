@@ -1,6 +1,6 @@
 <template>
   <figure
-    class="v-block-quote u-block u-flex u-flex--column u-gap-m"
+    class="v-block-quote g-block g-flex g-flex--column g-gap-m"
     :class="[`v-block-quote--${alignment}`, { 'v-block-quote--filled': fill }]"
     :style="fill ? { background: fill.background, color: fill.color } : textColor"
   >
@@ -47,7 +47,7 @@ const textColor = computed(() => {
   padding-block: var(--spacing-6xl);
 
   // On a phone a screen-tall band is mostly empty color: the text sets it.
-  @media (max-width: $breakpoint-mobile) {
+  @container (max-width: #{$breakpoint-mobile}) {
     min-height: 0;
   }
 }
@@ -71,7 +71,7 @@ const textColor = computed(() => {
 
 .v-block-quote--column .v-block-quote__text,
 .v-block-quote--column .v-block-quote__author {
-  @container (min-width: 900px) {
+  @container (min-width: #{$breakpoint-mobile}) {
     margin-left: calc(25% + var(--spacing-xl) * 0.75);
   }
 }
@@ -101,7 +101,7 @@ const textColor = computed(() => {
 
 // Inside a column (fiche 3 colonnes): the smaller "exergue" of the mockup.
 // (The whole selector goes in :global() — `:global(.a) .b` compiles to `.a`.)
-:global(.u-nested .v-block-quote__text) {
+:global(.g-nested .v-block-quote__text) {
   font-size: 40px;
   line-height: 1.3;
 }

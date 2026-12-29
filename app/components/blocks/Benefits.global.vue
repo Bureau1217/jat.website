@@ -1,9 +1,9 @@
 <template>
-  <div class="v-block-benefits u-block u-flex u-flex--column u-gap-4xl">
+  <div class="v-block-benefits g-block g-flex g-flex--column g-gap-4xl">
     <h3 v-if="block.content.heading" class="v-block-benefits__heading">{{ block.content.heading }}</h3>
-    <ul class="v-block-benefits__list u-flex u-flex--wrap u-flex--justify-center u-gap-l">
-      <li v-for="(item, index) in items" :key="index" class="v-block-benefits__item u-flex u-flex--column u-flex--align-center u-gap-xs">
-        <div v-if="item.pictogram" class="v-block-benefits__pictogram u-flex u-flex--align-center u-flex--justify-center">
+    <ul class="v-block-benefits__list g-flex g-flex--wrap g-flex--justify-center g-gap-l">
+      <li v-for="(item, index) in items" :key="index" class="v-block-benefits__item g-flex g-flex--column g-flex--align-center g-gap-xs">
+        <div v-if="item.pictogram" class="v-block-benefits__pictogram g-flex g-flex--align-center g-flex--justify-center">
           <img :src="item.pictogram.url" alt="">
         </div>
         <h4 class="v-block-benefits__label">{{ item.heading }}</h4>
@@ -47,7 +47,7 @@ const items = computed(() => (props.block.content.items ?? []).map(item => ({
   text-align: center;
 
   // Two per row on a phone, not a long single column.
-  @media (max-width: $breakpoint-mobile) {
+  @container (max-width: #{$breakpoint-mobile}) {
     width: calc(50% - var(--spacing-l) / 2);
   }
 }

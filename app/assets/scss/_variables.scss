@@ -1,0 +1,16 @@
+// Build-time SCSS constants — values that must be known at compile time,
+// like a breakpoint inside a @media or @container query (which can't read a
+// CSS custom property). Anything that CAN live as a runtime CSS variable
+// belongs in _main.scss's :root instead.
+// Injected into every component with _mixins.scss (Nuxt vite scss
+// additionalData, see nuxt.config.ts) — no @use needed.
+
+$breakpoint-mobile: 900px;
+
+// Fluid sizes: the mockup is drawn at 1440px wide; a fluid value grows
+// linearly from $fluid-min-viewport (small phone) to the mockup width, then
+// keeps scaling with the screen up to $scale-max-viewport.
+$fluid-min-viewport: 375px;
+$fluid-max-viewport: 1440px;
+$scale-max-viewport: 2560px;
+$root-font-size: 16px;

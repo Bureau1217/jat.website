@@ -16,14 +16,15 @@ export default defineNuxtConfig({
       ]
     }
   },
-  css: ['~/assets/main.scss'],
+  css: ['~/assets/scss/_main.scss'],
   vite: {
     css: {
       preprocessorOptions: {
         scss: {
-          // "as *" keeps every $variable globally accessible with its bare
-          // name (e.g. $breakpoint-mobile) in every component's <style>.
-          additionalData: '@use "~/assets/_params.scss" as *;'
+          // "as *" keeps every $variable and function globally accessible
+          // with its bare name (e.g. $breakpoint-mobile, fluid()) in every
+          // component's <style>.
+          additionalData: '@use "~/assets/scss/_variables.scss" as *; @use "~/assets/scss/_mixins.scss" as *;'
         }
       }
     }

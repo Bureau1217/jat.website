@@ -1,0 +1,175 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// Layout utility classes: instead of every component writing its own
+// `display: flex; flex-direction: column; gap: ...;`, it adds a couple of
+// `.g-flex*` classes in its template. A component still writes its own
+// scoped rule for anything genuinely one-off (a width, colors, positioning).
+
+.g-flex {
+  display: flex;
+}
+
+.g-inline-flex {
+  display: inline-flex;
+}
+
+.g-flex--column {
+  flex-direction: column;
+}
+
+.g-flex--wrap {
+  flex-wrap: wrap;
+}
+
+.g-flex--align-start {
+  align-items: flex-start;
+}
+
+.g-flex--align-center {
+  align-items: center;
+}
+
+.g-flex--align-end {
+  align-items: flex-end;
+}
+
+.g-flex--justify-center {
+  justify-content: center;
+}
+
+.g-flex--justify-end {
+  justify-content: flex-end;
+}
+
+.g-flex--justify-between {
+  justify-content: space-between;
+}
+
+// Gap scale — mirrors --spacing-* one-to-one (see _main.scss).
+.g-gap-0 { gap: 0; }
+.g-gap-xxs { gap: var(--spacing-xxs); }
+.g-gap-xs { gap: var(--spacing-xs); }
+.g-gap-s { gap: var(--spacing-s); }
+.g-gap-m { gap: var(--spacing-m); }
+.g-gap-l { gap: var(--spacing-l); }
+.g-gap-xl { gap: var(--spacing-xl); }
+.g-gap-2xl { gap: var(--spacing-2xl); }
+.g-gap-3xl { gap: var(--spacing-3xl); }
+.g-gap-4xl { gap: var(--spacing-4xl); }
+.g-gap-5xl { gap: var(--spacing-5xl); }
+
+// Page gutter (left/right inset used by every top-level block).
+:root {
+  --gutter: var(--spacing-6xl);
+}
+
+@media (max-width: $breakpoint-mobile) {
+  :root {
+    --gutter: var(--spacing-xl);
+  }
+}
+
+// Vertical padding of a top-level block. A container rendering nested
+// blocks (Section, Accordion) overrides it locally and every block
+// inside picks it up — no per-block edits.
+:root {
+  --block-spacing: var(--spacing-5xl);
+}
+
+@media (max-width: $breakpoint-mobile) {
+  :root {
+    --block-spacing: var(--spacing-3xl);
+  }
+}
+
+// Nested-block reset: blocks inside a column or an accordion are already
+// inset by their container, so they drop the page gutter.
+.g-nested {
+  --gutter: 0px;
+  --block-spacing: var(--spacing-xl);
+}
+
+.g-gutter-x {
+  padding-inline: var(--gutter);
+}
+
+.g-block {
+  padding-block: var(--block-spacing);
+  padding-inline: var(--gutter);
+}
+
+.g-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Left column of a 3-column sub-section (summary, list of fiches): sticks
+// under the bars and, taller than the screen, scrolls on its own with a
+// thin bar in the text color, then the page goes on (useFollowPageScroll).
+// ○ + label in Rebond, ● + label in Gaya bold on the current entry.
+.g-side-list {
+  position: sticky;
+  top: calc(var(--navigation-menu-height) + var(--anchors-height, 0px) + var(--spacing-xl));
+  max-height: calc(100svh - var(--navigation-menu-height) - var(--anchors-height, 0px) - var(--spacing-xl) * 2);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: currentColor transparent;
+  // Room under the last entry, so it can scroll up into easy view.
+  padding-bottom: var(--spacing-4xl);
+  font-size: 20px;
+  line-height: 1.24;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 2px;
+    background: currentColor;
+  }
+
+  @container (max-width: #{$breakpoint-mobile}) {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  // Text sizes follow the screen, not the column.
+  @media (max-width: $breakpoint-mobile) {
+    font-size: 17px;
+  }
+
+  // « html » outweighs UiDotItem's own scoped rules (same specificity otherwise).
+  html & .v-ui-dot-item {
+    align-items: center;
+    gap: var(--spacing-m);
+    width: 100%;
+  }
+
+  html & .v-ui-dot-item__dot {
+    width: 0.95em;
+    height: 0.95em;
+    margin-top: 0;
+    border-width: 2px;
+  }
+
+  html & .v-ui-dot-item:hover .v-ui-dot-item__label {
+    text-decoration: none;
+  }
+
+  html & .v-ui-dot-item.is-active {
+    font-family: var(--font-accent);
+    font-weight: 700;
+  }
+}
+

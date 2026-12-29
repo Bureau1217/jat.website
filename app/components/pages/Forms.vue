@@ -1,7 +1,7 @@
 <template>
   <article class="v-page-forms">
     <UiPageHero :title="page.title" />
-    <ul class="v-page-forms__list u-block">
+    <ul class="v-page-forms__list g-block">
       <li v-for="form in page.children" :key="form.id" class="v-page-forms__item">
         <NuxtLink :to="pagePath(form)" class="v-page-forms__title">{{ form.title }}</NuxtLink>
       </li>

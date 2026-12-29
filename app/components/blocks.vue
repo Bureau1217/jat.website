@@ -38,3 +38,11 @@ function blockComponentName(type: string): string {
   return `Blocks${pascal}`
 }
 </script>
+
+<style lang="scss" scoped>
+// Container of the blocks' @container queries: a block lays itself out
+// from the width of the list it sits in (page, column, accordion).
+.v-blocks {
+  container-type: inline-size;
+}
+</style>

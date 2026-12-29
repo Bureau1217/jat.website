@@ -1,10 +1,10 @@
 <template>
   <!-- Gab's dev--gab header (sizes, logo, colours) + FR / EN. The fill is
-       the section's (main.scss, --theme-*-header-*) unless the page picks
+       the section's (_main.scss, --theme-*-header-*) unless the page picks
        its own « Fond de la navigation » in the Panel. -->
   <header
     class="v-navigation-menu"
-    :class="[`u-theme--${theme}`, { 'is-open': isOpen }]"
+    :class="[`g-theme--${theme}`, { 'is-open': isOpen }]"
     :style="headerFill ? { '--theme-header-gradient': headerFill.background, '--theme-header-text': headerFill.color } : undefined"
   >
     <!-- Previous colors, fading out over the new ones at a page change. -->
@@ -16,11 +16,11 @@
       aria-hidden="true"
       @animationend="previousBackground = null"
     />
-    <div class="v-navigation-menu__bar u-flex u-flex--align-center u-gap-5xl u-gutter-x">
+    <div class="v-navigation-menu__bar g-flex g-flex--align-center g-gap-5xl g-gutter-x">
       <NuxtLink :to="withLocale('/', locale)" class="v-navigation-menu__logo" :aria-label="t('Jazz à Tours — accueil')" @click="isOpen = false">JÀT</NuxtLink>
 
       <nav class="v-navigation-menu__desktop-nav" :aria-label="t('Navigation principale')">
-        <ul class="u-flex u-flex--align-center u-gap-2xl">
+        <ul class="g-flex g-flex--align-center g-gap-2xl">
           <li v-for="item in navItems" :key="item.id">
             <!-- Both typefaces stacked in one cell: the link keeps the width of
                  the wider one, so switching to Gaya on hover moves nothing. -->
@@ -51,8 +51,8 @@
     <!-- Durations: the links' staggered entrance outlasts the panel's own
          transition (see the styles). -->
     <Transition name="v-navigation-menu-nav" :duration="{ enter: 900, leave: 350 }" @after-leave="tintScrollbarPlace(false)">
-      <nav v-if="isOpen" id="v-navigation-menu-nav" ref="panel" class="v-navigation-menu__mobile-nav u-gutter-x" :aria-label="t('Navigation principale')">
-        <ul class="u-flex u-flex--column u-gap-m">
+      <nav v-if="isOpen" id="v-navigation-menu-nav" ref="panel" class="v-navigation-menu__mobile-nav g-gutter-x" :aria-label="t('Navigation principale')">
+        <ul class="g-flex g-flex--column g-gap-m">
           <li v-for="(item, index) in navItems" :key="item.id" :style="{ '--index': index }">
             <NuxtLink :to="pagePath(item)" class="v-navigation-menu__mobile-link" @click="isOpen = false">{{ item.title }}</NuxtLink>
           </li>
