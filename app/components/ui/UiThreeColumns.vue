@@ -17,6 +17,8 @@
       <slot name="aside" />
       <Blocks :blocks="aside" :files="files" :pages="pages" />
     </aside>
+    <!-- On a phone the Sommaire is hidden: the button comes at the very end. -->
+    <UiButton v-if="button" :to="button.to" class="v-ui-three-columns__end-button">{{ button.label }}</UiButton>
   </div>
 </template>
 
@@ -86,13 +88,27 @@ onBeforeUnmount(() => observer?.disconnect())
 
   @container (max-width: #{$breakpoint-mobile}) {
     grid-template-columns: 1fr;
-    grid-template-areas: "summary" "main" "aside";
+    grid-template-areas: "main" "aside" "button";
     gap: var(--spacing-xl);
   }
 }
 
 .v-ui-three-columns__summary {
   grid-area: summary;
+
+  // Phone: no Sommaire (nor its button, repeated at the end).
+  @container (max-width: #{$breakpoint-mobile}) {
+    display: none;
+  }
+}
+
+.v-ui-three-columns__end-button {
+  display: none;
+
+  @container (max-width: #{$breakpoint-mobile}) {
+    display: inline-flex;
+    justify-self: start;
+  }
 }
 
 .v-ui-three-columns__entries {
@@ -116,5 +132,9 @@ onBeforeUnmount(() => observer?.disconnect())
 .v-ui-three-columns__aside {
   grid-area: aside;
   min-width: 0;
+}
+
+.v-ui-three-columns__end-button {
+  grid-area: button;
 }
 </style>
