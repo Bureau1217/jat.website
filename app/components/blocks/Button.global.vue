@@ -42,3 +42,15 @@ function download() {
   link.click()
 }
 </script>
+
+<style lang="scss" scoped>
+// Several buttons in a row (e.g. Se former, Candidatures): one tight list,
+// not one block spacing between each.
+:global(.v-block-button:has(+ .v-block-button)) {
+  padding-bottom: calc(var(--spacing-s) / 2);
+}
+
+:global(.v-block-button + .v-block-button) {
+  padding-top: calc(var(--spacing-s) / 2);
+}
+</style>
